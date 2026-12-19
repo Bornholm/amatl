@@ -20,6 +20,11 @@ import (
 	chromahtml "github.com/alecthomas/chroma/v2/formatters/html"
 )
 
+// MermaidURL is the script that draws the Mermaid diagrams of an HTML
+// document. Its version is fixed, so that a new release of Mermaid does not
+// change the render of a document that did not change.
+const MermaidURL = "https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js"
+
 func newMarkdownRenderer() renderer.Renderer {
 	render := markdown.NewRenderer()
 
@@ -76,6 +81,7 @@ func newHTMLRenderer() renderer.Renderer {
 			),
 			&mermaid.Extender{
 				RenderMode: mermaid.RenderModeClient,
+				MermaidURL: MermaidURL,
 			},
 		),
 		goldmark.WithRendererOptions(
