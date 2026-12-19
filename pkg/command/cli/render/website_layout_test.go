@@ -47,6 +47,20 @@ func TestWebsiteLayout(t *testing.T) {
 	}
 }
 
+// TestWebsiteLayoutLogoOnImage checks that the header also takes a logo
+// whose image carries the class itself
+func TestWebsiteLayoutLogoOnImage(t *testing.T) {
+	html := renderWebsiteTestData(t, "testdata/website-logo-image")
+
+	if e := `<a class="site-brand" href="#"> <img class="site-logo" src="logo.png" alt="The logo"/> <span>Logo</span> </a>`; !strings.Contains(html, e) {
+		t.Errorf("expected %q in html:\n%s", e, html)
+	}
+
+	if _, content, _ := strings.Cut(html, `<main class="site-content">`); strings.Contains(content, "<img") {
+		t.Errorf("unexpected logo left in the content:\n%s", content)
+	}
+}
+
 // TestWebsiteLayoutDefaults checks that a document without front matter
 // gets its title as brand and its first list as menu
 func TestWebsiteLayoutDefaults(t *testing.T) {
