@@ -5,7 +5,8 @@ before:
     - go mod tidy
 
 builds:
-  - targets: [go_first_class]
+  - id: amatl
+    targets: [go_first_class]
     mod_timestamp: "{{ .CommitTimestamp }}"
     dir: ./cmd/amatl
     env:
@@ -15,6 +16,26 @@ builds:
       - -trimpath
     ldflags:
       - -s -w -X main.version={{.Version}}
+  # amatl as a WASI module, for a shell that runs WebAssembly: without the
+  # pdf output and the MCP server, which it cannot run.
+  - id: wasm
+    goos: [wasip1]
+    goarch: [wasm]
+    mod_timestamp: "{{ .CommitTimestamp }}"
+    dir: ./cmd/amatl
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+archives:
+  - id: default
+    ids: [amatl]
+  - id: wasm
+    ids: [wasm]
+    formats: [binary]
+    name_template: "amatl"
 checksum:
   name_template: "checksums.txt"
 snapshot:

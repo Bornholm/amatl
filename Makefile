@@ -5,6 +5,11 @@ AMATL_LATEST_VERSION ?= $(shell git describe --tags --abbrev=0)
 build:
 	CGO_ENABLED=0 go build -o bin/amatl ./cmd/amatl
 
+# amatl as a WASI module, for a shell that runs WebAssembly: without the pdf
+# output and the MCP server.
+wasm:
+	GOOS=wasip1 GOARCH=wasm CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/amatl.wasm ./cmd/amatl
+
 release:
 	goreleaser $(GORELEASER_ARGS)
 

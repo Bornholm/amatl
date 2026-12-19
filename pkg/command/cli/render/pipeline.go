@@ -5,7 +5,6 @@ import (
 	"context"
 	"log/slog"
 	"runtime"
-	"sync"
 	"text/template"
 	"time"
 
@@ -14,8 +13,6 @@ import (
 	"github.com/Bornholm/amatl/pkg/pipeline"
 	"github.com/Bornholm/amatl/pkg/resolver"
 	"github.com/Masterminds/sprig/v3"
-	"github.com/chromedp/cdproto/page"
-	"github.com/chromedp/chromedp"
 	"github.com/pkg/errors"
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/parser"
@@ -444,152 +441,6 @@ func WithNoSandbox(noSandbox bool) PDFTransformerOptionFunc {
 	return func(opts *PDFTransformerOptions) {
 		opts.NoSandbox = noSandbox
 	}
-}
-
-func PDFMiddleware(funcs ...PDFTransformerOptionFunc) pipeline.Middleware {
-	opts := NewPDFTransformerOptions(funcs...)
-
-	return func(next pipeline.Transformer) pipeline.Transformer {
-		return pipeline.TransformerFunc(func(ctx context.Context, payload *pipeline.Payload) error {
-			slog.DebugContext(ctx, "entering pdf middleware")
-
-			data := payload.GetData()
-
-			allocatorOptions := chromedp.DefaultExecAllocatorOptions[:]
-
-			// chromedp waits 20 seconds by default for Chrome to start, and a
-			// cold start on a CI runner can take longer. Allow the startup the
-			// whole render budget (--pdf-timeout), which also bounds it below.
-			allocatorOptions = append(allocatorOptions, chromedp.WSURLReadTimeout(opts.Timeout))
-
-			if opts.NoSandbox {
-				allocatorOptions = append(allocatorOptions, chromedp.NoSandbox)
-			}
-
-			if opts.ExecPath != "" {
-				allocatorOptions = append(allocatorOptions, chromedp.ExecPath(opts.ExecPath))
-			}
-
-			allocatorCtx, allocatorCtxCancel := chromedp.NewExecAllocator(ctx,
-				allocatorOptions...,
-			)
-			defer allocatorCtxCancel()
-
-			timeoutCtx, timeoutCancel := context.WithTimeout(allocatorCtx, opts.Timeout)
-			defer timeoutCancel()
-
-			ctx, cancel := chromedp.NewContext(timeoutCtx)
-			defer cancel()
-
-			var output []byte
-
-			slog.DebugContext(ctx, "rendering pdf with chrome", slog.Duration("timeout", opts.Timeout))
-
-			if err := chromedp.Run(ctx, printToPDF(data, &output, opts)); err != nil {
-				return errors.Wrap(err, "could not execute chrome")
-			}
-
-			payload.SetData(output)
-
-			if err := next.Transform(ctx, payload); err != nil {
-				return errors.WithStack(err)
-			}
-
-			slog.DebugContext(ctx, "exiting pdf middleware")
-
-			return nil
-		})
-	}
-}
-
-func printToPDF(html []byte, res *[]byte, opts *PDFTransformerOptions) chromedp.Tasks {
-	return chromedp.Tasks{
-		enableLifeCycleEvents(),
-		chromedp.Navigate("about:blank"),
-		chromedp.ActionFunc(func(ctx context.Context) error {
-			lctx, cancel := context.WithCancel(ctx)
-			defer cancel()
-			var wg sync.WaitGroup
-			wg.Add(2)
-			chromedp.ListenTarget(lctx, func(e any) {
-				switch evt := e.(type) {
-				case *page.EventLoadEventFired:
-					wg.Done()
-				case *page.EventLifecycleEvent:
-					if evt.Name == "networkIdle" {
-						wg.Done()
-					}
-				}
-			})
-			frameTree, err := page.GetFrameTree().Do(ctx)
-			if err != nil {
-				return errors.WithStack(err)
-			}
-			if err := page.SetDocumentContent(frameTree.Frame.ID, string(html)).Do(ctx); err != nil {
-				return errors.WithStack(err)
-			}
-			wg.Wait()
-			return nil
-		}),
-		chromedp.ActionFunc(func(ctx context.Context) error {
-			headerTemplate, err := template.New("").Parse(opts.HeaderTemplate)
-			if err != nil {
-				return errors.Wrapf(err, "could not parse header template")
-			}
-
-			var header bytes.Buffer
-			if err := headerTemplate.Execute(&header, opts); err != nil {
-				return errors.Wrapf(err, "could not execute header template")
-			}
-
-			footerTemplate, err := template.New("").Parse(opts.FooterTemplate)
-			if err != nil {
-				return errors.Wrapf(err, "could not parse footer template")
-			}
-
-			var footer bytes.Buffer
-			if err := footerTemplate.Execute(&footer, opts); err != nil {
-				return errors.Wrapf(err, "could not execute footer template")
-			}
-
-			buf, _, err := page.PrintToPDF().
-				WithDisplayHeaderFooter(opts.DisplayHeaderFooter).
-				WithFooterTemplate(footer.String()).
-				WithHeaderTemplate(header.String()).
-				WithPreferCSSPageSize(true).
-				WithMarginRight(centimetersToInches(opts.MarginRight)).
-				WithMarginTop(centimetersToInches(opts.MarginTop)).
-				WithMarginBottom(centimetersToInches(opts.MarginBottom)).
-				WithMarginLeft(centimetersToInches(opts.MarginLeft)).
-				WithPrintBackground(opts.Background).
-				WithScale(opts.Scale).
-				Do(ctx)
-			if err != nil {
-				return err
-			}
-
-			*res = buf
-			return nil
-		}),
-	}
-}
-
-func enableLifeCycleEvents() chromedp.ActionFunc {
-	return func(ctx context.Context) error {
-		err := page.Enable().Do(ctx)
-		if err != nil {
-			return err
-		}
-		err = page.SetLifecycleEventsEnabled(true).Do(ctx)
-		if err != nil {
-			return err
-		}
-		return nil
-	}
-}
-
-func centimetersToInches(cm float64) float64 {
-	return cm / 2.54
 }
 
 func ToggleableMiddleware(t pipeline.Transformer, enabled bool) pipeline.Middleware {

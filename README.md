@@ -35,6 +35,10 @@ amatl render html my-doc.md
 
 See [`./doc`](./doc/README.md) for more informations.
 
+### As a WebAssembly module
+
+Each release also carries `amatl.wasm`, amatl built for WASI preview 1, for a shell that runs WebAssembly modules, such as the one of [lightness](https://github.com/Bornholm/lightness). It renders HTML and Markdown from the files it can read. It has no `pdf` output, which needs a Chromium, and no MCP server: render HTML, then print the page. `make wasm` builds it into `bin/amatl.wasm`.
+
 ## Sponsors
 
 <a title="Cadoles" href="https://www.cadoles.com">
