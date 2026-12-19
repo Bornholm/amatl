@@ -2,11 +2,11 @@ package templatefuncs
 
 import "testing"
 
-func TestEnvironmentFuncsAreRemoved(t *testing.T) {
+func TestExcludedFuncsAreRemoved(t *testing.T) {
 	text := Text()
 	html := HTML()
 
-	for _, name := range []string{"env", "expandenv"} {
+	for _, name := range []string{"env", "expandenv", "getHostByName"} {
 		if _, exists := text[name]; exists {
 			t.Errorf("Text: unexpected function '%s'", name)
 		}
