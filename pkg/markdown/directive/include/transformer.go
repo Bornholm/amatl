@@ -127,6 +127,10 @@ func (t *NodeTransformer) Transform(node *directive.Node, reader text.Reader, pc
 }
 
 func (t *NodeTransformer) excludeSections(root ast.Node, minLevel int) error {
+	// Removing a node resets its siblings, which would end the walk over
+	// the rest of its parent: collect the nodes first, then remove them
+	excluded := make([]ast.Node, 0)
+
 	currentLevel := 0
 	err := ast.Walk(root, func(node ast.Node, entering bool) (ast.WalkStatus, error) {
 		if !entering {
@@ -137,18 +141,20 @@ func (t *NodeTransformer) excludeSections(root ast.Node, minLevel int) error {
 			currentLevel = heading.Level
 		}
 
-		if currentLevel < minLevel {
-			parent := node.Parent()
-			if parent != nil {
-				parent.RemoveChild(parent, node)
-				return ast.WalkSkipChildren, nil
-			}
+		if currentLevel < minLevel && node.Parent() != nil {
+			excluded = append(excluded, node)
+			return ast.WalkSkipChildren, nil
 		}
 
 		return ast.WalkContinue, nil
 	})
 	if err != nil {
 		return errors.WithStack(err)
+	}
+
+	for _, node := range excluded {
+		parent := node.Parent()
+		parent.RemoveChild(parent, node)
 	}
 
 	return nil
