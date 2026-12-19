@@ -71,6 +71,8 @@ Every [Sprig](https://masterminds.github.io/sprig/) function is available, plus 
 | `htmlSplit .Body "hr"`                    | the top-level content cut at each matching element, as a list of HTML strings             |
 | `resolve .Context "./logo.svg" "image/svg+xml"` | the resource as a `data:` URL, with the given MIME type or a detected one          |
 
+`htmlSplit` drops a blank part at the start or at the end of the content, which is what a leading or trailing separator leaves. A blank part between two separators stays.
+
 `htmlQueryFirst`, `htmlRemove` and `htmlAddAttr` return a fragment that you can insert anywhere in the layout. An element the HTML parser moves to the head, such as a `<style>` written at the top of the document, stays in the result.
 
 This layout puts the first heading in a banner and the rest of the document below it:
