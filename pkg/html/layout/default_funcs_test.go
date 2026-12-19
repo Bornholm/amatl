@@ -117,9 +117,29 @@ func TestHTMLSplitDropsBlankEdges(t *testing.T) {
 			expected: []template.HTML{"<p>1</p>", "<p>2</p>", "<p>3</p>", "<p>4</p>"},
 		},
 		{
+			name:     "two leading separators",
+			body:     "<hr><hr><h1>One</h1>",
+			expected: []template.HTML{"", "<h1>One</h1>"},
+		},
+		{
+			name:     "two trailing separators",
+			body:     "<h1>One</h1><hr><hr>",
+			expected: []template.HTML{"<h1>One</h1>", ""},
+		},
+		{
 			name:     "only separators",
 			body:     "<hr><hr>",
-			expected: []template.HTML{},
+			expected: []template.HTML{""},
+		},
+		{
+			name:     "comments around a separator",
+			body:     "<!-- a --><hr><!-- b --><p>1</p>",
+			expected: []template.HTML{"<!-- b --><p>1</p>"},
+		},
+		{
+			name:     "blank content without separator",
+			body:     "\n",
+			expected: []template.HTML{""},
 		},
 		{
 			name:     "no separator",
