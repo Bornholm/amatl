@@ -24,9 +24,50 @@ Turns the document into slides. A horizontal rule (`---`) starts a new slide whe
 
 ### `amatl://website.html`
 
-A responsive layout for publishing Markdown as a web page.
+A responsive layout for publishing Markdown as a web page: a header, a menu on the side, and the document. The page embeds its stylesheets and loads nothing from the network.
 
 [Visit the example website](https://bornholm.github.io/amatl/)
+
+The layout reads these keys from the document front matter:
+
+| Key           | Content                                                                                   |
+| ------------- | ----------------------------------------------------------------------------------------- |
+| `brand`       | the name shown in the header, the page title by default                                   |
+| `links`       | the links of the header, a list of `label` and `href`                                     |
+| `menu`        | the groups of the menu, each with a `label` and a list of `items`                         |
+| `tocSelector` | without `menu`, the CSS selector of the list used as menu, `ul:first-of-type` by default  |
+| `stylesheet`  | the URL of a stylesheet to load after the built-in ones                                   |
+
+An item of the menu has a `label`, a `href` and, for one more level, its own `items`:
+
+```yaml
+---
+brand: My project
+links:
+  - label: Sources
+    href: "https://example.com/sources"
+menu:
+  - label: Guide
+    items:
+      - label: Installation
+        href: "#installation"
+        items:
+          - label: On Linux
+            href: "#on-linux"
+---
+```
+
+`brand`, `links`, `menu` and `stylesheet` can also be given as layout variables, with `--html-layout-vars`.
+
+To show a logo in the header, give the `site-logo` class to an image of the document. The layout moves it next to the brand:
+
+```markdown
+:attrs{class="site-logo"}
+
+![](./logo.svg)
+```
+
+The colors and fonts are CSS custom properties, such as `--site-ground`, `--site-ink` and `--site-accent`. Override them in your own `stylesheet`.
 
 ### Page title
 

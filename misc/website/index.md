@@ -1,5 +1,11 @@
 ---
 title: Amatl - Markdown processing utility
+brand: amatl
+links:
+  - label: Releases
+    href: "https://github.com/Bornholm/amatl/releases"
+  - label: GitHub
+    href: "https://github.com/Bornholm/amatl"
 menu:
   - label: Getting started
     items:
@@ -53,17 +59,7 @@ menu:
         href: "#-attributions"
 ---
 
-<style>
-.logo {
-  text-align: center;
-}
-
-.logo > img {
-  width: 150px;
-}
-</style>
-
-:attrs{class="logo"}
+:attrs{class="site-logo"}
 
 ![](../resources/logo.svg)
 
@@ -146,6 +142,5 @@ Amatl is a [free software project](https://github.com/Bornholm/amatl) published 
 This project wouldn’t be possible without the incredible work of the open-source community. Special thanks to:
 
 - [`github.com/yuin/goldmark` and its satellites libraries](https://github.com/yuin/goldmark)
-- [`github.com/jgthms/bulma`](https://github.com/jgthms/bulma)
 
 **Thank you for your amazing work !**

@@ -1,0 +1,409 @@
+/* Styles of the amatl://website.html layout */
+
+:root {
+  --site-ground: #fbf8f2;
+  --site-surface: #ffffff;
+  --site-soft: #efe8da;
+  --site-line: #e4dbca;
+  --site-ink: #2a2119;
+  --site-text: #4a3d2f;
+  --site-muted: #6b5c4a;
+  --site-accent: #5d4930;
+  --site-code-ground: #2a2119;
+  --site-code-ink: #efe6d6;
+  --site-header-height: 68px;
+  --site-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --site-mono: ui-monospace, SFMono-Regular, Menlo, Consolas,
+    "Liberation Mono", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--site-header-height) + 16px);
+}
+
+body {
+  margin: 0;
+  background: var(--site-ground);
+  color: var(--site-ink);
+  font-family: var(--site-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+a {
+  color: var(--site-accent);
+}
+
+a:hover {
+  color: var(--site-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 2px;
+}
+
+/* Header */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
+  min-height: var(--site-header-height);
+  /* Keeps the content of the header in line with the page under it */
+  padding: 12px max(32px, calc((100% - 1216px) / 2));
+  border-bottom: 1px solid var(--site-line);
+  background: var(--site-ground);
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--site-ink);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.site-brand img {
+  width: 36px;
+  height: 36px;
+}
+
+.site-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.site-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* The checkbox opens the menu on a narrow screen, without any script */
+
+.site-menu-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.site-menu-button {
+  display: none;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--site-line);
+  border-radius: 8px;
+  background: var(--site-surface);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.site-menu-toggle:focus-visible + .site-menu-button {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 2px;
+}
+
+/* Page */
+
+.site-page {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.site-menu {
+  position: sticky;
+  top: var(--site-header-height);
+  flex: none;
+  width: 240px;
+  /* Lines the text of the links up with the header */
+  margin-left: -12px;
+  max-height: calc(100vh - var(--site-header-height));
+  padding: 32px 0;
+  overflow-y: auto;
+  font-size: 15px;
+}
+
+.site-menu-label {
+  margin: 24px 0 6px;
+  padding: 0 12px;
+  color: var(--site-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.site-menu-label:first-child {
+  margin-top: 0;
+}
+
+.site-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-menu ul ul {
+  margin-left: 12px;
+  padding-left: 8px;
+  border-left: 1px solid var(--site-line);
+}
+
+.site-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  color: var(--site-text);
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.site-menu a:hover {
+  background: var(--site-soft);
+  color: var(--site-ink);
+}
+
+.site-content {
+  flex: 1;
+  min-width: 0;
+  max-width: 820px;
+  padding: 40px 0 80px;
+}
+
+/* Content */
+
+.site-content > :first-child,
+.site-content > p:empty:first-child + * {
+  margin-top: 0;
+}
+
+/* A directive on a line of its own leaves an empty paragraph behind */
+.site-content > p:empty {
+  display: none;
+}
+
+.site-content h1,
+.site-content h2,
+.site-content h3,
+.site-content h4,
+.site-content h5,
+.site-content h6 {
+  margin: 1.8em 0 0.6em;
+  color: var(--site-ink);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.site-content h1 {
+  font-size: 40px;
+  letter-spacing: -0.02em;
+}
+
+.site-content h2 {
+  font-size: 30px;
+}
+
+.site-content h3 {
+  font-size: 22px;
+}
+
+.site-content h4 {
+  font-size: 18px;
+}
+
+.site-content h5,
+.site-content h6 {
+  font-size: 16px;
+}
+
+.site-content p,
+.site-content ul,
+.site-content ol,
+.site-content pre,
+.site-content table,
+.site-content blockquote {
+  margin: 0 0 1em;
+}
+
+.site-content ul,
+.site-content ol {
+  padding-left: 1.5em;
+}
+
+.site-content li + li {
+  margin-top: 0.25em;
+}
+
+.site-content li > ul,
+.site-content li > ol {
+  margin: 0.25em 0 0;
+}
+
+.site-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.site-content hr {
+  margin: 48px 0;
+  border: 0;
+  border-top: 1px solid var(--site-line);
+}
+
+.site-content code {
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  background: var(--site-soft);
+  color: var(--site-ink);
+  font-family: var(--site-mono);
+  font-size: 0.875em;
+}
+
+/* The syntax highlighter sets the colors of a code block inline: only its
+   background is replaced, the colors of the tokens stay */
+.site-content pre {
+  padding: 16px 18px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--site-code-ground) !important;
+  color: var(--site-code-ink);
+  font-family: var(--site-mono);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.site-content pre code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+
+.site-content blockquote {
+  padding: 16px 20px;
+  border: 1px solid var(--site-line);
+  border-radius: 10px;
+  background: #f4eee2;
+  color: var(--site-text);
+}
+
+.site-content blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.site-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.site-content th,
+.site-content td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--site-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.site-content th {
+  border-bottom-color: var(--site-accent);
+  font-weight: 600;
+}
+
+/* Narrow screens: the menu folds under the header */
+
+@media (max-width: 900px) {
+  .site-header {
+    padding: 8px 16px;
+  }
+
+  .site-menu-button {
+    display: inline-flex;
+  }
+
+  .site-page {
+    display: block;
+    padding: 0 16px;
+  }
+
+  .site-menu {
+    display: none;
+    position: static;
+    width: auto;
+    margin-left: 0;
+    max-height: none;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--site-line);
+  }
+
+  .site-menu-toggle:checked ~ .site-page .site-menu {
+    display: block;
+  }
+
+  .site-content {
+    padding: 24px 0 56px;
+  }
+
+  .site-content h1 {
+    font-size: 32px;
+  }
+
+  .site-content h2 {
+    font-size: 26px;
+  }
+}
+
+@media print {
+  .site-header,
+  .site-menu {
+    display: none;
+  }
+
+  .site-page {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  .site-content {
+    max-width: none;
+    padding: 0;
+  }
+}
