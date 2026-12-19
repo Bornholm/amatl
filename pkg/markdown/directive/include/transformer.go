@@ -162,11 +162,8 @@ func (t *NodeTransformer) shiftHeadings(root ast.Node, shift int) error {
 
 		switch n := node.(type) {
 		case *ast.Heading:
-			newLevel := n.Level + shift
-			if newLevel > 6 {
-				newLevel = 6
-			}
-			n.Level = newLevel
+			// A heading has a level from 1 to 6, whatever the shift
+			n.Level = min(max(n.Level+shift, 1), 6)
 		default:
 			return ast.WalkContinue, nil
 		}
