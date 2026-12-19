@@ -42,14 +42,14 @@ func (t *NodeTransformer) Transform(node *directive.Node, reader text.Reader, pc
 		return errors.Errorf("include cycle: %s -> %s", strings.Join(chain, " -> "), includeChainKey(resourcePath))
 	}
 
-	shiftHeadings, err := getNodeShiftHeadingsAttribute(node)
+	shiftHeadings, err := getNodeIntAttribute(node, attrNameShiftHeadings, -maxHeadingShift, maxHeadingShift)
 	if err != nil {
-		shiftHeadings = 0
+		return errors.Wrapf(err, "could not parse attribute on directive '%s'", node.DirectiveType())
 	}
 
-	fromHeadings, err := getNodeFromHeadingsAttribute(node)
+	fromHeadings, err := getNodeIntAttribute(node, attrNameFromHeadings, 0, maxFromHeadings)
 	if err != nil {
-		fromHeadings = 0
+		return errors.Wrapf(err, "could not parse attribute on directive '%s'", node.DirectiveType())
 	}
 
 	ctx, err := pipeline.FromParserContext(pc)
@@ -263,52 +263,42 @@ func getNodeURLAttribute(node ast.Node) (string, error) {
 	return rawURL, nil
 }
 
-const attrNameShiftHeadings = "shiftHeadings"
+const (
+	attrNameShiftHeadings = "shiftHeadings"
+	attrNameFromHeadings  = "fromHeadings"
+)
 
 // maxHeadingShift is the largest shift with an effect: it takes a heading
 // from the first level to the sixth, or back
 const maxHeadingShift = 5
 
-func getNodeShiftHeadingsAttribute(node ast.Node) (int, error) {
-	shiftHeadingsAttrValue, exists := node.AttributeString(attrNameShiftHeadings)
+// maxFromHeadings is the smallest value that excludes every section: no
+// heading goes past the sixth level
+const maxFromHeadings = 7
+
+// getNodeIntAttribute returns the integer value of the given attribute, or
+// 0 when the node does not have it. A value that is not an integer is an
+// error, so that a typo does not pass for the default. The value is kept
+// between lowest and highest, beyond which it has no further effect.
+func getNodeIntAttribute(node ast.Node, name string, lowest, highest int64) (int, error) {
+	attrValue, exists := node.AttributeString(name)
 	if !exists {
-		return 0, errors.Errorf("attribute '%s' not found", attrNameShiftHeadings)
+		return 0, nil
 	}
 
-	rawShiftHeadings, ok := shiftHeadingsAttrValue.(string)
+	raw, ok := attrValue.(string)
 	if !ok {
-		return 0, errors.Errorf("unexpected value type '%T' for '%s' attribute", shiftHeadingsAttrValue, attrNameShiftHeadings)
+		return 0, errors.Errorf("unexpected value type '%T' for '%s' attribute", attrValue, name)
 	}
 
-	shiftHeadings, err := strconv.ParseInt(rawShiftHeadings, 10, 64)
+	value, err := strconv.ParseInt(raw, 10, 64)
 	if err != nil {
-		return 0, errors.WithStack(err)
+		return 0, errors.Errorf("invalid value '%s' for '%s' attribute: expected an integer", raw, name)
 	}
 
 	// Bound the value before the conversion, which would truncate a large
 	// one where int has 32 bits
-	return int(min(max(shiftHeadings, -maxHeadingShift), maxHeadingShift)), nil
-}
-
-const attrNameFromHeadings = "fromHeadings"
-
-func getNodeFromHeadingsAttribute(node ast.Node) (int, error) {
-	fromHeadingsAttrValue, exists := node.AttributeString(attrNameFromHeadings)
-	if !exists {
-		return 0, errors.Errorf("attribute '%s' not found", attrNameFromHeadings)
-	}
-
-	rawFromHeadings, ok := fromHeadingsAttrValue.(string)
-	if !ok {
-		return 0, errors.Errorf("unexpected value type '%T' for '%s' attribute", attrNameFromHeadings, attrNameShiftHeadings)
-	}
-
-	fromHeadings, err := strconv.ParseInt(rawFromHeadings, 10, 64)
-	if err != nil {
-		return 0, errors.WithStack(err)
-	}
-
-	return int(fromHeadings), nil
+	return int(min(max(value, lowest), highest)), nil
 }
 
 func parseNodeURLAttribute(basePath resolver.Path, node ast.Node) (resolver.Path, string, error) {

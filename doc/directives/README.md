@@ -59,14 +59,14 @@ For example, to include only the `## API` section of a file:
 - **Optional**
 - **Type: `int`**
 
-Only include sections that match the given heading level threshold.
+Only include sections that match the given heading level threshold. A value that is not an integer stops the render with an error.
 
 #### `shiftHeadings="<levelShift>"`
 
 - **Optional**
 - **Type: `int`**
 
-Shift the included headings by the given amount.
+Shift the included headings by the given amount. A value that is not an integer stops the render with an error.
 
 ## `:toc{minLevel="<minLevel>", maxLevel="<maxLevel>"}`
 
