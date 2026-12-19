@@ -157,7 +157,7 @@ func (t *NodeTransformer) excludeSections(root ast.Node, minLevel int) error {
 func (t *NodeTransformer) shiftHeadings(root ast.Node, shift int) error {
 	// A heading has a level from 1 to 6, whatever the shift. Bounding the
 	// shift first keeps the sum from overflowing on an extreme value.
-	shift = min(max(shift, -5), 5)
+	shift = min(max(shift, -maxHeadingShift), maxHeadingShift)
 
 	err := ast.Walk(root, func(node ast.Node, entering bool) (ast.WalkStatus, error) {
 		if !entering {
@@ -259,6 +259,10 @@ func getNodeURLAttribute(node ast.Node) (string, error) {
 
 const attrNameShiftHeadings = "shiftHeadings"
 
+// maxHeadingShift is the largest shift with an effect: it takes a heading
+// from the first level to the sixth, or back
+const maxHeadingShift = 5
+
 func getNodeShiftHeadingsAttribute(node ast.Node) (int, error) {
 	shiftHeadingsAttrValue, exists := node.AttributeString(attrNameShiftHeadings)
 	if !exists {
@@ -275,7 +279,9 @@ func getNodeShiftHeadingsAttribute(node ast.Node) (int, error) {
 		return 0, errors.WithStack(err)
 	}
 
-	return int(shiftHeadings), nil
+	// Bound the value before the conversion, which would truncate a large
+	// one where int has 32 bits
+	return int(min(max(shiftHeadings, -maxHeadingShift), maxHeadingShift)), nil
 }
 
 const attrNameFromHeadings = "fromHeadings"
