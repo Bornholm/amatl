@@ -61,7 +61,7 @@ var (
 	flagTemplateVars = altsrc.NewStringFlag(&cli.StringFlag{
 		Name:  paramTemplateVars,
 		Value: "",
-		Usage: "enable templating and use url resource as json injected data",
+		Usage: "url of a json document, exposed to the document template as .Vars",
 	})
 	flagTemplateLeftDelimiter = altsrc.NewStringFlag(&cli.StringFlag{
 		Name:  paramTemplateLeftDelimiter,
@@ -80,7 +80,7 @@ var (
 	})
 	flagHTMLLayoutVars = altsrc.NewStringFlag(&cli.StringFlag{
 		Name:  paramHTMLLayoutVars,
-		Usage: "enable layout templating and use url resource as json injected data",
+		Usage: "url of a json document, exposed to the layout template as .Vars",
 		Value: "",
 	})
 	flagLinkReplacements = altsrc.NewStringSliceFlag(&cli.StringSliceFlag{

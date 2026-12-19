@@ -28,6 +28,28 @@ Amatl also includes the [Sprig function library](https://masterminds.github.io/s
 
 The `env`, `expandenv` and `getHostByName` functions are left out: a template cannot read the environment of the process, or make a DNS lookup. A document is templated together with the files it includes, which may come from another host. To pass a value from the environment to a document, write it to the vars file.
 
+## Writing a literal `{{"{{"}}`
+
+Every document goes through the template step, with or without `--vars`. A `{{"{{"}}` anywhere in it starts a template action, code blocks included, so a document that quotes Helm, Go template, Vue or Jinja code fails to render:
+
+```
+could not render the document as a template [...]: template: :7: function "foo" not defined
+```
+
+There are two ways around it.
+
+Write `{{"{{"}} "{{"{{"}}" {{"}}"}}` wherever you want a `{{"{{"}}` in the output. A closing `{{"}}"}}` needs nothing:
+
+```markdown
+image: {{"{{"}} "{{"{{"}}" {{"}}"}} .Values.image {{"}}"}}
+```
+
+Or change the delimiters for the whole document, with `--template-left-delimiter` and `--template-right-delimiter`. `{{"{{"}}` then stands for itself:
+
+```sh
+amatl render html --template-left-delimiter '<%' --template-right-delimiter '%>' my-doc.md
+```
+
 ## 📄 Using metadata from YAML front matter
 
 Amatl parses YAML front matter and exposes its content through the `.Meta` object in templates. This is particularly useful for static values defined in the document itself.
