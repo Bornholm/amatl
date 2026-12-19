@@ -24,7 +24,7 @@ Turns the document into slides. A horizontal rule (`---`) starts a new slide whe
 
 ### `amatl://website.html`
 
-A responsive layout for publishing Markdown as a web page: a header, a menu on the side, and the document. The page embeds its stylesheets and loads nothing from the network.
+A responsive layout for publishing Markdown as a web page: a header, a menu on the side, and the document. The layout embeds its stylesheets: the page loads nothing from the network, unless the document has a Mermaid diagram, which fetches Mermaid.
 
 [Visit the example website](https://bornholm.github.io/amatl/)
 
@@ -57,9 +57,9 @@ menu:
 ---
 ```
 
-`brand`, `links`, `menu` and `stylesheet` can also be given as layout variables, with `--html-layout-vars`.
+`brand`, `links`, `menu` and `stylesheet` can also be given as layout variables, with `--html-layout-vars`. A layout variable wins over the front matter for `brand` and `links`. For `menu`, the front matter wins.
 
-To show a logo in the header, give the `site-logo` class to an image of the document. The layout moves it next to the brand:
+To show a logo in the header, give the `site-logo` class to an image of the document, or to the paragraph that holds it. The layout moves the image next to the brand and removes that paragraph:
 
 ```markdown
 :attrs{class="site-logo"}

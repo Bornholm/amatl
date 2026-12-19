@@ -17,7 +17,7 @@
   <body>
     {{ $brand := default ( default $title ( get .Meta "brand" ) ) ( get .Vars "brand" ) }}
     {{/* The logo is an image of the document, which the header takes */}}
-    {{ $logo := htmlQueryFirst .Body ".site-logo img" }}
+    {{ $logo := htmlQueryFirst .Body ".site-logo img, img.site-logo" }}
     {{ $body := htmlRemove .Body ".site-logo" }}
     {{ $links := default ( get .Meta "links" ) ( get .Vars "links" ) }}
     <input class="site-menu-toggle" type="checkbox" id="site-menu-toggle" aria-label="Show the menu" />
