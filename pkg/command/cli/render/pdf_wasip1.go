@@ -3,6 +3,8 @@
 package render
 
 import (
+	"slices"
+
 	"github.com/pkg/errors"
 	"github.com/urfave/cli/v2"
 )
@@ -15,7 +17,12 @@ func PDF() *cli.Command {
 		Name:            "pdf",
 		Usage:           "not available in this build: render html, then print the page",
 		SkipFlagParsing: true,
-		Action: func(_ *cli.Context) error {
+		Action: func(ctx *cli.Context) error {
+			// The flags are not parsed, so the help is asked for here.
+			if slices.ContainsFunc(ctx.Args().Slice(), func(arg string) bool { return arg == "--help" || arg == "-h" }) {
+				return cli.ShowSubcommandHelp(ctx)
+			}
+
 			return errors.New("the pdf output needs a Chromium, which this WebAssembly build of amatl cannot start: render html, then print the page")
 		},
 	}
