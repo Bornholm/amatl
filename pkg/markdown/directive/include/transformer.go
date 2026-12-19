@@ -155,6 +155,10 @@ func (t *NodeTransformer) excludeSections(root ast.Node, minLevel int) error {
 }
 
 func (t *NodeTransformer) shiftHeadings(root ast.Node, shift int) error {
+	// A heading has a level from 1 to 6, whatever the shift. Bounding the
+	// shift first keeps the sum from overflowing on an extreme value.
+	shift = min(max(shift, -5), 5)
+
 	err := ast.Walk(root, func(node ast.Node, entering bool) (ast.WalkStatus, error) {
 		if !entering {
 			return ast.WalkContinue, nil
@@ -162,7 +166,6 @@ func (t *NodeTransformer) shiftHeadings(root ast.Node, shift int) error {
 
 		switch n := node.(type) {
 		case *ast.Heading:
-			// A heading has a level from 1 to 6, whatever the shift
 			n.Level = min(max(n.Level+shift, 1), 6)
 		default:
 			return ast.WalkContinue, nil
