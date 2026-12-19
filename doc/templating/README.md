@@ -26,6 +26,28 @@ Here my value will be replaced: {{"{{"}} .Vars.foo {{"}}"}}
 
 Amatl also includes the [full Sprig function library](https://masterminds.github.io/sprig/) to enhance template expressions with string manipulation, logic functions, and more.
 
+## Writing a literal `{{"{{"}}`
+
+Every document goes through the template step, with or without `--vars`. A `{{"{{"}}` anywhere in it starts a template action, code blocks included, so a document that quotes Helm, Go template, Vue or Jinja code fails to render:
+
+```
+could not render the document as a template [...]: template: :7: function "foo" not defined
+```
+
+There are two ways around it.
+
+Write `{{"{{"}} "{{"{{"}}" {{"}}"}}` wherever you want a `{{"{{"}}` in the output. A closing `{{"}}"}}` needs nothing:
+
+```markdown
+image: {{"{{"}} "{{"{{"}}" {{"}}"}} .Values.image {{"}}"}}
+```
+
+Or change the delimiters for the whole document, with `--template-left-delimiter` and `--template-right-delimiter`. `{{"{{"}}` then stands for itself:
+
+```sh
+amatl render html --template-left-delimiter '<%' --template-right-delimiter '%>' my-doc.md
+```
+
 ## 📄 Using metadata from YAML front matter
 
 Amatl parses YAML front matter and exposes its content through the `.Meta` object in templates. This is particularly useful for static values defined in the document itself.
