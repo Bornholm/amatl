@@ -35,3 +35,30 @@ func TestIncludeInvalidIntAttribute(t *testing.T) {
 		})
 	}
 }
+
+// TestIncludeValidIntAttribute checks that an integer value is applied, quoted
+// or not, and that an include without the attributes is left as it is
+func TestIncludeValidIntAttribute(t *testing.T) {
+	html, err := transformContainerTestData(t, "testdata/include-valid-int")
+	if err != nil {
+		t.Fatalf("%+v", err)
+	}
+
+	for _, expected := range []string{
+		// shiftHeadings=2
+		`<h3 id="first">First</h3>`,
+		`<h4 id="second">Second</h4>`,
+		// no attribute
+		`<h3 id="other">Other</h3>`,
+		// fromHeadings="2", which drops the first level
+		`<h2 id="second-1">Second</h2>`,
+	} {
+		if !strings.Contains(html, expected) {
+			t.Errorf("expected %q in html:\n%s", expected, html)
+		}
+	}
+
+	if strings.Contains(html, `<h1 id="first`) {
+		t.Errorf("unexpected level 1 heading 'First' in html:\n%s", html)
+	}
+}
