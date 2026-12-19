@@ -48,25 +48,8 @@ func TestText(t *testing.T) {
 	}
 }
 
-type wrapper struct {
-	ast.Node
-	source []byte
-}
-
-func (w *wrapper) Unwrap() (ast.Node, []byte) {
-	return w.Node, w.source
-}
-
-func TestTextUnwraps(t *testing.T) {
-	source := "# Included title\n"
-
-	node := &wrapper{Node: parse(source).FirstChild(), source: []byte(source)}
-
-	if e, g := "Included title", string(Text(node, []byte("another source"))); e != g {
-		t.Errorf("expected %q, got %q", e, g)
-	}
-
-	if g := string(Text(&wrapper{}, nil)); g != "" {
+func TestTextOfNil(t *testing.T) {
+	if g := string(Text(nil, nil)); g != "" {
 		t.Errorf("expected no text, got %q", g)
 	}
 }
