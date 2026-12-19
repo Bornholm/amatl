@@ -1,12 +1,11 @@
+<!DOCTYPE html>
 <html>
   <head>
-    <title>
-      {{ default ( default ( htmlTextContent .Body "h1:first-of-type" ) ( get .Meta "title" ) ) ( get .Vars "title" ) }}
-    </title>
+    {{ $title := default ( default ( htmlTextContent .Body "h1:first-of-type" ) ( get .Meta "title" ) ) ( get .Vars "title" ) }}
+    <title>{{ $title }}</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href={{ resolve .Context
-    "https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css" }} />
+    <link rel="stylesheet" href={{ resolve .Context "amatl://website.css" "text/css" }} />
     <link rel="stylesheet" href={{ resolve .Context "amatl://components.css" "text/css" }} />
     {{ if ne ( get .Meta "stylesheet" ) "" }}
     <link rel="stylesheet" href="{{ get .Meta "stylesheet" }}" />
@@ -16,45 +15,56 @@
     {{ end }}
   </head>
   <body>
-    <div class="container is-fluid">
-      <div class="columns is-desktop">
-        <div class="column is-2-desktop is-hidden-touch">
-          <section class="section px-0">
-            <aside class="menu">
-              {{ $menu := default ( get .Vars "menu" ) ( get .Meta "menu" ) }} 
-              {{ if $menu }} 
-              {{ range $menuItem := $menu }}
-                <p class="menu-label">{{ get $menuItem "label" }}</p>
-                <ul class="menu-list">
-                  {{ range $subItem := $menuItem.items }}
-                  <li>
-                    <a href={{ default  "#" ( get $subItem "href" ) }}>{{ get $subItem "label" }}</a>
-                    {{ if $subItem.items }}
-                    <ul>
-                      {{ range $subItem := $subItem.items }}
-                      <li><a href={{ default  "#" ( get $subItem "href" ) }}>{{ get $subItem "label" }}</a></li>
-                      {{ end }}
-                    </ul>
-                    {{ end }}
-                  </li>
-                  {{ end }}
-                </ul>
+    {{ $brand := default ( default $title ( get .Meta "brand" ) ) ( get .Vars "brand" ) }}
+    {{/* The logo is an image of the document, which the header takes */}}
+    {{ $logo := htmlQueryFirst .Body ".site-logo img" }}
+    {{ $body := htmlRemove .Body ".site-logo" }}
+    {{ $links := default ( get .Meta "links" ) ( get .Vars "links" ) }}
+    <input class="site-menu-toggle" type="checkbox" id="site-menu-toggle" aria-label="Show the menu" />
+    <header class="site-header">
+      {{ if or $brand $logo }}
+      <a class="site-brand" href="#">
+        {{ $logo }}
+        {{ if $brand }}<span>{{ $brand }}</span>{{ end }}
+      </a>
+      {{ end }}
+      <label class="site-menu-button" for="site-menu-toggle">Menu</label>
+      {{ if $links }}
+      <nav class="site-links">
+        {{ range $link := $links }}
+        <a href={{ default "#" ( get $link "href" ) }}>{{ get $link "label" }}</a>
+        {{ end }}
+      </nav>
+      {{ end }}
+    </header>
+    <div class="site-page">
+      <nav class="site-menu">
+        {{ $menu := default ( get .Vars "menu" ) ( get .Meta "menu" ) }}
+        {{ if $menu }}
+        {{ range $menuItem := $menu }}
+          <p class="site-menu-label">{{ get $menuItem "label" }}</p>
+          <ul>
+            {{ range $subItem := $menuItem.items }}
+            <li>
+              <a href={{ default  "#" ( get $subItem "href" ) }}>{{ get $subItem "label" }}</a>
+              {{ if $subItem.items }}
+              <ul>
+                {{ range $subItem := $subItem.items }}
+                <li><a href={{ default  "#" ( get $subItem "href" ) }}>{{ get $subItem "label" }}</a></li>
+                {{ end }}
+              </ul>
               {{ end }}
-              {{ else }} 
-              {{ $tocSelector := default "ul:first-of-type" ( get .Meta "tocSelector" ) }}
-                {{ $toc := htmlAddAttr ( htmlQueryFirst .Body $tocSelector ) $tocSelector "class" "menu-list" }}
-                <p class="menu-label">Menu</p>
-                {{ $toc }}
-              {{ end }}
-            </aside>
-          </section>
-        </div>
-        <div class="column is-10-desktop">
-          <section class="section">
-            <div class="content">{{ .Body }}</div>
-          </section>
-        </div>
-      </div>
+            </li>
+            {{ end }}
+          </ul>
+        {{ end }}
+        {{ else }}
+        {{ $tocSelector := default "ul:first-of-type" ( get .Meta "tocSelector" ) }}
+          <p class="site-menu-label">Menu</p>
+          {{ htmlQueryFirst $body $tocSelector }}
+        {{ end }}
+      </nav>
+      <main class="site-content">{{ $body }}</main>
     </div>
   </body>
 </html>
