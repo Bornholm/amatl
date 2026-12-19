@@ -1,6 +1,7 @@
 package include
 
 import (
+	"github.com/Bornholm/amatl/pkg/markdown/nodetext"
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/text"
 )
@@ -238,7 +239,12 @@ func (n *Node) SortChildren(comparator func(n1 ast.Node, n2 ast.Node) int) {
 
 // Text implements ast.Node.
 func (n *Node) Text(source []byte) []byte {
-	return n.wrapped.Text(n.source)
+	return nodetext.Text(n.wrapped, n.source)
+}
+
+// Unwrap implements nodetext.Unwrapper.
+func (n *Node) Unwrap() (ast.Node, []byte) {
+	return n.wrapped, n.source
 }
 
 // Type implements ast.Node.

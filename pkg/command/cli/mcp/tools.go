@@ -12,6 +12,7 @@ import (
 	"strings"
 
 	"github.com/Bornholm/amatl/pkg/markdown/directive/container"
+	"github.com/Bornholm/amatl/pkg/markdown/nodetext"
 	mdrenderer "github.com/Bornholm/amatl/pkg/markdown/renderer/markdown"
 	"github.com/Bornholm/amatl/pkg/markdown/renderer/markdown/node"
 	"github.com/Bornholm/amatl/pkg/markdown/selector"
@@ -180,7 +181,7 @@ func (srv *mcpServer) handleListSections(
 		}
 		sections = append(sections, SectionInfo{
 			Selector: headingSelector(heading, source),
-			Title:    string(heading.Text(source)),
+			Title:    string(nodetext.Text(heading, source)),
 			Level:    heading.Level,
 		})
 		return ast.WalkContinue, nil
@@ -332,7 +333,7 @@ func buildTOCTree(doc ast.Node, source []byte) ([]*TOCEntry, error) {
 
 		entry := &TOCEntry{
 			Level:    heading.Level,
-			Title:    string(heading.Text(source)),
+			Title:    string(nodetext.Text(heading, source)),
 			Selector: headingSelector(heading, source),
 		}
 
@@ -379,7 +380,7 @@ func headingSelector(heading *ast.Heading, source []byte) string {
 		}
 	}
 
-	title := string(heading.Text(source))
+	title := string(nodetext.Text(heading, source))
 	return tag + `:contains("` + escapeContains(title) + `")`
 }
 

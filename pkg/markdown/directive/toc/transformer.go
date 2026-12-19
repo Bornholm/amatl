@@ -6,6 +6,7 @@ import (
 
 	"github.com/Bornholm/amatl/pkg/markdown/directive"
 	"github.com/Bornholm/amatl/pkg/markdown/directive/include"
+	"github.com/Bornholm/amatl/pkg/markdown/nodetext"
 	"github.com/pkg/errors"
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/parser"
@@ -134,7 +135,7 @@ func buildTree(root ast.Node, reader text.Reader, minLevel int, maxLevel int) ([
 	var lastInserted *tocItem
 
 	appendHeading := func(heading *ast.Heading) {
-		label := heading.Text(reader.Source())
+		label := nodetext.Text(heading, reader.Source())
 
 		if heading.Level < minLevel || heading.Level > maxLevel {
 			return

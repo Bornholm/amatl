@@ -3,6 +3,7 @@ package selector
 import (
 	"strings"
 
+	"github.com/Bornholm/amatl/pkg/markdown/nodetext"
 	"github.com/yuin/goldmark/ast"
 	extast "github.com/yuin/goldmark/extension/ast"
 )
@@ -33,7 +34,7 @@ func nodeMatches(node ast.Node, sel simpleSelector, source []byte) bool {
 		return false
 	}
 	if sel.contains != "" {
-		text := strings.TrimSpace(string(node.Text(source)))
+		text := strings.TrimSpace(string(nodetext.Text(node, source)))
 		if !globMatch(sel.contains, text) {
 			return false
 		}

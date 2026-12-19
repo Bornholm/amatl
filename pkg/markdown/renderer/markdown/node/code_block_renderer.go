@@ -20,7 +20,7 @@ func (*CodeBlockRenderer) Render(r *markdown.Render, node ast.Node, entering boo
 
 	var lang []byte
 	if fencedNode, isFenced := node.(*ast.FencedCodeBlock); isFenced && fencedNode.Info != nil {
-		lang = fencedNode.Info.Text(r.Source())
+		lang = fencedNode.Info.Value(r.Source())
 		_, _ = r.Writer().Write(lang)
 		for _, elt := range bytes.Fields(lang) {
 			elt = bytes.TrimSpace(bytes.TrimLeft(elt, ". "))
