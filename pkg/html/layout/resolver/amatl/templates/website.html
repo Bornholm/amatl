@@ -60,8 +60,11 @@
         {{ end }}
         {{ else }}
         {{ $tocSelector := default "ul:first-of-type" ( get .Meta "tocSelector" ) }}
+        {{ $toc := htmlQueryFirst $body $tocSelector }}
+        {{ if $toc }}
           <p class="site-menu-label">Menu</p>
-          {{ htmlQueryFirst $body $tocSelector }}
+          {{ $toc }}
+        {{ end }}
         {{ end }}
       </nav>
       <main class="site-content">{{ $body }}</main>
