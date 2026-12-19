@@ -38,3 +38,30 @@ func TestTemplateErrorHint(t *testing.T) {
 		t.Errorf("expected %q, got %q", e, g)
 	}
 }
+
+// TestTemplateErrorHintWithDelimiters checks that the hint is written with
+// the delimiters of the document, and that the escape it gives works
+func TestTemplateErrorHintWithDelimiters(t *testing.T) {
+	newTransformer := func() pipeline.Transformer {
+		return pipeline.Pipeline(TemplateMiddleware(WithDelimiters("<%", "%>")))
+	}
+
+	err := newTransformer().Transform(context.Background(), pipeline.NewPayload([]byte("<% foo %>")))
+	if err == nil {
+		t.Fatal("expected an error")
+	}
+
+	if expected := `a literal "<%" must be written <% "<%" %>`; !strings.Contains(err.Error(), expected) {
+		t.Errorf("expected %q in error: %v", expected, err)
+	}
+
+	payload := pipeline.NewPayload([]byte(`<% "<%" %> foo %> and {{ bar }}`))
+
+	if err := newTransformer().Transform(context.Background(), payload); err != nil {
+		t.Fatalf("%+v", err)
+	}
+
+	if e, g := "<% foo %> and {{ bar }}", string(payload.GetData()); e != g {
+		t.Errorf("expected %q, got %q", e, g)
+	}
+}
