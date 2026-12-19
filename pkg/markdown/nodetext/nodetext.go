@@ -9,6 +9,12 @@ import (
 	"github.com/yuin/goldmark/ast"
 )
 
+// softLineBreaker is a node that may end with a soft line break, as
+// ast.Text does
+type softLineBreaker interface {
+	SoftLineBreak() bool
+}
+
 // Text returns the text of the given node.
 //
 // A paragraph, a text block, a code block and an HTML block give their raw
@@ -54,7 +60,7 @@ func write(buf *bytes.Buffer, n ast.Node, source []byte) {
 		for child := n.FirstChild(); child != nil; child = child.NextSibling() {
 			write(buf, child, source)
 
-			if text, ok := child.(*ast.Text); ok && text.SoftLineBreak() {
+			if breaker, ok := child.(softLineBreaker); ok && breaker.SoftLineBreak() {
 				buf.WriteByte('\n')
 			}
 		}
