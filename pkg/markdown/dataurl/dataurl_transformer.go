@@ -81,11 +81,7 @@ func (t *Transformer) toDataURL(ctx context.Context, destination string) (*datau
 		return nil, errors.Wrapf(err, "could not resolve resource '%s'", destination)
 	}
 
-	defer func() {
-		if err := resourceReader.Close(); err != nil {
-			panic(errors.Wrapf(err, "could not close resource '%s'", destination))
-		}
-	}()
+	defer resolver.CloseReader(ctx, resourceReader, destination)
 
 	data, err := io.ReadAll(resourceReader)
 	if err != nil {

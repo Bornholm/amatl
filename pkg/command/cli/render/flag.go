@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"log/slog"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -163,11 +164,7 @@ func getVars(ctx *cli.Context, param string) (map[string]any, error) {
 		return nil, errors.WithStack(err)
 	}
 
-	defer func() {
-		if err := reader.Close(); err != nil {
-			panic(errors.WithStack(err))
-		}
-	}()
+	defer resolver.CloseReader(ctx.Context, reader, path.String())
 
 	transformed := transform.NewNewlineReader(reader)
 
@@ -255,6 +252,35 @@ func getOutput(ctx *cli.Context) (io.WriteCloser, error) {
 	return file, nil
 }
 
+// writeOutput writes the given data to the output of the command
+func writeOutput(ctx *cli.Context, data []byte) error {
+	output, err := getOutput(ctx)
+	if err != nil {
+		return errors.WithStack(err)
+	}
+
+	return writeAndClose(ctx.Context, output, data)
+}
+
+// writeAndClose writes the given data to the output, then closes it.
+// Closing the output flushes it, so a failure to close is a failure to
+// write, and is returned as such.
+func writeAndClose(ctx context.Context, output io.WriteCloser, data []byte) error {
+	if _, err := output.Write(data); err != nil {
+		if closeErr := output.Close(); closeErr != nil {
+			slog.WarnContext(ctx, "could not close output", slog.Any("error", closeErr))
+		}
+
+		return errors.Wrap(err, "could not write output")
+	}
+
+	if err := output.Close(); err != nil {
+		return errors.Wrap(err, "could not close output")
+	}
+
+	return nil
+}
+
 func getLinkReplacements(ctx *cli.Context) (map[string]string, error) {
 	rawLinkReplacements := ctx.StringSlice(paramLinkReplacements)
 
@@ -287,11 +313,7 @@ func getMarkdownSource(ctx *cli.Context) (resolver.Path, []byte, error) {
 		return "", nil, errors.WithStack(err)
 	}
 
-	defer func() {
-		if err := reader.Close(); err != nil {
-			panic(errors.WithStack(err))
-		}
-	}()
+	defer resolver.CloseReader(ctx.Context, reader, path.String())
 
 	transformed := transform.NewNewlineReader(reader)
 
@@ -354,11 +376,7 @@ func NewResolvedInputSource(ctx context.Context, urlStr string) (altsrc.InputSou
 		return nil, errors.WithStack(err)
 	}
 
-	defer func() {
-		if err := reader.Close(); err != nil {
-			panic(errors.WithStack(err))
-		}
-	}()
+	defer resolver.CloseReader(ctx, reader, path.String())
 
 	transformed := transform.NewNewlineReader(reader)
 
