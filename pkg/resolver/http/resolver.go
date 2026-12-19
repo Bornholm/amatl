@@ -39,7 +39,7 @@ func (*Resolver) Resolve(ctx context.Context, path resolver.Path) (io.ReadCloser
 	// The credentials only go to the hosts they were declared for: a
 	// document also loads resources from hosts that must not receive them
 	requestPath := path
-	if (username != "" || password != "") && isBasicAuthHost(ctx, path.Host()) {
+	if (username != "" || password != "") && isBasicAuthHost(ctx, path) {
 		requestPath = path.WithAuth(username, password)
 	}
 
@@ -64,10 +64,11 @@ func (*Resolver) Resolve(ctx context.Context, path resolver.Path) (io.ReadCloser
 
 var warnMissingBasicAuthHosts sync.Once
 
-// isBasicAuthHost reports whether the given host, with or without its port,
-// is one of the comma-separated hosts of AMATL_HTTP_BASIC_AUTH_HOSTS. An
-// entry with a port only matches that port.
-func isBasicAuthHost(ctx context.Context, host string) bool {
+// isBasicAuthHost reports whether the host of the given URL is one of the
+// comma-separated hosts of AMATL_HTTP_BASIC_AUTH_HOSTS. An entry without a
+// port matches the host on any port. An entry with a port only matches that
+// port, which is 80 or 443 for a URL that does not name one.
+func isBasicAuthHost(ctx context.Context, path resolver.Path) bool {
 	rawHosts := strings.TrimSpace(os.Getenv(envBasicAuthHosts))
 	if rawHosts == "" {
 		warnMissingBasicAuthHosts.Do(func() {
@@ -77,11 +78,21 @@ func isBasicAuthHost(ctx context.Context, host string) bool {
 		return false
 	}
 
-	host = strings.ToLower(host)
+	u, err := path.URL()
+	if err != nil {
+		return false
+	}
 
-	hostname := host
-	if h, _, err := net.SplitHostPort(host); err == nil {
-		hostname = h
+	hostname := strings.ToLower(u.Hostname())
+
+	port := u.Port()
+	if port == "" {
+		switch u.Scheme {
+		case "http":
+			port = "80"
+		case "https":
+			port = "443"
+		}
 	}
 
 	for _, allowed := range strings.Split(rawHosts, ",") {
@@ -90,7 +101,17 @@ func isBasicAuthHost(ctx context.Context, host string) bool {
 			continue
 		}
 
-		if allowed == host || allowed == hostname {
+		allowedHostname, allowedPort, err := net.SplitHostPort(allowed)
+		if err != nil {
+			// No port in the entry. An IPv6 address comes in brackets.
+			allowedHostname, allowedPort = strings.Trim(allowed, "[]"), ""
+		}
+
+		if allowedHostname != hostname {
+			continue
+		}
+
+		if allowedPort == "" || allowedPort == port {
 			return true
 		}
 	}
