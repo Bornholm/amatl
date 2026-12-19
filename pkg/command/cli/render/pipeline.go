@@ -12,7 +12,7 @@ import (
 	"github.com/Bornholm/amatl/pkg/markdown/directive"
 	"github.com/Bornholm/amatl/pkg/pipeline"
 	"github.com/Bornholm/amatl/pkg/resolver"
-	"github.com/Masterminds/sprig/v3"
+	"github.com/Bornholm/amatl/pkg/templatefuncs"
 	"github.com/pkg/errors"
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/parser"
@@ -58,7 +58,7 @@ type TemplateTransformerOptionFunc func(opts *TemplateTransformerOptions)
 func NewTemplateTransformerOptions(funcs ...TemplateTransformerOptionFunc) *TemplateTransformerOptions {
 	opts := &TemplateTransformerOptions{
 		Vars:  map[string]any{},
-		Funcs: sprig.FuncMap(),
+		Funcs: templatefuncs.Text(),
 	}
 	for _, fn := range funcs {
 		fn(opts)

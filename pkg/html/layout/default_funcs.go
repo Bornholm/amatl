@@ -9,7 +9,7 @@ import (
 	"strings"
 
 	"github.com/Bornholm/amatl/pkg/resolver"
-	"github.com/Masterminds/sprig/v3"
+	"github.com/Bornholm/amatl/pkg/templatefuncs"
 	"github.com/andybalholm/cascadia"
 	"github.com/pkg/errors"
 	"github.com/vincent-petithory/dataurl"
@@ -17,7 +17,7 @@ import (
 )
 
 func DefaultFuncs(resolver resolver.Resolver) template.FuncMap {
-	funcs := sprig.FuncMap()
+	funcs := templatefuncs.HTML()
 	funcs["htmlQueryFirst"] = htmlQueryFirst
 	funcs["htmlQueryAll"] = htmlQueryAll
 	funcs["htmlSplit"] = htmlSplit
