@@ -3,6 +3,7 @@ package render
 import (
 	"bytes"
 	"context"
+	"fmt"
 	"log/slog"
 	"runtime"
 	"text/template"
@@ -46,10 +47,24 @@ func parseDocument(parse parser.Parser, reader text.Reader, pc parser.Context) (
 	return parse.Parse(reader, parser.WithContext(pc)), nil
 }
 
-// templateErrorHint prefixes an error of the template step. The step always
-// runs, so a document that only quotes template code fails here, and its
-// author may not know that the document is a template at all.
-const templateErrorHint = `could not render the document as a template (a literal "{{" must be written {{ "{{" }}, or the delimiters changed with --template-left-delimiter and --template-right-delimiter)`
+// templateErrorHint returns the prefix of an error of the template step,
+// for the given delimiters. The step always runs, so a document that only
+// quotes template code fails here, and its author may not know that the
+// document is a template at all.
+func templateErrorHint(left, right string) string {
+	if left == "" {
+		left = "{{"
+	}
+
+	if right == "" {
+		right = "}}"
+	}
+
+	return fmt.Sprintf(
+		`could not render the document as a template (a literal %q must be written %s %q %s, or the delimiters changed with --template-left-delimiter and --template-right-delimiter)`,
+		left, left, left, right,
+	)
+}
 
 type TemplateTransformerOptions struct {
 	Vars           map[string]any
@@ -104,7 +119,7 @@ func TemplateMiddleware(funcs ...TemplateTransformerOptionFunc) pipeline.Middlew
 
 			tmpl, err := tmpl.Parse(string(data))
 			if err != nil {
-				return errors.Wrap(err, templateErrorHint)
+				return errors.Wrap(err, templateErrorHint(opts.LeftDelimiter, opts.RightDelimiter))
 			}
 
 			meta, ok := pipeline.GetAttribute[map[string]any](payload, attrMeta)
@@ -123,7 +138,7 @@ func TemplateMiddleware(funcs ...TemplateTransformerOptionFunc) pipeline.Middlew
 			var doc bytes.Buffer
 
 			if err := tmpl.Execute(&doc, vars); err != nil {
-				return errors.Wrap(err, templateErrorHint)
+				return errors.Wrap(err, templateErrorHint(opts.LeftDelimiter, opts.RightDelimiter))
 			}
 
 			payload.SetData(doc.Bytes())
