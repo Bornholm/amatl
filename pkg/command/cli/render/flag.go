@@ -143,10 +143,9 @@ var (
 		Usage: "pdf header template",
 		Value: DefaultPDFHeaderTemplate,
 	})
-	flagPDFNoSandbox = altsrc.NewStringFlag(&cli.StringFlag{
+	flagPDFNoSandbox = altsrc.NewBoolFlag(&cli.BoolFlag{
 		Name:  paramPDFNoSandbox,
 		Usage: "disable chrome sandboxing",
-		Value: DefaultPDFHeaderTemplate,
 	})
 )
 
