@@ -16,5 +16,8 @@ These URL schemes can be used consistently across the application, including whe
 >
 > - `AMATL_HTTP_BASIC_AUTH_USERNAME`
 > - `AMATL_HTTP_BASIC_AUTH_PASSWORD`
+> - `AMATL_HTTP_BASIC_AUTH_HOSTS`, the hosts that receive the credentials, separated by commas, for example `docs.example.com,assets.example.com:8443`
 >
-> When these variables are set, credentials are automatically applied to all HTTP(S) requests during URL resolution.
+> The credentials are sent only to the hosts of `AMATL_HTTP_BASIC_AUTH_HOSTS`. An entry without a port matches the host on any port. Requests to other hosts go without credentials, so a document can load a stylesheet or an image from a third party without handing it your password.
+>
+> If `AMATL_HTTP_BASIC_AUTH_HOSTS` is not set, the credentials are sent to no host and amatl logs a warning.
