@@ -208,54 +208,62 @@ func htmlSplit(rawHTML template.HTML, query string) ([]template.HTML, error) {
 		return nil, errors.WithStack(err)
 	}
 
-	appendBlock := func(block []html.Node) error {
+	// The children of the body, grouped by the separators between them
+	blocks := [][]*html.Node{{}}
+
+	for child := body.FirstChild; child != nil; child = child.NextSibling {
+		if splitSelector.Match(child) {
+			blocks = append(blocks, []*html.Node{})
+			continue
+		}
+
+		last := len(blocks) - 1
+		blocks[last] = append(blocks[last], child)
+	}
+
+	// A separator opening or closing the document delimits nothing: drop the
+	// blank block it leaves, which would otherwise render as an empty part.
+	// A blank block between two separators is kept, as it may be intended.
+	for len(blocks) > 0 && isBlankBlock(blocks[0]) {
+		blocks = blocks[1:]
+	}
+
+	for len(blocks) > 0 && isBlankBlock(blocks[len(blocks)-1]) {
+		blocks = blocks[:len(blocks)-1]
+	}
+
+	for _, block := range blocks {
 		var el bytes.Buffer
 
 		for _, n := range block {
-			if n.Type == html.ErrorNode {
-				continue
-			}
-
-			if err := html.Render(&el, &n); err != nil {
-				return errors.WithStack(err)
+			if err := html.Render(&el, n); err != nil {
+				return nil, errors.WithStack(err)
 			}
 		}
 
 		elements = append(elements, template.HTML(el.String()))
-
-		return nil
-	}
-
-	currentBlock := make([]html.Node, 0)
-
-	child := body.FirstChild
-	for {
-		if child == nil {
-			break
-		}
-
-		matches := splitSelector.Match(child)
-
-		if !matches {
-			currentBlock = append(currentBlock, *child)
-			child = child.NextSibling
-			continue
-		}
-
-		if err := appendBlock(currentBlock); err != nil {
-			return nil, errors.WithStack(err)
-		}
-
-		clear(currentBlock)
-
-		child = child.NextSibling
-	}
-
-	if err := appendBlock(currentBlock); err != nil {
-		return nil, errors.WithStack(err)
 	}
 
 	return elements, nil
+}
+
+// isBlankBlock reports whether the given nodes hold nothing to display:
+// no element, and no text other than white space
+func isBlankBlock(block []*html.Node) bool {
+	for _, n := range block {
+		switch n.Type {
+		case html.TextNode:
+			if strings.TrimSpace(n.Data) != "" {
+				return false
+			}
+		case html.CommentNode:
+			continue
+		default:
+			return false
+		}
+	}
+
+	return true
 }
 
 func getResolveFunc(res resolver.Resolver) func(ctx context.Context, rawURL string, mimeTypes ...string) (template.URL, error) {

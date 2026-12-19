@@ -89,3 +89,61 @@ func TestHTMLSplitKeepsNestedRules(t *testing.T) {
 		}
 	}
 }
+
+func TestHTMLSplitDropsBlankEdges(t *testing.T) {
+	testCases := []struct {
+		name     string
+		body     template.HTML
+		expected []template.HTML
+	}{
+		{
+			name:     "trailing separator",
+			body:     "<h1>One</h1>\n<hr>\n<h1>Two</h1>\n<hr>\n",
+			expected: []template.HTML{"<h1>One</h1>\n", "\n<h1>Two</h1>\n"},
+		},
+		{
+			name:     "leading separator",
+			body:     "<hr>\n<h1>One</h1>",
+			expected: []template.HTML{"\n<h1>One</h1>"},
+		},
+		{
+			name:     "blank part between two separators",
+			body:     "<h1>One</h1><hr>\n<hr><h1>Two</h1>",
+			expected: []template.HTML{"<h1>One</h1>", "\n", "<h1>Two</h1>"},
+		},
+		{
+			name:     "many parts",
+			body:     "<p>1</p><hr><p>2</p><hr><p>3</p><hr><p>4</p>",
+			expected: []template.HTML{"<p>1</p>", "<p>2</p>", "<p>3</p>", "<p>4</p>"},
+		},
+		{
+			name:     "only separators",
+			body:     "<hr><hr>",
+			expected: []template.HTML{},
+		},
+		{
+			name:     "no separator",
+			body:     "<p>1</p>",
+			expected: []template.HTML{"<p>1</p>"},
+		},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			parts, err := htmlSplit(tc.body, "hr")
+			if err != nil {
+				t.Fatalf("%+v", err)
+			}
+
+			if len(parts) != len(tc.expected) {
+				t.Fatalf("htmlSplit: expected %d parts, got %d: %q", len(tc.expected), len(parts), parts)
+			}
+
+			for i := range tc.expected {
+				if parts[i] != tc.expected[i] {
+					t.Errorf("htmlSplit: part %d: expected %q, got %q", i, tc.expected[i], parts[i])
+				}
+			}
+		})
+	}
+}
