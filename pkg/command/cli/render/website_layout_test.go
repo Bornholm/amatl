@@ -59,6 +59,11 @@ func TestWebsiteLayoutLogoOnImage(t *testing.T) {
 	if _, content, _ := strings.Cut(html, `<main class="site-content">`); strings.Contains(content, "<img") {
 		t.Errorf("unexpected logo left in the content:\n%s", content)
 	}
+
+	// The document has no list to use as menu
+	if strings.Contains(html, `class="site-menu-label"`) {
+		t.Errorf("unexpected menu label in html:\n%s", html)
+	}
 }
 
 // TestWebsiteLayoutDefaults checks that a document without front matter
