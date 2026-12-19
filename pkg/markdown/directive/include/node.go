@@ -242,11 +242,6 @@ func (n *Node) Text(source []byte) []byte {
 	return nodetext.Text(n.wrapped, n.source)
 }
 
-// Unwrap implements nodetext.Unwrapper.
-func (n *Node) Unwrap() (ast.Node, []byte) {
-	return n.wrapped, n.source
-}
-
 // Type implements ast.Node.
 func (n *Node) Type() ast.NodeType {
 	return n.wrapped.Type()

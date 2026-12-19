@@ -9,12 +9,6 @@ import (
 	"github.com/yuin/goldmark/ast"
 )
 
-// Unwrapper is a node that stands for another one whose text segments point
-// into a source of its own, such as the content of an included document
-type Unwrapper interface {
-	Unwrap() (node ast.Node, source []byte)
-}
-
 // Text returns the text of the given node.
 //
 // A paragraph, a text block, a code block and an HTML block give their raw
@@ -29,10 +23,6 @@ func Text(n ast.Node, source []byte) []byte {
 }
 
 func write(buf *bytes.Buffer, n ast.Node, source []byte) {
-	if unwrapper, ok := n.(Unwrapper); ok {
-		n, source = unwrapper.Unwrap()
-	}
-
 	if n == nil {
 		return
 	}
