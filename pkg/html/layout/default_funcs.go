@@ -226,11 +226,13 @@ func htmlSplit(rawHTML template.HTML, query string) ([]template.HTML, error) {
 	// an empty part. Only that one block goes. A blank block between two
 	// separators is kept wherever it is, as it may be intended, and so is
 	// the single block of a content without separator.
-	if len(blocks) > 1 && isBlankBlock(blocks[0]) {
+	hasSeparator := len(blocks) > 1
+
+	if hasSeparator && isBlankBlock(blocks[0]) {
 		blocks = blocks[1:]
 	}
 
-	if len(blocks) > 1 && isBlankBlock(blocks[len(blocks)-1]) {
+	if hasSeparator && len(blocks) > 0 && isBlankBlock(blocks[len(blocks)-1]) {
 		blocks = blocks[:len(blocks)-1]
 	}
 
