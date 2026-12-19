@@ -81,15 +81,17 @@ func printToPDF(html []byte, res *[]byte, opts *PDFTransformerOptions) chromedp.
 		chromedp.ActionFunc(func(ctx context.Context) error {
 			lctx, cancel := context.WithCancel(ctx)
 			defer cancel()
-			var wg sync.WaitGroup
-			wg.Add(2)
+			// Each event closes its channel once: a page can fire
+			// networkIdle more than once.
+			loaded, idle := make(chan struct{}), make(chan struct{})
+			var loadedOnce, idleOnce sync.Once
 			chromedp.ListenTarget(lctx, func(e any) {
 				switch evt := e.(type) {
 				case *page.EventLoadEventFired:
-					wg.Done()
+					loadedOnce.Do(func() { close(loaded) })
 				case *page.EventLifecycleEvent:
 					if evt.Name == "networkIdle" {
-						wg.Done()
+						idleOnce.Do(func() { close(idle) })
 					}
 				}
 			})
@@ -100,7 +102,14 @@ func printToPDF(html []byte, res *[]byte, opts *PDFTransformerOptions) chromedp.
 			if err := page.SetDocumentContent(frameTree.Frame.ID, string(html)).Do(ctx); err != nil {
 				return errors.WithStack(err)
 			}
-			wg.Wait()
+			// --pdf-timeout bounds a page that never settles.
+			for _, event := range []chan struct{}{loaded, idle} {
+				select {
+				case <-event:
+				case <-ctx.Done():
+					return errors.Wrap(ctx.Err(), "the page did not finish loading")
+				}
+			}
 			return nil
 		}),
 		chromedp.ActionFunc(func(ctx context.Context) error {
