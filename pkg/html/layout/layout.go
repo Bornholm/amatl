@@ -29,11 +29,7 @@ func Render(ctx context.Context, w io.Writer, body []byte, funcs ...OptionFunc) 
 		return errors.WithStack(err)
 	}
 
-	defer func() {
-		if err := reader.Close(); err != nil {
-			panic(errors.WithStack(err))
-		}
-	}()
+	defer resolver.CloseReader(ctx, reader, layoutPath.String())
 
 	transformed := transform.NewNewlineReader(reader)
 

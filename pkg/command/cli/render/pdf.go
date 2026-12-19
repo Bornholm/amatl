@@ -3,7 +3,6 @@
 package render
 
 import (
-	"io"
 	"log/slog"
 
 	"github.com/Bornholm/amatl/pkg/log"
@@ -112,18 +111,7 @@ func PDF() *cli.Command {
 				return errors.WithStack(err)
 			}
 
-			output, err := getOutput(ctx)
-			if err != nil {
-				return errors.WithStack(err)
-			}
-
-			defer func() {
-				if err := output.Close(); err != nil {
-					panic(errors.WithStack(err))
-				}
-			}()
-
-			if _, err := io.Copy(output, payload.Buffer()); err != nil {
+			if err := writeOutput(ctx, payload.GetData()); err != nil {
 				return errors.WithStack(err)
 			}
 

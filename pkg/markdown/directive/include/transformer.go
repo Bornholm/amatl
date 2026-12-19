@@ -62,11 +62,7 @@ func (t *NodeTransformer) Transform(node *directive.Node, reader text.Reader, pc
 		return errors.Wrapf(err, "could not resolve resource '%s'", resourcePath)
 	}
 
-	defer func() {
-		if err := resourceReader.Close(); err != nil {
-			panic(errors.Wrapf(err, "could not close resource '%s'", resourcePath))
-		}
-	}()
+	defer resolver.CloseReader(ctx, resourceReader, resourcePath.String())
 
 	transformed := transform.NewNewlineReader(resourceReader)
 
