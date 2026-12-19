@@ -26,7 +26,7 @@ Here my value will be replaced: {{"{{"}} .Vars.foo {{"}}"}}
 
 Amatl also includes the [Sprig function library](https://masterminds.github.io/sprig/) to enhance template expressions with string manipulation, logic functions, and more.
 
-The `env` and `expandenv` functions are left out: a template cannot read the environment of the process. A document is templated together with the files it includes, which may come from another host. To pass a value from the environment to a document, write it to the vars file.
+The `env`, `expandenv` and `getHostByName` functions are left out: a template cannot read the environment of the process, or make a DNS lookup. A document is templated together with the files it includes, which may come from another host. To pass a value from the environment to a document, write it to the vars file.
 
 ## 📄 Using metadata from YAML front matter
 

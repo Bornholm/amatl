@@ -100,7 +100,7 @@ A layout is a Go [`html/template`](https://pkg.go.dev/html/template). It receive
 
 ### Functions
 
-Every [Sprig](https://masterminds.github.io/sprig/) function is available, except `env` and `expandenv`, plus the following ones. The `html*` functions take an HTML string and a CSS selector.
+Every [Sprig](https://masterminds.github.io/sprig/) function is available, except `env`, `expandenv` and `getHostByName`, plus the following ones. The `html*` functions take an HTML string and a CSS selector.
 
 | Function                                  | Returns                                                                                   |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------- |
