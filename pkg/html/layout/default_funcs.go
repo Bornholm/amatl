@@ -221,14 +221,16 @@ func htmlSplit(rawHTML template.HTML, query string) ([]template.HTML, error) {
 		blocks[last] = append(blocks[last], child)
 	}
 
-	// A separator opening or closing the document delimits nothing: drop the
-	// blank block it leaves, which would otherwise render as an empty part.
-	// A blank block between two separators is kept, as it may be intended.
-	for len(blocks) > 0 && isBlankBlock(blocks[0]) {
+	// A separator opening or closing the content delimits nothing: drop the
+	// blank block it leaves at that edge, which would otherwise render as
+	// an empty part. Only that one block goes. A blank block between two
+	// separators is kept wherever it is, as it may be intended, and so is
+	// the single block of a content without separator.
+	if len(blocks) > 1 && isBlankBlock(blocks[0]) {
 		blocks = blocks[1:]
 	}
 
-	for len(blocks) > 0 && isBlankBlock(blocks[len(blocks)-1]) {
+	if len(blocks) > 1 && isBlankBlock(blocks[len(blocks)-1]) {
 		blocks = blocks[:len(blocks)-1]
 	}
 
