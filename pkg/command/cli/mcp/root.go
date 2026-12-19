@@ -33,7 +33,7 @@ func Root() *cli.Command {
 							return errors.Wrap(err, "could not determine current directory")
 						}
 					}
-					if err := serve(workspace); err != nil {
+					if err := serve(workspace, ctx.App.Version); err != nil {
 						return errors.Wrap(err, "MCP server error")
 					}
 					return nil

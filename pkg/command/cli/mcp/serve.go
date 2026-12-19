@@ -8,22 +8,29 @@ import (
 	"github.com/pkg/errors"
 )
 
-func serve(workspace string) error {
+func serve(workspace string, version string) error {
 	root, err := os.OpenRoot(workspace)
 	if err != nil {
 		return errors.Wrapf(err, "could not open workspace %q", workspace)
 	}
 	defer root.Close()
 
-	s := sdkmcp.NewServer(&sdkmcp.Implementation{
-		Name:    "amatl",
-		Version: "1.0.0",
-	}, nil)
-
-	srv := &mcpServer{root: root}
-	registerTools(s, srv)
+	s := newServer(&mcpServer{root: root}, version)
 
 	return s.Run(context.Background(), &sdkmcp.StdioTransport{})
+}
+
+// newServer returns the MCP server of the given workspace. It reports the
+// given version, which is the one of the amatl binary.
+func newServer(srv *mcpServer, version string) *sdkmcp.Server {
+	s := sdkmcp.NewServer(&sdkmcp.Implementation{
+		Name:    "amatl",
+		Version: version,
+	}, nil)
+
+	registerTools(s, srv)
+
+	return s
 }
 
 func registerTools(s *sdkmcp.Server, srv *mcpServer) {
