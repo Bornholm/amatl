@@ -127,6 +127,11 @@ func TestHTMLSplitDropsBlankEdges(t *testing.T) {
 			expected: []template.HTML{"<h1>One</h1>", ""},
 		},
 		{
+			name:     "a single separator",
+			body:     "<hr>",
+			expected: []template.HTML{},
+		},
+		{
 			name:     "only separators",
 			body:     "<hr><hr>",
 			expected: []template.HTML{""},
