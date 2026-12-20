@@ -32,8 +32,15 @@ func withWatch(action cli.ActionFunc) cli.ActionFunc {
 
 		// The standard input is read once: a second render would find it
 		// empty
-		if source := resolver.Path(ctx.Args().First()); source.Scheme() == stdin.Scheme {
-			return errors.Errorf("--%s cannot read the document from the standard input", paramWatch)
+		inputs := map[string]string{"the document": ctx.Args().First()}
+		for _, param := range []string{paramTemplateVars, paramHTMLLayout, paramHTMLLayoutVars} {
+			inputs["--"+param] = ctx.String(param)
+		}
+
+		for name, input := range inputs {
+			if resolver.Path(input).Scheme() == stdin.Scheme {
+				return errors.Errorf("--%s cannot read %s from the standard input", paramWatch, name)
+			}
 		}
 
 		baseCtx := ctx.Context

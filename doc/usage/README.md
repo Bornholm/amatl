@@ -30,7 +30,7 @@ amatl render html --watch -o output.html your-file.md
 
 Amatl renders once, then again each time a local file read by the render changes: the document, the files it includes, its images, the layout and the files of variables. A render that fails is logged and the watch goes on. Stop it with `Ctrl+C`.
 
-Remote resources are not watched, and neither is the file given to `--config`: restart the command after a change of the configuration. A document read from the standard input cannot be watched.
+Remote resources are not watched, and neither is the file given to `--config`: restart the command after a change of the configuration. Nothing can be read from the standard input with `--watch`: the document, the layout and the files of variables must be files or URLs.
 
 A change is seen through the size and the modification time of a file. A save that keeps both, on a filesystem with a coarse clock, goes unseen: save again.
 
