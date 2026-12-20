@@ -119,3 +119,62 @@ func TestTemplateFrontMatterError(t *testing.T) {
 		}
 	}
 }
+
+// TestTemplateFrontMatterFormats runs the markdown step before the template
+// one, so that the front matter has the types its parser really gives
+func TestTemplateFrontMatterFormats(t *testing.T) {
+	testCases := map[string]string{
+		"yaml": `---
+title: "Version {{ .Vars.version }}"
+count: 3
+links:
+  - label: "v{{ .Vars.version }}"
+    tags: ["{{ .Vars.version }}", "fixed"]
+nested:
+  deep:
+    name: "{{ upper .Vars.version }}"
+---
+`,
+		"toml": `+++
+title = "Version {{ .Vars.version }}"
+count = 3
+
+[[links]]
+label = "v{{ .Vars.version }}"
+tags = ["{{ .Vars.version }}", "fixed"]
+
+[nested.deep]
+name = "{{ upper .Vars.version }}"
++++
+`,
+	}
+
+	const body = `
+{{ .Meta.title }}|{{ .Meta.count }}|{{ range .Meta.links }}{{ .label }}|{{ range .tags }}{{ . }}|{{ end }}{{ end }}{{ .Meta.nested.deep.name }}
+`
+
+	for format, frontMatter := range testCases {
+		t.Run(format, func(t *testing.T) {
+			transformer := pipeline.Pipeline(
+				MarkdownMiddleware(),
+				TemplateMiddleware(WithVars(map[string]any{"version": "1.2b"})),
+			)
+
+			payload := pipeline.NewPayload([]byte(frontMatter + body))
+
+			if err := transformer.Transform(context.Background(), payload); err != nil {
+				t.Fatalf("%+v", err)
+			}
+
+			if e, g := "Version 1.2b|3|v1.2b|1.2b|fixed|1.2B", strings.TrimSpace(string(payload.GetData())); e != g {
+				t.Errorf("body: expected %q, got %q", e, g)
+			}
+
+			meta, _ := pipeline.GetAttribute[map[string]any](payload, attrMeta)
+
+			if e, g := "Version 1.2b", meta["title"]; e != g {
+				t.Errorf("title: expected %q, got %q", e, g)
+			}
+		})
+	}
+}
