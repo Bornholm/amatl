@@ -63,3 +63,15 @@ foo: "bar"
 
 Here my value will be replaced: {{"{{"}} .Meta.foo {{"}}"}}
 ```
+
+The string values of the front matter are templates too, at any depth of its maps and lists. They are rendered before the body, with the same variables, functions and delimiters, so the body and the layout read the rendered values:
+
+```markdown
+---
+title: "Release {{"{{"}} .Vars.version {{"}}"}}"
+---
+
+# {{"{{"}} .Meta.title {{"}}"}}
+```
+
+A front matter value reads the other values as they are written, before any rendering. Write a literal `{{"{{"}}` in the front matter the same way as in the body.

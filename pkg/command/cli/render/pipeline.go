@@ -111,37 +111,36 @@ func TemplateMiddleware(funcs ...TemplateTransformerOptionFunc) pipeline.Middlew
 	opts := NewTemplateTransformerOptions(funcs...)
 	return func(next pipeline.Transformer) pipeline.Transformer {
 		return pipeline.TransformerFunc(func(ctx context.Context, payload *pipeline.Payload) error {
-			data := payload.GetData()
-
-			tmpl := template.New("").
-				Funcs(opts.Funcs).
-				Delims(opts.LeftDelimiter, opts.RightDelimiter)
-
-			tmpl, err := tmpl.Parse(string(data))
-			if err != nil {
-				return errors.Wrap(err, templateErrorHint(opts.LeftDelimiter, opts.RightDelimiter))
-			}
-
 			meta, ok := pipeline.GetAttribute[map[string]any](payload, attrMeta)
 			if !ok {
 				meta = make(map[string]any)
 			}
 
-			vars := struct {
-				Vars map[string]any
-				Meta map[string]any
-			}{
+			vars := templateData{
 				Vars: opts.Vars,
 				Meta: meta,
 			}
 
-			var doc bytes.Buffer
+			// The front matter left the content with the markdown step: its
+			// values are rendered here, before the body that reads them
+			if ok {
+				rendered, err := renderTemplateValue(opts, meta, vars)
+				if err != nil {
+					return errors.Wrap(err, "could not render the front matter")
+				}
 
-			if err := tmpl.Execute(&doc, vars); err != nil {
-				return errors.Wrap(err, templateErrorHint(opts.LeftDelimiter, opts.RightDelimiter))
+				meta = rendered.(map[string]any)
+				vars.Meta = meta
+
+				payload.SetAttribute(attrMeta, meta)
 			}
 
-			payload.SetData(doc.Bytes())
+			doc, err := renderTemplate(opts, string(payload.GetData()), vars)
+			if err != nil {
+				return errors.WithStack(err)
+			}
+
+			payload.SetData([]byte(doc))
 
 			if err := next.Transform(ctx, payload); err != nil {
 				return errors.WithStack(err)
@@ -149,6 +148,76 @@ func TemplateMiddleware(funcs ...TemplateTransformerOptionFunc) pipeline.Middlew
 
 			return nil
 		})
+	}
+}
+
+type templateData struct {
+	Vars map[string]any
+	Meta map[string]any
+}
+
+// renderTemplate renders the given text as a template of the document
+func renderTemplate(opts *TemplateTransformerOptions, text string, data templateData) (string, error) {
+	tmpl, err := template.New("").
+		Funcs(opts.Funcs).
+		Delims(opts.LeftDelimiter, opts.RightDelimiter).
+		Parse(text)
+	if err != nil {
+		return "", errors.Wrap(err, templateErrorHint(opts.LeftDelimiter, opts.RightDelimiter))
+	}
+
+	var out bytes.Buffer
+
+	if err := tmpl.Execute(&out, data); err != nil {
+		return "", errors.Wrap(err, templateErrorHint(opts.LeftDelimiter, opts.RightDelimiter))
+	}
+
+	return out.String(), nil
+}
+
+// renderTemplateValue returns a copy of a front matter value where every
+// string is rendered as a template, at any depth of its maps and lists.
+// Keys and the values of other types are kept as they are.
+func renderTemplateValue(opts *TemplateTransformerOptions, value any, data templateData) (any, error) {
+	switch typed := value.(type) {
+	case string:
+		rendered, err := renderTemplate(opts, typed, data)
+		if err != nil {
+			return nil, errors.WithStack(err)
+		}
+
+		return rendered, nil
+
+	case map[string]any:
+		rendered := make(map[string]any, len(typed))
+
+		for key, item := range typed {
+			renderedItem, err := renderTemplateValue(opts, item, data)
+			if err != nil {
+				return nil, errors.Wrapf(err, "key '%s'", key)
+			}
+
+			rendered[key] = renderedItem
+		}
+
+		return rendered, nil
+
+	case []any:
+		rendered := make([]any, len(typed))
+
+		for index, item := range typed {
+			renderedItem, err := renderTemplateValue(opts, item, data)
+			if err != nil {
+				return nil, errors.Wrapf(err, "item %d", index)
+			}
+
+			rendered[index] = renderedItem
+		}
+
+		return rendered, nil
+
+	default:
+		return value, nil
 	}
 }
 
