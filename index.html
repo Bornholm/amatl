@@ -178,13 +178,13 @@
 <h4 id="-on-linux">🐧 On Linux</h4>
 <ol>
 <li>
-<p>Visit the <a href="https://github.com/Bornholm/amatl/releases/tag/v0.34.0">latest release page</a> or use the following <code>wget</code> command:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>wget https://github.com/Bornholm/amatl/releases/download/v0.34.0/amatl_0.34.0_linux_amd64.tar.gz
+<p>Visit the <a href="https://github.com/Bornholm/amatl/releases/tag/v0.35.0">latest release page</a> or use the following <code>wget</code> command:</p>
+<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>wget https://github.com/Bornholm/amatl/releases/download/v0.35.0/amatl_0.35.0_linux_amd64.tar.gz
 </span></span></code></pre><p><em>Replace <code>amd64</code> by your architecture.</em></p>
 </li>
 <li>
 <p>Extract the binary then move it to your preferred location, for example <code>/usr/local/bin</code></p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>tar -xzf amatl_0.34.0_linux_amd64.tar.gz
+<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>tar -xzf amatl_0.35.0_linux_amd64.tar.gz
 </span></span><span style="display:flex;"><span>sudo mv ./amatl /usr/local/bin
 </span></span></code></pre></li>
 <li>
@@ -211,8 +211,8 @@
 <h4 id="-on-windows">🪟 On Windows</h4>
 <ol>
 <li>
-<p>Visit the <a href="https://github.com/Bornholm/amatl/releases/tag/v0.34.0">latest release page</a> and download the file named:</p>
-<pre><code>amatl_0.34.0_windows_amd64.tar.gz
+<p>Visit the <a href="https://github.com/Bornholm/amatl/releases/tag/v0.35.0">latest release page</a> and download the file named:</p>
+<pre><code>amatl_0.35.0_windows_amd64.tar.gz
 </code></pre>
 <p><em>Replace <code>amd64</code> with your architecture if needed.</em></p>
 </li>
@@ -237,13 +237,13 @@
 <h4 id="-on-macos">🍎 On MacOS</h4>
 <ol>
 <li>
-<p>Visit the <a href="https://github.com/Bornholm/amatl/releases/tag/v0.34.0">latest release page</a> or use <code>curl</code>:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>curl -LO https://github.com/Bornholm/amatl/releases/download/v0.34.0/amatl_0.34.0_darwin_amd64.tar.gz
+<p>Visit the <a href="https://github.com/Bornholm/amatl/releases/tag/v0.35.0">latest release page</a> or use <code>curl</code>:</p>
+<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>curl -LO https://github.com/Bornholm/amatl/releases/download/v0.35.0/amatl_0.35.0_darwin_amd64.tar.gz
 </span></span></code></pre><p><em>Replace <code>amd64</code> with your CPU architecture (e.g., <code>arm64</code> for Apple Silicon).</em></p>
 </li>
 <li>
 <p>Extract the archive and move the binary:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>tar -xzf amatl_0.34.0_darwin_amd64.tar.gz
+<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>tar -xzf amatl_0.35.0_darwin_amd64.tar.gz
 </span></span><span style="display:flex;"><span>sudo mv ./amatl /usr/local/bin
 </span></span></code></pre></li>
 <li>
@@ -264,6 +264,17 @@
 </blockquote>
 <pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>amatl render pdf -o output.pdf your-file.md
 </span></span></code></pre><p>This creates a <code>output.pdf</code> file from the specified Markdown input.</p>
+<h4 id="-render-again-when-a-file-changes">🔁 Render again when a file changes</h4>
+<p>Add <code>--watch</code> (or <code>-w</code>) to any <code>render</code> command, with an output file:</p>
+<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>amatl render html --watch -o output.html your-file.md
+</span></span></code></pre><p>Amatl renders once, then again each time a local file read by the render changes: the document, the files it includes, its images, the layout and the files of variables. A render that fails is logged and the watch goes on. Stop it with <code>Ctrl+C</code>.</p>
+<p>Remote resources are not watched, and neither is the file given to <code>--config</code>: restart the command after a change of the configuration. Nothing can be read from the standard input with <code>--watch</code>: the document, the layout and the files of variables must be files or URLs, and a render that includes <code>stdin://</code> fails.</p>
+<p>A change is seen through the size and the modification time of a file. A save that keeps both, on a filesystem with a coarse clock, goes unseen: save again.</p>
+<h4 id="-draw-mermaid-diagrams-without-the-network">📊 Draw Mermaid diagrams without the network</h4>
+<p>A document with a <a href="https://mermaid.js.org/">Mermaid</a> diagram loads the Mermaid script from jsDelivr when it is opened. Add <code>--html-mermaid-embed</code> to <code>render html</code> or <code>render pdf</code> to write the script in the document instead:</p>
+<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>amatl render html --html-mermaid-embed -o output.html your-file.md
+</span></span></code></pre><p>The document then draws its diagrams offline. It grows by about 3.5 MB, and only when it has a diagram. A layout can also read the script itself, as <code>amatl://mermaid.min.js</code>.</p>
+<p>The script is written as a <code>data:</code> URL. A page served with a Content Security Policy that forbids <code>data:</code> scripts will not run it.</p>
 <h4 id="-generate-a-markdown-file-processed">📝 Generate a Markdown file (processed)</h4>
 <blockquote>
 <p>Useful for combining multiple files using the <code>include{}</code> directive or for generating a table of contents using <code>toc{}</code>.</p>
@@ -330,7 +341,14 @@
 </span></span><span style="display:flex;"><span><span style="color:#88c0d0;font-weight:bold"># My Document
 </span></span></span><span style="display:flex;"><span><span style="color:#88c0d0;font-weight:bold"></span>
 </span></span><span style="display:flex;"><span>Here my value will be replaced: {{ .Meta.foo }}
-</span></span></code></pre><hr/>
+</span></span></code></pre><p>The string values of the front matter are templates too, at any depth of its maps and lists. They are rendered before the body, with the same variables, functions and delimiters, so the body and the layout read the rendered values:</p>
+<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>---
+</span></span><span style="display:flex;"><span>title: &#34;Release {{ .Vars.version }}&#34;
+</span></span><span style="display:flex;"><span>---
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#88c0d0;font-weight:bold"># {{ .Meta.title }}
+</span></span></span></code></pre><p>A front matter value reads the other values as they are written, before any rendering. Write a literal <code>{{</code> in the front matter the same way as in the body.</p>
+<hr/>
 <h2 id="directives">Directives</h2>
 <blockquote>
 <p><strong>Available for:</strong> <code>Markdown</code>, <code>HTML</code>, <code>PDF</code></p>
@@ -481,7 +499,7 @@ Sovereign hosting, end-to-end encryption.
 <p>Turns the document into slides. A horizontal rule (<code>---</code>) starts a new slide when it sits at the top level of the document. Anywhere else, for example in a container directive, a blockquote or a list item, <code>---</code> stays a visible rule in the current slide.</p>
 <p><a href="/home/runner/work/amatl/amatl/examples/presentation/presentation.pdf">View a sample presentation (PDF)</a></p>
 <h4 id="amatlwebsitehtml"><code>amatl://website.html</code></h4>
-<p>A responsive layout for publishing Markdown as a web page: a header, a menu on the side, and the document. The layout embeds its stylesheets: the page loads nothing from the network, unless the document has a Mermaid diagram, which fetches Mermaid.</p>
+<p>A responsive layout for publishing Markdown as a web page: a header, a menu on the side, and the document. The layout embeds its stylesheets: the page loads nothing from the network, unless the document has a Mermaid diagram, which fetches Mermaid. The <code>--html-mermaid-embed</code> flag writes Mermaid in the page too.</p>
 <p><a href="https://bornholm.github.io/amatl/">Visit the example website</a></p>
 <p>The layout reads these keys from the document front matter:</p>
 <table>
@@ -545,7 +563,7 @@ Sovereign hosting, end-to-end encryption.
 <h3 id="using-a-custom-layout">Using a custom layout</h3>
 <p>Give the path or URL of your layout to the <code>--html-layout</code> flag:</p>
 <pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>amatl render html -o output.html --html-layout file://my-layout.html my-doc.md
-</span></span></code></pre><p><code>resolve</code> looks up relative paths from the directory of the layout, not from the directory of the document.</p>
+</span></span></code></pre><p><code>resolve</code> looks up relative paths from the directory of the layout, not from the directory of the document. A built-in layout has no directory, and neither has one read from the standard input: with an <code>amatl://</code> or <code>stdin://</code> layout, a relative path is looked up from the directory of the document.</p>
 <h4 id="template-data">Template data</h4>
 <p>A layout is a Go <a href="https://pkg.go.dev/html/template"><code>html/template</code></a>. It receives:</p>
 <table>
@@ -743,6 +761,7 @@ Sovereign hosting, end-to-end encryption.
 <p>This project wouldn’t be possible without the incredible work of the open-source community. Special thanks to:</p>
 <ul>
 <li><a href="https://github.com/yuin/goldmark"><code>github.com/yuin/goldmark</code> and its satellites libraries</a></li>
+<li><a href="https://github.com/mermaid-js/mermaid">Mermaid</a>, embedded for the <code>--html-mermaid-embed</code> flag</li>
 </ul>
 <p><strong>Thank you for your amazing work !</strong></p>
 </main>
