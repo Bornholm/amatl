@@ -39,9 +39,9 @@ func Render(ctx context.Context, w io.Writer, body []byte, funcs ...OptionFunc) 
 	}
 
 	// Template functions resolve relative resources from the directory of
-	// the layout. A built-in layout has none: the working directory then
-	// stays the one of the caller, the directory of the document.
-	if layoutPath.Scheme() != amatl.Scheme {
+	// the layout. A layout that has none leaves the working directory to
+	// the one of the caller, the directory of the document.
+	if hasDirectory(layoutPath) {
 		workDir, err := layoutPath.Dir().Abs()
 		if err != nil {
 			return errors.WithStack(err)
@@ -67,6 +67,18 @@ func Render(ctx context.Context, w io.Writer, body []byte, funcs ...OptionFunc) 
 	}
 
 	return nil
+}
+
+// hasDirectory reports whether resources can be looked up beside the given
+// layout. A built-in layout and one read from the standard input are names
+// without a directory.
+func hasDirectory(layoutPath resolver.Path) bool {
+	switch layoutPath.Scheme() {
+	case amatl.Scheme, "stdin":
+		return false
+	default:
+		return true
+	}
 }
 
 type LayoutOptions struct {

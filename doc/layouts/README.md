@@ -85,7 +85,7 @@ Give the path or URL of your layout to the `--html-layout` flag:
 amatl render html -o output.html --html-layout file://my-layout.html my-doc.md
 ```
 
-`resolve` looks up relative paths from the directory of the layout, not from the directory of the document. A built-in layout has no directory: with an `amatl://` layout, a relative path is looked up from the directory of the document.
+`resolve` looks up relative paths from the directory of the layout, not from the directory of the document. A built-in layout has no directory, and neither has one read from the standard input: with an `amatl://` or `stdin://` layout, a relative path is looked up from the directory of the document.
 
 ### Template data
 

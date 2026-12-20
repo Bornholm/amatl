@@ -82,3 +82,45 @@ func TestRenderResolvesFromDocumentDirectoryForBuiltinLayout(t *testing.T) {
 		t.Errorf("expected the note of the document directory, got '%s'", g)
 	}
 }
+
+// The resolve function of a layout reads through the resolver given to
+// WithResolver, like the layout itself
+func TestRenderResolvesThroughGivenResolver(t *testing.T) {
+	given := resolver.DefaultResolver.Extend(
+		func() (string, resolver.Resolver) {
+			return "amatl", resolverFunc(func(ctx context.Context, path resolver.Path) (io.ReadCloser, error) {
+				if path.Host() == "note.txt" {
+					return io.NopCloser(strings.NewReader("given")), nil
+				}
+
+				return io.NopCloser(strings.NewReader(`{{ resolve .Context "amatl://note.txt" "text/plain" }}`)), nil
+			})
+		},
+	)
+
+	var out bytes.Buffer
+	if err := Render(context.Background(), &out, nil, WithURL("amatl://any.html"), WithResolver(given)); err != nil {
+		t.Fatalf("%+v", err)
+	}
+
+	// base64 of "given"
+	if e, g := "Z2l2ZW4", out.String(); !strings.Contains(g, e) {
+		t.Errorf("expected the note of the given resolver, got '%s'", g)
+	}
+}
+
+func TestHasDirectory(t *testing.T) {
+	testCases := map[string]bool{
+		"amatl://website.html":            false,
+		"stdin://":                        false,
+		"layout.html":                     true,
+		"file:///tmp/layout.html":         true,
+		"https://example.com/layout.html": true,
+	}
+
+	for path, expected := range testCases {
+		if g := hasDirectory(resolver.Path(path)); expected != g {
+			t.Errorf("'%s': expected %v, got %v", path, expected, g)
+		}
+	}
+}

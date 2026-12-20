@@ -56,7 +56,7 @@ func (*Resolver) Resolve(ctx context.Context, path resolver.Path) (io.ReadCloser
 		}
 	}
 
-	return nil, errors.Errorf("amatl: resource %q not found", filename)
+	return nil, errors.Errorf("amatl: resource %q not found", path.String())
 }
 
 func NewResolver() *Resolver {
