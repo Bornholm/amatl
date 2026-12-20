@@ -5,6 +5,7 @@ import (
 	"context"
 	"fmt"
 	"log/slog"
+	"reflect"
 	"runtime"
 	"text/template"
 	"time"
@@ -157,11 +158,11 @@ type templateData struct {
 }
 
 // renderTemplate renders the given text as a template of the document
-func renderTemplate(opts *TemplateTransformerOptions, text string, data templateData) (string, error) {
+func renderTemplate(opts *TemplateTransformerOptions, source string, data templateData) (string, error) {
 	tmpl, err := template.New("").
 		Funcs(opts.Funcs).
 		Delims(opts.LeftDelimiter, opts.RightDelimiter).
-		Parse(text)
+		Parse(source)
 	if err != nil {
 		return "", errors.Wrap(err, templateErrorHint(opts.LeftDelimiter, opts.RightDelimiter))
 	}
@@ -178,40 +179,60 @@ func renderTemplate(opts *TemplateTransformerOptions, text string, data template
 // renderTemplateValue returns a copy of a front matter value where every
 // string is rendered as a template, at any depth of its maps and lists.
 // Keys and the values of other types are kept as they are.
+//
+// The maps and lists of a front matter come in several types, depending
+// on its format: a TOML array of tables is a []map[string]any, for
+// example. They are walked by kind, and copied as a map[string]any or a
+// []any, the types a template reads the same way.
 func renderTemplateValue(opts *TemplateTransformerOptions, value any, data templateData) (any, error) {
-	switch typed := value.(type) {
-	case string:
-		rendered, err := renderTemplate(opts, typed, data)
+	if text, ok := value.(string); ok {
+		rendered, err := renderTemplate(opts, text, data)
 		if err != nil {
 			return nil, errors.WithStack(err)
 		}
 
 		return rendered, nil
+	}
 
-	case map[string]any:
-		rendered := make(map[string]any, len(typed))
+	reflected := reflect.ValueOf(value)
 
-		for key, item := range typed {
-			renderedItem, err := renderTemplateValue(opts, item, data)
+	switch reflected.Kind() {
+	case reflect.Map:
+		if reflected.IsNil() {
+			return value, nil
+		}
+
+		rendered := make(map[string]any, reflected.Len())
+
+		iter := reflected.MapRange()
+		for iter.Next() {
+			key := fmt.Sprint(iter.Key().Interface())
+
+			item, err := renderTemplateValue(opts, iter.Value().Interface(), data)
 			if err != nil {
 				return nil, errors.Wrapf(err, "key '%s'", key)
 			}
 
-			rendered[key] = renderedItem
+			rendered[key] = item
 		}
 
 		return rendered, nil
 
-	case []any:
-		rendered := make([]any, len(typed))
+	case reflect.Slice:
+		// A sequence of bytes is a value, not a list
+		if reflected.IsNil() || reflected.Type().Elem().Kind() == reflect.Uint8 {
+			return value, nil
+		}
 
-		for index, item := range typed {
-			renderedItem, err := renderTemplateValue(opts, item, data)
+		rendered := make([]any, reflected.Len())
+
+		for index := range rendered {
+			item, err := renderTemplateValue(opts, reflected.Index(index).Interface(), data)
 			if err != nil {
 				return nil, errors.Wrapf(err, "item %d", index)
 			}
 
-			rendered[index] = renderedItem
+			rendered[index] = item
 		}
 
 		return rendered, nil
