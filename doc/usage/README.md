@@ -32,6 +32,8 @@ Amatl renders once, then again each time a local file read by the render changes
 
 Remote resources are not watched, and neither is the file given to `--config`: restart the command after a change of the configuration.
 
+A change is seen through the size and the modification time of a file. A save that keeps both, on a filesystem with a coarse clock, goes unseen: save again.
+
 ## 📝 Generate a Markdown file (processed)
 
 > Useful for combining multiple files using the `include{}` directive or for generating a table of contents using `toc{}`.
