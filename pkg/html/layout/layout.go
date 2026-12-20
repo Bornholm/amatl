@@ -38,12 +38,17 @@ func Render(ctx context.Context, w io.Writer, body []byte, funcs ...OptionFunc) 
 		return errors.WithStack(err)
 	}
 
-	// Now set the working directory for template functions that might resolve relative resources
-	workDir, err := layoutPath.Dir().Abs()
-	if err != nil {
-		return errors.WithStack(err)
+	// Template functions resolve relative resources from the directory of
+	// the layout. A built-in layout has none: the working directory then
+	// stays the one of the caller, the directory of the document.
+	if layoutPath.Scheme() != amatl.Scheme {
+		workDir, err := layoutPath.Dir().Abs()
+		if err != nil {
+			return errors.WithStack(err)
+		}
+
+		ctx = resolver.WithWorkDir(ctx, workDir)
 	}
-	ctx = resolver.WithWorkDir(ctx, workDir)
 
 	layout, err := template.New("").Funcs(opts.Funcs).Parse(string(rawTmpl))
 	if err != nil {
@@ -128,5 +133,7 @@ func WithURL(rawURL string) OptionFunc {
 func WithResolver(resolver resolver.Resolver) OptionFunc {
 	return func(opts *LayoutOptions) {
 		opts.Resolver = resolver
+		// The resolve function of a layout reads through the same resolver
+		opts.Funcs["resolve"] = getResolveFunc(resolver)
 	}
 }
