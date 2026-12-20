@@ -43,6 +43,12 @@ type Resolver struct {
 func (*Resolver) Resolve(ctx context.Context, path resolver.Path) (io.ReadCloser, error) {
 	filename := path.Host()
 
+	// An embedded resource has a name and no path: opening the name alone
+	// would return another resource than the one asked for
+	if urlPath := path.URLPath(); filename == "" || (urlPath != "" && urlPath != "/") {
+		return nil, errors.Errorf("amatl: resource %q not found", path.String())
+	}
+
 	for _, dir := range []string{"templates", "assets"} {
 		file, err := templateFs.Open(dir + "/" + filename)
 		if err == nil {
