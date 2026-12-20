@@ -39,6 +39,7 @@ const (
 	paramLinkReplacements       = "link-replacements"
 	paramHTMLLayout             = "html-layout"
 	paramHTMLLayoutVars         = "html-layout-vars"
+	paramHTMLMermaidEmbed       = "html-mermaid-embed"
 	paramPDFMarginTop           = "pdf-margin-top"
 	paramPDFMarginLeft          = "pdf-margin-left"
 	paramPDFMarginRight         = "pdf-margin-right"
@@ -89,6 +90,10 @@ var (
 		Name:  paramHTMLLayoutVars,
 		Usage: "url of a json document, exposed to the layout template as .Vars",
 		Value: "",
+	})
+	flagHTMLMermaidEmbed = altsrc.NewBoolFlag(&cli.BoolFlag{
+		Name:  paramHTMLMermaidEmbed,
+		Usage: "write the Mermaid script in the document instead of loading it from the network, which adds about 3.5 MB to a document with a diagram",
 	})
 	flagLinkReplacements = altsrc.NewStringSliceFlag(&cli.StringSliceFlag{
 		Name:  paramLinkReplacements,
@@ -221,6 +226,7 @@ func withHTMLFlags(flags ...cli.Flag) []cli.Flag {
 	flags = append(flags,
 		flagHTMLLayout,
 		flagHTMLLayoutVars,
+		flagHTMLMermaidEmbed,
 	)
 
 	return withCommonFlags(flags...)

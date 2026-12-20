@@ -31,3 +31,17 @@ website: build
 		./misc/website/index.md
 
 include misc/make/*.mk
+MERMAID_SOURCE := pkg/command/cli/render/renderer.go
+MERMAID_ASSET := pkg/html/layout/resolver/amatl/assets/mermaid.min.js
+
+# Checks that the embedded Mermaid script is the file MermaidURL serves, and
+# that MermaidSHA256 is its hash. It needs the network, so no CI job runs it:
+# run it by hand after a change of the version.
+check-mermaid:
+	@url=$$(sed -n 's/^const MermaidURL = "\(.*\)"$$/\1/p' $(MERMAID_SOURCE)); \
+	pinned=$$(sed -n 's/^const MermaidSHA256 = "\(.*\)"$$/\1/p' $(MERMAID_SOURCE)); \
+	sum() { if command -v sha256sum >/dev/null; then sha256sum; else shasum -a 256; fi | cut -d' ' -f1; }; \
+	served=$$(curl -fsSL "$$url" | sum); \
+	embedded=$$(sum < $(MERMAID_ASSET)); \
+	echo "served   $$served"; echo "pinned   $$pinned"; echo "embedded $$embedded"; \
+	test -n "$$served" && test "$$served" = "$$pinned" && test "$$served" = "$$embedded"

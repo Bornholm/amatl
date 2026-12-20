@@ -68,7 +68,18 @@ func newMarkdownRenderer() renderer.Renderer {
 	return render
 }
 
-func newHTMLRenderer() renderer.Renderer {
+// MermaidAsset is the copy of the MermaidURL script embedded in amatl
+const MermaidAsset = "amatl://mermaid.min.js"
+
+// MermaidLicenseAsset is the license of Mermaid, which goes with each copy
+// of its script
+const MermaidLicenseAsset = "amatl://mermaid.LICENSE"
+
+// MermaidSHA256 is the SHA-256 of the file MermaidURL serves. The embedded
+// copy must have it: change the three together, then run make check-mermaid.
+const MermaidSHA256 = "bf855332d909c8a5ec994c173e012110dea009ff1fc5d562cd736a76d4971bc5"
+
+func newHTMLRenderer(mermaidURL string) renderer.Renderer {
 	markdown := goldmark.New(
 		goldmark.WithExtensions(
 			extension.GFM,
@@ -81,7 +92,7 @@ func newHTMLRenderer() renderer.Renderer {
 			),
 			&mermaid.Extender{
 				RenderMode: mermaid.RenderModeClient,
-				MermaidURL: MermaidURL,
+				MermaidURL: mermaidURL,
 			},
 		),
 		goldmark.WithRendererOptions(
