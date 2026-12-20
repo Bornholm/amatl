@@ -182,11 +182,12 @@ func renderTemplate(opts *TemplateTransformerOptions, source string, data templa
 //
 // The maps and lists of a front matter come in several types, depending
 // on its format: a TOML array of tables is a []map[string]any, for
-// example. They are walked by kind, and copied as a map[string]any or a
-// []any, the types a template reads the same way.
+// example. They are walked by kind. A map is copied with its type of
+// key and values of any type, a list as a []any: a template reads them
+// the same way as the original.
 func renderTemplateValue(opts *TemplateTransformerOptions, value any, data templateData) (any, error) {
-	if text, ok := value.(string); ok {
-		rendered, err := renderTemplate(opts, text, data)
+	if raw, ok := value.(string); ok {
+		rendered, err := renderTemplate(opts, raw, data)
 		if err != nil {
 			return nil, errors.WithStack(err)
 		}
@@ -202,21 +203,30 @@ func renderTemplateValue(opts *TemplateTransformerOptions, value any, data templ
 			return value, nil
 		}
 
-		rendered := make(map[string]any, reflected.Len())
+		// The keys keep their type: two keys that differ by it, such as
+		// 1 and "1", stay apart
+		rendered := reflect.MakeMapWithSize(
+			reflect.MapOf(reflected.Type().Key(), reflect.TypeFor[any]()),
+			reflected.Len(),
+		)
 
 		iter := reflected.MapRange()
 		for iter.Next() {
-			key := fmt.Sprint(iter.Key().Interface())
-
 			item, err := renderTemplateValue(opts, iter.Value().Interface(), data)
 			if err != nil {
-				return nil, errors.Wrapf(err, "key '%s'", key)
+				return nil, errors.Wrapf(err, "key '%v'", iter.Key().Interface())
 			}
 
-			rendered[key] = item
+			// A nil item has no reflected value of its own
+			renderedItem := reflect.Zero(reflect.TypeFor[any]())
+			if item != nil {
+				renderedItem = reflect.ValueOf(item)
+			}
+
+			rendered.SetMapIndex(iter.Key(), renderedItem)
 		}
 
-		return rendered, nil
+		return rendered.Interface(), nil
 
 	case reflect.Slice:
 		// A sequence of bytes is a value, not a list

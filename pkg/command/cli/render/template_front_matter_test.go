@@ -178,3 +178,34 @@ name = "{{ upper .Vars.version }}"
 		})
 	}
 }
+
+// TestTemplateFrontMatterKeys checks that the keys of a map keep their
+// type, so that keys that only differ by it do not collide
+func TestTemplateFrontMatterKeys(t *testing.T) {
+	payload := pipeline.NewPayload([]byte("body"))
+	payload.SetAttribute(attrMeta, map[string]any{
+		"mixed": map[any]any{
+			1:    "number {{ .Vars.name }}",
+			"1":  "string {{ .Vars.name }}",
+			true: nil,
+		},
+	})
+
+	transformer := pipeline.Pipeline(TemplateMiddleware(WithVars(map[string]any{"name": "amatl"})))
+
+	if err := transformer.Transform(context.Background(), payload); err != nil {
+		t.Fatalf("%+v", err)
+	}
+
+	rendered, _ := pipeline.GetAttribute[map[string]any](payload, attrMeta)
+
+	expected := map[any]any{
+		1:    "number amatl",
+		"1":  "string amatl",
+		true: nil,
+	}
+
+	if !reflect.DeepEqual(expected, rendered["mixed"]) {
+		t.Errorf("expected %#v, got %#v", expected, rendered["mixed"])
+	}
+}
