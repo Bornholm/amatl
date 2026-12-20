@@ -24,7 +24,7 @@ Turns the document into slides. A horizontal rule (`---`) starts a new slide whe
 
 ### `amatl://website.html`
 
-A responsive layout for publishing Markdown as a web page: a header, a menu on the side, and the document. The layout embeds its stylesheets: the page loads nothing from the network, unless the document has a Mermaid diagram, which fetches Mermaid.
+A responsive layout for publishing Markdown as a web page: a header, a menu on the side, and the document. The layout embeds its stylesheets: the page loads nothing from the network, unless the document has a Mermaid diagram, which fetches Mermaid. The `--html-mermaid-embed` flag writes Mermaid in the page too.
 
 [Visit the example website](https://bornholm.github.io/amatl/)
 

@@ -87,6 +87,7 @@ func PDF() *cli.Command {
 					),
 					WithLayoutURL(htmlLayoutPath.String()),
 					WithLayoutVars(layoutVars),
+					WithEmbeddedMermaid(ctx.Bool(paramHTMLMermaidEmbed)),
 				),
 				// Render generated HTML to PDF with Chromium
 				PDFMiddleware(

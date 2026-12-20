@@ -1,0 +1,2 @@
+# The embedded copy must stay the file the link serves, byte for byte
+pkg/html/layout/resolver/amatl/assets/mermaid.min.js -text

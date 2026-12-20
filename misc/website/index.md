@@ -142,5 +142,6 @@ Amatl is a [free software project](https://github.com/Bornholm/amatl) published 
 This project wouldn’t be possible without the incredible work of the open-source community. Special thanks to:
 
 - [`github.com/yuin/goldmark` and its satellites libraries](https://github.com/yuin/goldmark)
+- [Mermaid](https://github.com/mermaid-js/mermaid), embedded for the `--html-mermaid-embed` flag
 
 **Thank you for your amazing work !**

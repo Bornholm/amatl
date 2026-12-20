@@ -76,6 +76,7 @@ func HTML() *cli.Command {
 					),
 					WithLayoutURL(htmlLayoutPath.String()),
 					WithLayoutVars(layoutVars),
+					WithEmbeddedMermaid(ctx.Bool(paramHTMLMermaidEmbed)),
 				),
 			)
 

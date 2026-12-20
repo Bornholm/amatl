@@ -4,21 +4,26 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"io"
 	"log/slog"
 	"reflect"
+	"regexp"
 	"runtime"
 	"text/template"
 	"time"
 
 	"github.com/Bornholm/amatl/pkg/html/layout"
+	"github.com/Bornholm/amatl/pkg/html/layout/resolver/amatl"
 	"github.com/Bornholm/amatl/pkg/markdown/directive"
 	"github.com/Bornholm/amatl/pkg/pipeline"
 	"github.com/Bornholm/amatl/pkg/resolver"
 	"github.com/Bornholm/amatl/pkg/templatefuncs"
 	"github.com/pkg/errors"
+	"github.com/vincent-petithory/dataurl"
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/parser"
 	"github.com/yuin/goldmark/text"
+	"go.abhg.dev/goldmark/mermaid"
 )
 
 const (
@@ -340,6 +345,9 @@ type HTMLTransformerOptions struct {
 	*MarkdownTransformerOptions
 	LayoutURL  string
 	LayoutVars map[string]any
+	// EmbedMermaid writes the Mermaid script in the document, instead of
+	// a link to it
+	EmbedMermaid bool
 }
 
 type HTMLTransformerOptionFunc func(opts *HTMLTransformerOptions)
@@ -374,6 +382,102 @@ func WithLayoutVars(vars map[string]any) HTMLTransformerOptionFunc {
 	}
 }
 
+func WithEmbeddedMermaid(embed bool) HTMLTransformerOptionFunc {
+	return func(opts *HTMLTransformerOptions) {
+		opts.EmbedMermaid = embed
+	}
+}
+
+// readAsset returns the content of a resource embedded in amatl
+func readAsset(ctx context.Context, url string) ([]byte, error) {
+	reader, err := amatl.NewResolver().Resolve(ctx, resolver.Path(url))
+	if err != nil {
+		return nil, errors.WithStack(err)
+	}
+
+	defer resolver.CloseReader(ctx, reader, url)
+
+	content, err := io.ReadAll(reader)
+	if err != nil {
+		return nil, errors.WithStack(err)
+	}
+
+	return content, nil
+}
+
+// mermaidScript returns the URL of the script that draws the Mermaid
+// diagrams: a link to it, or its embedded copy as a data URL. With the
+// copy comes the license of Mermaid, as an HTML comment to write in the
+// document that carries it.
+func mermaidScript(ctx context.Context, embed bool) (url string, notice []byte, err error) {
+	if !embed {
+		return MermaidURL, nil, nil
+	}
+
+	script, err := readAsset(ctx, MermaidAsset)
+	if err != nil {
+		return "", nil, errors.WithStack(err)
+	}
+
+	license, err := readAsset(ctx, MermaidLicenseAsset)
+	if err != nil {
+		return "", nil, errors.WithStack(err)
+	}
+
+	// A comment ends at the first "--": the license must not hold one
+	if bytes.Contains(license, []byte("--")) {
+		return "", nil, errors.Errorf("the license in %s cannot be written as an HTML comment", MermaidLicenseAsset)
+	}
+
+	notice = fmt.Appendf(nil, "\n<!--\nThis document embeds Mermaid (https://mermaid.js.org), under this license:\n\n%s\n-->\n", bytes.TrimSpace(license))
+
+	return dataurl.New(script, "text/javascript").String(), notice, nil
+}
+
+var closingBodyTag = regexp.MustCompile(`(?i)</body\s*>`)
+
+// withNotice writes the given notice at the end of the body of an HTML
+// document, or at its end when it has no closing body tag. The notice
+// goes in after the layout, which may drop or move parts of the content.
+func withNotice(document []byte, notice []byte) []byte {
+	if len(notice) == 0 {
+		return document
+	}
+
+	// Searched in the document itself: a lower case copy may not have the
+	// same length in bytes
+	matches := closingBodyTag.FindAllIndex(document, -1)
+	if len(matches) == 0 {
+		return append(document, notice...)
+	}
+
+	index := matches[len(matches)-1][0]
+
+	withNotice := make([]byte, 0, len(document)+len(notice))
+	withNotice = append(withNotice, document[:index]...)
+	withNotice = append(withNotice, notice...)
+	withNotice = append(withNotice, document[index:]...)
+
+	return withNotice
+}
+
+// hasMermaidScript reports whether the document holds the script node the
+// Mermaid extension adds to a document with a diagram
+func hasMermaidScript(document ast.Node) bool {
+	found := false
+
+	_ = ast.Walk(document, func(node ast.Node, entering bool) (ast.WalkStatus, error) {
+		if entering && node.Kind() == mermaid.ScriptKind {
+			found = true
+			return ast.WalkStop, nil
+		}
+
+		return ast.WalkContinue, nil
+	})
+
+	return found
+}
+
 func HTMLMiddleware(funcs ...HTMLTransformerOptionFunc) pipeline.Middleware {
 	opts := NewHTMLTransformerOptions(funcs...)
 	return func(next pipeline.Transformer) pipeline.Transformer {
@@ -403,7 +507,14 @@ func HTMLMiddleware(funcs ...HTMLTransformerOptionFunc) pipeline.Middleware {
 				meta = make(map[string]any)
 			}
 
-			render := newHTMLRenderer()
+			// The embedded script is only read for a document that draws
+			// a diagram: it weighs a few megabytes
+			mermaidURL, mermaidNotice, err := mermaidScript(ctx, opts.EmbedMermaid && hasMermaidScript(document))
+			if err != nil {
+				return errors.WithStack(err)
+			}
+
+			render := newHTMLRenderer(mermaidURL)
 
 			var body bytes.Buffer
 
@@ -425,7 +536,7 @@ func HTMLMiddleware(funcs ...HTMLTransformerOptionFunc) pipeline.Middleware {
 				return errors.WithStack(err)
 			}
 
-			payload.SetData(doc.Bytes())
+			payload.SetData(withNotice(doc.Bytes(), mermaidNotice))
 
 			if err := next.Transform(ctx, payload); err != nil {
 				return errors.WithStack(err)
