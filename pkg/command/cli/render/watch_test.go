@@ -218,3 +218,22 @@ func TestFileSet(t *testing.T) {
 		t.Errorf("expected %d file, got %d", e, g)
 	}
 }
+
+func TestWatchRefusesStandardInput(t *testing.T) {
+	runs := make(chan string, 1)
+
+	output := filepath.Join(t.TempDir(), "output.md")
+
+	err := newWatchApp(runs).Run([]string{"watch", "--watch", "-o", output, "stdin://"})
+	if err == nil {
+		t.Fatal("expected an error")
+	}
+
+	if !strings.Contains(err.Error(), "standard input") {
+		t.Errorf("expected the standard input in error: %v", err)
+	}
+
+	if len(runs) != 0 {
+		t.Error("expected no render")
+	}
+}
