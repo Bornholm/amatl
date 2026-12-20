@@ -1,10 +1,13 @@
 package include
 
 import (
+	"math"
 	"path/filepath"
 	"strings"
 	"testing"
 
+	"github.com/Bornholm/amatl/pkg/markdown/directive"
+	"github.com/Bornholm/amatl/pkg/markdown/directive/container"
 	"github.com/Bornholm/amatl/pkg/resolver"
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/ast"
@@ -46,9 +49,10 @@ func TestShiftHeadings(t *testing.T) {
 		{Shift: 1, Expected: "p h2 p h3 p List h4 p h2 p"},
 		{Shift: 4, Expected: "p h5 p h6 p List h6 p h5 p"},
 		{Shift: -1, Expected: "p h1 p h1 p List h2 p h1 p"},
-		// A shift past the six levels stops at the last one
-		{Shift: 1 << 30, Expected: "p h6 p h6 p List h6 p h6 p"},
-		{Shift: -(1 << 30), Expected: "p h1 p h1 p List h1 p h1 p"},
+		// A shift past the six levels stops at the last one, even when
+		// adding it to a level would overflow
+		{Shift: math.MaxInt, Expected: "p h6 p h6 p List h6 p h6 p"},
+		{Shift: math.MinInt, Expected: "p h1 p h1 p List h1 p h1 p"},
 	}
 
 	for _, tc := range testCases {
@@ -70,7 +74,8 @@ func TestExcludeSections(t *testing.T) {
 		Expected string
 	}{
 		{MinLevel: 0, Expected: "p h1 p h2 p List h3 p h1 p"},
-		// The content before the first heading goes with the first level
+		// The content before the first heading has the level 0: it is
+		// dropped as soon as a level is asked for
 		{MinLevel: 1, Expected: "h1 p h2 p List h3 p h1 p"},
 		{MinLevel: 2, Expected: "h2 p List h3 p"},
 		{MinLevel: 3, Expected: "h3 p"},
@@ -202,6 +207,57 @@ func TestRewriteRelativeLinks(t *testing.T) {
 
 	if g := strings.Join(destinations, " "); expected != g {
 		t.Errorf("expected '%s', got '%s'", expected, g)
+	}
+}
+
+func TestRewriteContainerBackground(t *testing.T) {
+	absolute, err := filepath.Abs("image.png")
+	if err != nil {
+		t.Fatalf("%+v", err)
+	}
+
+	basePath := resolver.Path(filepath.FromSlash("docs/guide/page.md"))
+
+	testCases := []struct {
+		Background any
+		Expected   string
+	}{
+		{Background: []byte("img/bg.png"), Expected: filepath.FromSlash("docs/guide/img/bg.png")},
+		{Background: "img/bg.png", Expected: filepath.FromSlash("docs/guide/img/bg.png")},
+		{Background: "https://example.com/bg.png", Expected: "https://example.com/bg.png"},
+		{Background: absolute, Expected: absolute},
+		{Background: "", Expected: ""},
+	}
+
+	for _, tc := range testCases {
+		root := ast.NewDocument()
+
+		node := container.NewNode("slide", 3, 0)
+		node.SetAttributeString(container.AttrNameBackground, tc.Background)
+		root.AppendChild(root, node)
+
+		if err := (&NodeTransformer{}).rewriteRelativeLinks(root, basePath); err != nil {
+			t.Fatalf("%+v", err)
+		}
+
+		value, _ := node.AttributeString(container.AttrNameBackground)
+
+		if e, g := tc.Expected, directive.AttributeValueString(value); e != g {
+			t.Errorf("'%v': expected '%s', got '%s'", tc.Background, e, g)
+		}
+	}
+
+	// A container without a background is left alone
+	root := ast.NewDocument()
+	node := container.NewNode("slide", 3, 0)
+	root.AppendChild(root, node)
+
+	if err := (&NodeTransformer{}).rewriteRelativeLinks(root, basePath); err != nil {
+		t.Fatalf("%+v", err)
+	}
+
+	if _, exists := node.AttributeString(container.AttrNameBackground); exists {
+		t.Error("unexpected background")
 	}
 }
 
