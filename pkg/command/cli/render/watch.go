@@ -43,8 +43,11 @@ func withWatch(action cli.ActionFunc) cli.ActionFunc {
 			}
 		}
 
-		baseCtx := ctx.Context
-		defer func() { ctx.Context = baseCtx }()
+		// The same goes for what the document reads itself, an include for
+		// example: the resolver refuses it during the watch
+		baseCtx := resolver.WithoutStdin(ctx.Context)
+		restoreCtx := ctx.Context
+		defer func() { ctx.Context = restoreCtx }()
 
 		for {
 			files := newFileSet()
