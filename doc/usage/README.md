@@ -20,6 +20,18 @@ amatl render pdf -o output.pdf your-file.md
 
 This creates a `output.pdf` file from the specified Markdown input.
 
+## 🔁 Render again when a file changes
+
+Add `--watch` (or `-w`) to any `render` command, with an output file:
+
+```bash
+amatl render html --watch -o output.html your-file.md
+```
+
+Amatl renders once, then again each time a local file read by the render changes: the document, the files it includes, its images, the layout and the files of variables. A render that fails is logged and the watch goes on. Stop it with `Ctrl+C`.
+
+Remote resources are not watched, and neither is the file given to `--config`: restart the command after a change of the configuration.
+
 ## 📝 Generate a Markdown file (processed)
 
 > Useful for combining multiple files using the `include{}` directive or for generating a table of contents using `toc{}`.

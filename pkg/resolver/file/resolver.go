@@ -48,6 +48,10 @@ func (*Resolver) Resolve(ctx context.Context, path resolver.Path) (io.ReadCloser
 		filePath = strings.ReplaceAll(filePath, "\\", string(os.PathSeparator))
 	}
 
+	// Recorded before the file is opened: a file that is missing now is
+	// worth watching too
+	resolver.Record(ctx, filePath)
+
 	file, err := os.Open(filePath)
 	if err != nil {
 		return nil, errors.WithStack(err)

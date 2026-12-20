@@ -21,7 +21,7 @@ func PDF() *cli.Command {
 		Name:   "pdf",
 		Flags:  flags,
 		Before: altsrc.InitInputSourceWithContext(flags, NewResolverSourceFromFlagFunc("config")),
-		Action: func(ctx *cli.Context) error {
+		Action: withWatch(func(ctx *cli.Context) error {
 			sourcePath, source, err := getMarkdownSource(ctx)
 			if err != nil {
 				return errors.WithStack(err)
@@ -116,6 +116,6 @@ func PDF() *cli.Command {
 			}
 
 			return nil
-		},
+		}),
 	}
 }

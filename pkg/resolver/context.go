@@ -38,3 +38,22 @@ func ContextResolver(ctx context.Context) Resolver {
 
 	return resolver
 }
+
+const contextKeyRecorder contextKey = "recorder"
+
+// WithRecorder returns a context that reports to fn each local file a
+// resolver reads, or tries to read, with its path on the filesystem
+func WithRecorder(ctx context.Context, fn func(filePath string)) context.Context {
+	return context.WithValue(ctx, contextKeyRecorder, fn)
+}
+
+// Record reports the given local file to the recorder of the context, if
+// it has one
+func Record(ctx context.Context, filePath string) {
+	fn, ok := ctx.Value(contextKeyRecorder).(func(filePath string))
+	if !ok {
+		return
+	}
+
+	fn(filePath)
+}
