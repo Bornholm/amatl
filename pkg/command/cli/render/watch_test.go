@@ -220,20 +220,29 @@ func TestFileSet(t *testing.T) {
 }
 
 func TestWatchRefusesStandardInput(t *testing.T) {
-	runs := make(chan string, 1)
+	dir := t.TempDir()
+	source := filepath.Join(dir, "source.md")
+	output := filepath.Join(dir, "output.md")
 
-	output := filepath.Join(t.TempDir(), "output.md")
+	writeWatched(t, source, "one")
 
-	err := newWatchApp(runs).Run([]string{"watch", "--watch", "-o", output, "stdin://"})
-	if err == nil {
-		t.Fatal("expected an error")
-	}
+	for _, args := range [][]string{
+		{"stdin://"},
+		{"--vars", "stdin://", source},
+	} {
+		runs := make(chan string, 1)
 
-	if !strings.Contains(err.Error(), "standard input") {
-		t.Errorf("expected the standard input in error: %v", err)
-	}
+		err := newWatchApp(runs).Run(append([]string{"watch", "--watch", "-o", output}, args...))
+		if err == nil {
+			t.Fatalf("%v: expected an error", args)
+		}
 
-	if len(runs) != 0 {
-		t.Error("expected no render")
+		if !strings.Contains(err.Error(), "standard input") {
+			t.Errorf("%v: expected the standard input in error: %v", args, err)
+		}
+
+		if len(runs) != 0 {
+			t.Errorf("%v: expected no render", args)
+		}
 	}
 }
