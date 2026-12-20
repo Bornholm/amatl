@@ -7,6 +7,7 @@ import (
 
 	"github.com/Bornholm/amatl/pkg/html/layout/resolver/amatl"
 	"github.com/Bornholm/amatl/pkg/resolver"
+	"github.com/Bornholm/amatl/pkg/resolver/stdin"
 	"github.com/Bornholm/amatl/pkg/transform"
 	"github.com/pkg/errors"
 )
@@ -71,10 +72,11 @@ func Render(ctx context.Context, w io.Writer, body []byte, funcs ...OptionFunc) 
 
 // hasDirectory reports whether resources can be looked up beside the given
 // layout. A built-in layout and one read from the standard input are names
-// without a directory.
+// without a directory. A new scheme that names its resources by the host
+// of the URL, without a path, belongs to this list too.
 func hasDirectory(layoutPath resolver.Path) bool {
 	switch layoutPath.Scheme() {
-	case amatl.Scheme, "stdin":
+	case amatl.Scheme, stdin.Scheme:
 		return false
 	default:
 		return true
