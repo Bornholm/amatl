@@ -246,3 +246,48 @@ func TestWatchRefusesStandardInput(t *testing.T) {
 		}
 	}
 }
+
+// TestWatchRefusesIncludedStandardInput checks that a render under the watch
+// cannot read the standard input by itself, as an include would
+func TestWatchRefusesIncludedStandardInput(t *testing.T) {
+	watchInterval = 10 * time.Millisecond
+
+	dir := t.TempDir()
+	source := filepath.Join(dir, "source.md")
+	output := filepath.Join(dir, "output.md")
+
+	writeWatched(t, source, "one")
+
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	failures := make(chan error, 4)
+
+	app := &cli.App{
+		Name:  "watch",
+		Flags: withCommonFlags(),
+		Action: withWatch(func(ctx *cli.Context) error {
+			if _, _, err := getMarkdownSource(ctx); err != nil {
+				return err
+			}
+
+			_, err := resolver.Resolve(ctx.Context, "stdin://")
+			failures <- err
+
+			return err
+		}),
+	}
+
+	go func() {
+		_ = app.RunContext(ctx, []string{"watch", "--watch", "-o", output, source})
+	}()
+
+	select {
+	case err := <-failures:
+		if err == nil || !strings.Contains(err.Error(), "standard input") {
+			t.Errorf("expected the standard input in error: %v", err)
+		}
+	case <-time.After(10 * time.Second):
+		t.Fatal("expected a render")
+	}
+}
