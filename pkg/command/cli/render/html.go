@@ -19,7 +19,7 @@ func HTML() *cli.Command {
 		Name:   "html",
 		Flags:  flags,
 		Before: altsrc.InitInputSourceWithContext(flags, NewResolverSourceFromFlagFunc("config")),
-		Action: func(ctx *cli.Context) error {
+		Action: withWatch(func(ctx *cli.Context) error {
 			sourcePath, source, err := getMarkdownSource(ctx)
 			if err != nil {
 				return errors.WithStack(err)
@@ -90,6 +90,6 @@ func HTML() *cli.Command {
 			}
 
 			return nil
-		},
+		}),
 	}
 }

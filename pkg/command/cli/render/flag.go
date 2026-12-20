@@ -32,6 +32,7 @@ import (
 
 const (
 	paramOutput                 = "output"
+	paramWatch                  = "watch"
 	paramTemplateVars           = "vars"
 	paramTemplateLeftDelimiter  = "template-left-delimiter"
 	paramTemplateRightDelimiter = "template-right-delimiter"
@@ -58,6 +59,11 @@ var (
 		Aliases: []string{"o"},
 		Value:   "-",
 		Usage:   "output generated content to given file, '-' to write to stdout",
+	})
+	flagWatch = altsrc.NewBoolFlag(&cli.BoolFlag{
+		Name:    paramWatch,
+		Aliases: []string{"w"},
+		Usage:   "render again each time a file read by the render changes, requires --output",
 	})
 	flagTemplateVars = altsrc.NewStringFlag(&cli.StringFlag{
 		Name:  paramTemplateVars,
@@ -206,6 +212,7 @@ func withCommonFlags(flags ...cli.Flag) []cli.Flag {
 		flagTemplateLeftDelimiter,
 		flagTemplateRightDelimiter,
 		flagOutput,
+		flagWatch,
 		flagLinkReplacements,
 	}, flags...)
 }
