@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/Bornholm/amatl/pkg/resolver"
+	"github.com/Bornholm/amatl/pkg/resolver/stdin"
 	"github.com/pkg/errors"
 	"github.com/urfave/cli/v2"
 )
@@ -27,6 +28,12 @@ func withWatch(action cli.ActionFunc) cli.ActionFunc {
 		output := ctx.String(paramOutput)
 		if output == "-" {
 			return errors.Errorf("--%s requires a file to write to, given with --%s", paramWatch, paramOutput)
+		}
+
+		// The standard input is read once: a second render would find it
+		// empty
+		if source := resolver.Path(ctx.Args().First()); source.Scheme() == stdin.Scheme {
+			return errors.Errorf("--%s cannot read the document from the standard input", paramWatch)
 		}
 
 		baseCtx := ctx.Context
