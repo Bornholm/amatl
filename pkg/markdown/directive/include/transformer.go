@@ -192,7 +192,9 @@ func (t *NodeTransformer) rewriteRelativeLinks(root ast.Node, basePath resolver.
 
 		switch n := node.(type) {
 		case *ast.Link:
-			n.Destination = rewriteDestination(dirPath, n.Destination)
+			// The query and the fragment of a link are not part of the path
+			path, suffix := destination.Split(string(n.Destination))
+			n.Destination = append(rewriteDestination(dirPath, []byte(path)), suffix...)
 		case *ast.Image:
 			n.Destination = rewriteDestination(dirPath, n.Destination)
 		case *container.Node:
@@ -224,7 +226,7 @@ func (t *NodeTransformer) rewriteRelativeLinks(root ast.Node, basePath resolver.
 // rewriteDestination returns the given link or image destination, made
 // absolute against the given directory when it is a relative path
 func rewriteDestination(dirPath resolver.Path, raw []byte) []byte {
-	if isURL(string(raw)) {
+	if len(raw) == 0 || isURL(string(raw)) {
 		return raw
 	}
 

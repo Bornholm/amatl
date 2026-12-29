@@ -34,15 +34,35 @@ func TestEncodeRoundTrip(t *testing.T) {
 		"/abs/dir/a%20b.png",
 		"/abs/dir/été.png",
 		"/abs/<dir>/img.png",
+		"/abs/dir/a#b?.png",
 	} {
 		encoded := Encode(path)
 
-		if strings.ContainsAny(encoded, " ()<>\\") {
+		if strings.ContainsAny(encoded, " ()<>\\#?") {
 			t.Errorf("Encode(%q): unexpected character in %q", path, encoded)
 		}
 
 		if g := Decode(encoded); g != path {
 			t.Errorf("Decode(Encode(%q)): got %q via %q", path, g, encoded)
+		}
+	}
+}
+
+func TestSplit(t *testing.T) {
+	testCases := map[string][2]string{
+		"./guide.md":                  {"./guide.md", ""},
+		"./guide.md#intro":            {"./guide.md", "#intro"},
+		"./guide.pdf?raw=true#page=2": {"./guide.pdf", "?raw=true#page=2"},
+		"#intro":                      {"", "#intro"},
+		"./a%23b.md#c":                {"./a%23b.md", "#c"},
+		`./guide.md\#intro`:           {"./guide.md", "#intro"},
+		`./guide\(1\).md#intro`:       {`./guide\(1\).md`, "#intro"},
+		`./guide.md\`:                 {`./guide.md\`, ""},
+	}
+
+	for raw, expected := range testCases {
+		if path, suffix := Split(raw); path != expected[0] || suffix != expected[1] {
+			t.Errorf("Split(%q): expected %q, got %q", raw, expected, [2]string{path, suffix})
 		}
 	}
 }

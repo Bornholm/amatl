@@ -175,7 +175,7 @@ func TestRewriteDestination(t *testing.T) {
 }
 
 func TestRewriteRelativeLinks(t *testing.T) {
-	root := parseMarkdown("[doc](other.md) ![image](img/a.png) [site](https://example.com) [anchor](#top)\n")
+	root := parseMarkdown("[doc](other.md) [section](other.md#part?) ![image](img/a.png) [site](https://example.com) [anchor](#top)\n")
 
 	basePath := resolver.Path(filepath.FromSlash("docs/guide/page.md"))
 
@@ -203,7 +203,7 @@ func TestRewriteRelativeLinks(t *testing.T) {
 		t.Fatalf("%+v", err)
 	}
 
-	expected := "docs/guide/other.md docs/guide/img/a.png https://example.com #top"
+	expected := "docs/guide/other.md docs/guide/other.md#part? docs/guide/img/a.png https://example.com #top"
 
 	if g := strings.Join(destinations, " "); expected != g {
 		t.Errorf("expected '%s', got '%s'", expected, g)

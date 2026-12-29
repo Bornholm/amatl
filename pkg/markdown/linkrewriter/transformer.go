@@ -1,9 +1,12 @@
 package linkrewriter
 
 import (
+	"cmp"
 	"log/slog"
+	"maps"
 	"net/url"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	mddestination "github.com/Bornholm/amatl/pkg/markdown/destination"
@@ -17,6 +20,9 @@ import (
 
 type Transformer struct {
 	replacements map[string]string
+	// prefixes are the keys of the replacements, the longest first: the
+	// replacement of a file wins over the one of its directory
+	prefixes []string
 }
 
 // Transform implements parser.ASTTransformer.
@@ -35,9 +41,14 @@ func (t *Transformer) Transform(node *ast.Document, reader text.Reader, pc parse
 
 		switch typ := n.(type) {
 		case *ast.Link:
-			destination := string(typ.Destination)
+			if isURL(string(typ.Destination)) {
+				return ast.WalkContinue, nil
+			}
 
-			if isURL(destination) || strings.HasPrefix(destination, "#") {
+			// The query and the fragment are not part of the path: they are
+			// kept as written
+			destination, suffix := mddestination.Split(string(typ.Destination))
+			if destination == "" {
 				return ast.WalkContinue, nil
 			}
 
@@ -49,16 +60,18 @@ func (t *Transformer) Transform(node *ast.Document, reader text.Reader, pc parse
 			// with the decoded location first, then with the destination
 			location := mddestination.Location(destination)
 
-			for prefix, replacement := range t.replacements {
+			for _, prefix := range t.prefixes {
+				replacement := t.replacements[prefix]
+
 				var updated string
 
 				switch {
 				case strings.HasPrefix(location, prefix):
-					suffix := strings.TrimPrefix(location, prefix)
+					rest := strings.TrimPrefix(location, prefix)
 					if strings.Contains(replacement, "://") {
-						updated = replacement + mddestination.EncodeURLPath(suffix)
+						updated = replacement + mddestination.EncodeURLPath(rest)
 					} else {
-						updated = replacement + mddestination.Encode(suffix)
+						updated = replacement + mddestination.Encode(rest)
 					}
 				case strings.HasPrefix(destination, prefix):
 					updated = replacement + strings.TrimPrefix(destination, prefix)
@@ -71,7 +84,7 @@ func (t *Transformer) Transform(node *ast.Document, reader text.Reader, pc parse
 				break
 			}
 
-			typ.Destination = []byte(destination)
+			typ.Destination = []byte(destination + suffix)
 
 		default:
 			return ast.WalkContinue, nil
@@ -85,8 +98,13 @@ func (t *Transformer) Transform(node *ast.Document, reader text.Reader, pc parse
 }
 
 func NewTransformer(replacements map[string]string) *Transformer {
+	prefixes := slices.SortedFunc(maps.Keys(replacements), func(a, b string) int {
+		return cmp.Or(cmp.Compare(len(b), len(a)), cmp.Compare(a, b))
+	})
+
 	return &Transformer{
 		replacements: replacements,
+		prefixes:     prefixes,
 	}
 }
 

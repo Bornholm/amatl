@@ -33,6 +33,27 @@ func Decode(raw string) string {
 	return decoded
 }
 
+// Split separates the path of the given link destination from its query and
+// its fragment, returned together as written, with their leading '?' or '#'.
+// A percent-encoded '#' or '?' is a character of the path. An escaped one is
+// not: the backslash escapes markdown, which leaves the URL as it is.
+func Split(raw string) (path string, suffix string) {
+	for i := 0; i < len(raw); i++ {
+		switch raw[i] {
+		case '#', '?':
+			return raw[:i], raw[i:]
+		case '\\':
+			if i+1 < len(raw) && (raw[i+1] == '#' || raw[i+1] == '?') {
+				return raw[:i], raw[i+1:]
+			}
+
+			i++ // skip the escaped character
+		}
+	}
+
+	return raw, ""
+}
+
 // encoder percent-encodes the characters that cannot be written as is in a
 // destination, or would be read differently by Decode
 var encoder = strings.NewReplacer(
@@ -46,6 +67,8 @@ var encoder = strings.NewReplacer(
 	"<", "%3C",
 	">", "%3E",
 	"\\", "%5C",
+	"#", "%23",
+	"?", "%3F",
 )
 
 // Encode returns a destination pointing to the given local path, with slash
