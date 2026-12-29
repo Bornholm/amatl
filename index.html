@@ -2,7 +2,7 @@
 <html>
   <head>
     
-    <title>Amatl - Markdown processing utility</title>
+    <title>amatl | Markdown to HTML, PDF and slides</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href=data:text/css;base64,LyogU3R5bGVzIG9mIHRoZSBhbWF0bDovL3dlYnNpdGUuaHRtbCBsYXlvdXQgKi8KCjpyb290IHsKICAtLXNpdGUtZ3JvdW5kOiAjZmJmOGYyOwogIC0tc2l0ZS1zdXJmYWNlOiAjZmZmZmZmOwogIC0tc2l0ZS1zb2Z0OiAjZWZlOGRhOwogIC0tc2l0ZS1saW5lOiAjZTRkYmNhOwogIC0tc2l0ZS1pbms6ICMyYTIxMTk7CiAgLS1zaXRlLXRleHQ6ICM0YTNkMmY7CiAgLS1zaXRlLW11dGVkOiAjNmI1YzRhOwogIC0tc2l0ZS1hY2NlbnQ6ICM1ZDQ5MzA7CiAgLS1zaXRlLWNvZGUtZ3JvdW5kOiAjMmEyMTE5OwogIC0tc2l0ZS1jb2RlLWluazogI2VmZTZkNjsKICAtLXNpdGUtaGVhZGVyLWhlaWdodDogNjhweDsKICAtLXNpdGUtc2Fuczogc3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCAiU2Vnb2UgVUkiLCBSb2JvdG8sICJIZWx2ZXRpY2EgTmV1ZSIsCiAgICBBcmlhbCwgc2Fucy1zZXJpZjsKICAtLXNpdGUtbW9ubzogdWktbW9ub3NwYWNlLCBTRk1vbm8tUmVndWxhciwgTWVubG8sIENvbnNvbGFzLAogICAgIkxpYmVyYXRpb24gTW9ubyIsIG1vbm9zcGFjZTsKfQoKKiwKKjo6YmVmb3JlLAoqOjphZnRlciB7CiAgYm94LXNpemluZzogYm9yZGVyLWJveDsKfQoKaHRtbCB7CiAgc2Nyb2xsLXBhZGRpbmctdG9wOiBjYWxjKHZhcigtLXNpdGUtaGVhZGVyLWhlaWdodCkgKyAxNnB4KTsKfQoKYm9keSB7CiAgbWFyZ2luOiAwOwogIGJhY2tncm91bmQ6IHZhcigtLXNpdGUtZ3JvdW5kKTsKICBjb2xvcjogdmFyKC0tc2l0ZS1pbmspOwogIGZvbnQtZmFtaWx5OiB2YXIoLS1zaXRlLXNhbnMpOwogIGZvbnQtc2l6ZTogMTZweDsKICBsaW5lLWhlaWdodDogMS42OwogIC13ZWJraXQtdGV4dC1zaXplLWFkanVzdDogMTAwJTsKfQoKYSB7CiAgY29sb3I6IHZhcigtLXNpdGUtYWNjZW50KTsKfQoKYTpob3ZlciB7CiAgY29sb3I6IHZhcigtLXNpdGUtaW5rKTsKfQoKOmZvY3VzLXZpc2libGUgewogIG91dGxpbmU6IDJweCBzb2xpZCB2YXIoLS1zaXRlLWFjY2VudCk7CiAgb3V0bGluZS1vZmZzZXQ6IDJweDsKfQoKLyogSGVhZGVyICovCgouc2l0ZS1oZWFkZXIgewogIHBvc2l0aW9uOiBzdGlja3k7CiAgdG9wOiAwOwogIHotaW5kZXg6IDEwOwogIGRpc3BsYXk6IGZsZXg7CiAgZmxleC13cmFwOiB3cmFwOwogIGFsaWduLWl0ZW1zOiBjZW50ZXI7CiAgZ2FwOiA0cHggMjRweDsKICBtaW4taGVpZ2h0OiB2YXIoLS1zaXRlLWhlYWRlci1oZWlnaHQpOwogIC8qIEtlZXBzIHRoZSBjb250ZW50IG9mIHRoZSBoZWFkZXIgaW4gbGluZSB3aXRoIHRoZSBwYWdlIHVuZGVyIGl0ICovCiAgcGFkZGluZzogMTJweCBtYXgoMzJweCwgY2FsYygoMTAwJSAtIDEyMTZweCkgLyAyKSk7CiAgYm9yZGVyLWJvdHRvbTogMXB4IHNvbGlkIHZhcigtLXNpdGUtbGluZSk7CiAgYmFja2dyb3VuZDogdmFyKC0tc2l0ZS1ncm91bmQpOwp9Cgouc2l0ZS1icmFuZCB7CiAgZGlzcGxheTogZmxleDsKICBhbGlnbi1pdGVtczogY2VudGVyOwogIGdhcDogMTBweDsKICBtaW4taGVpZ2h0OiA0NHB4OwogIGNvbG9yOiB2YXIoLS1zaXRlLWluayk7CiAgZm9udC1zaXplOiAyMnB4OwogIGZvbnQtd2VpZ2h0OiA3MDA7CiAgbGV0dGVyLXNwYWNpbmc6IC0wLjAxZW07CiAgdGV4dC1kZWNvcmF0aW9uOiBub25lOwp9Cgouc2l0ZS1icmFuZCBpbWcgewogIHdpZHRoOiAzNnB4OwogIGhlaWdodDogMzZweDsKfQoKLnNpdGUtbGlua3MgewogIGRpc3BsYXk6IGZsZXg7CiAgZmxleC13cmFwOiB3cmFwOwogIGFsaWduLWl0ZW1zOiBjZW50ZXI7CiAgZ2FwOiA0cHg7CiAgbWFyZ2luLWxlZnQ6IGF1dG87Cn0KCi5zaXRlLWxpbmtzIGEgewogIGRpc3BsYXk6IGlubGluZS1mbGV4OwogIGFsaWduLWl0ZW1zOiBjZW50ZXI7CiAgbWluLWhlaWdodDogNDRweDsKICBwYWRkaW5nOiAwIDEycHg7CiAgZm9udC1zaXplOiAxNXB4OwogIGZvbnQtd2VpZ2h0OiA1MDA7CiAgdGV4dC1kZWNvcmF0aW9uOiBub25lOwp9CgovKiBUaGUgY2hlY2tib3ggb3BlbnMgdGhlIG1lbnUgb24gYSBuYXJyb3cgc2NyZWVuLCB3aXRob3V0IGFueSBzY3JpcHQgKi8KCi5zaXRlLW1lbnUtdG9nZ2xlIHsKICBkaXNwbGF5OiBub25lOwp9Cgouc2l0ZS1tZW51LWJ1dHRvbiB7CiAgZGlzcGxheTogbm9uZTsKICBhbGlnbi1pdGVtczogY2VudGVyOwogIG1pbi1oZWlnaHQ6IDQ0cHg7CiAgcGFkZGluZzogMCAxNHB4OwogIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLXNpdGUtbGluZSk7CiAgYm9yZGVyLXJhZGl1czogOHB4OwogIGJhY2tncm91bmQ6IHZhcigtLXNpdGUtc3VyZmFjZSk7CiAgZm9udC1zaXplOiAxNXB4OwogIGZvbnQtd2VpZ2h0OiA1MDA7CiAgY3Vyc29yOiBwb2ludGVyOwp9Cgouc2l0ZS1tZW51LXRvZ2dsZTpmb2N1cy12aXNpYmxlIH4gLnNpdGUtaGVhZGVyIC5zaXRlLW1lbnUtYnV0dG9uIHsKICBvdXRsaW5lOiAycHggc29saWQgdmFyKC0tc2l0ZS1hY2NlbnQpOwogIG91dGxpbmUtb2Zmc2V0OiAycHg7Cn0KCi8qIFBhZ2UgKi8KCi5zaXRlLXBhZ2UgewogIGRpc3BsYXk6IGZsZXg7CiAgYWxpZ24taXRlbXM6IGZsZXgtc3RhcnQ7CiAgZ2FwOiA0OHB4OwogIG1heC13aWR0aDogMTI4MHB4OwogIG1hcmdpbjogMCBhdXRvOwogIHBhZGRpbmc6IDAgMzJweDsKfQoKLnNpdGUtbWVudSB7CiAgcG9zaXRpb246IHN0aWNreTsKICB0b3A6IHZhcigtLXNpdGUtaGVhZGVyLWhlaWdodCk7CiAgZmxleDogbm9uZTsKICB3aWR0aDogMjQwcHg7CiAgLyogTGluZXMgdGhlIHRleHQgb2YgdGhlIGxpbmtzIHVwIHdpdGggdGhlIGhlYWRlciAqLwogIG1hcmdpbi1sZWZ0OiAtMTJweDsKICBtYXgtaGVpZ2h0OiBjYWxjKDEwMHZoIC0gdmFyKC0tc2l0ZS1oZWFkZXItaGVpZ2h0KSk7CiAgcGFkZGluZzogMzJweCAwOwogIG92ZXJmbG93LXk6IGF1dG87CiAgZm9udC1zaXplOiAxNXB4Owp9Cgouc2l0ZS1tZW51LWxhYmVsIHsKICBtYXJnaW46IDI0cHggMCA2cHg7CiAgcGFkZGluZzogMCAxMnB4OwogIGNvbG9yOiB2YXIoLS1zaXRlLW11dGVkKTsKICBmb250LXNpemU6IDEzcHg7CiAgZm9udC13ZWlnaHQ6IDYwMDsKICBsZXR0ZXItc3BhY2luZzogMC4wNmVtOwogIHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2U7Cn0KCi5zaXRlLW1lbnUtbGFiZWw6Zmlyc3QtY2hpbGQgewogIG1hcmdpbi10b3A6IDA7Cn0KCi5zaXRlLW1lbnUgdWwgewogIG1hcmdpbjogMDsKICBwYWRkaW5nOiAwOwogIGxpc3Qtc3R5bGU6IG5vbmU7Cn0KCi5zaXRlLW1lbnUgdWwgdWwgewogIG1hcmdpbi1sZWZ0OiAxMnB4OwogIHBhZGRpbmctbGVmdDogOHB4OwogIGJvcmRlci1sZWZ0OiAxcHggc29saWQgdmFyKC0tc2l0ZS1saW5lKTsKfQoKLnNpdGUtbWVudSBhIHsKICBkaXNwbGF5OiBmbGV4OwogIGFsaWduLWl0ZW1zOiBjZW50ZXI7CiAgbWluLWhlaWdodDogMzZweDsKICBwYWRkaW5nOiA0cHggMTJweDsKICBib3JkZXItcmFkaXVzOiA2cHg7CiAgY29sb3I6IHZhcigtLXNpdGUtdGV4dCk7CiAgbGluZS1oZWlnaHQ6IDEuMzsKICB0ZXh0LWRlY29yYXRpb246IG5vbmU7Cn0KCi5zaXRlLW1lbnUgYTpob3ZlciB7CiAgYmFja2dyb3VuZDogdmFyKC0tc2l0ZS1zb2Z0KTsKICBjb2xvcjogdmFyKC0tc2l0ZS1pbmspOwp9Cgouc2l0ZS1jb250ZW50IHsKICBmbGV4OiAxOwogIG1pbi13aWR0aDogMDsKICBtYXgtd2lkdGg6IDgyMHB4OwogIHBhZGRpbmc6IDQwcHggMCA4MHB4Owp9CgovKiBDb250ZW50ICovCgouc2l0ZS1jb250ZW50ID4gOmZpcnN0LWNoaWxkLAouc2l0ZS1jb250ZW50ID4gcDplbXB0eTpmaXJzdC1jaGlsZCArICogewogIG1hcmdpbi10b3A6IDA7Cn0KCi8qIEEgZGlyZWN0aXZlIG9uIGEgbGluZSBvZiBpdHMgb3duIGxlYXZlcyBhbiBlbXB0eSBwYXJhZ3JhcGggYmVoaW5kICovCi5zaXRlLWNvbnRlbnQgPiBwOmVtcHR5IHsKICBkaXNwbGF5OiBub25lOwp9Cgouc2l0ZS1jb250ZW50IGgxLAouc2l0ZS1jb250ZW50IGgyLAouc2l0ZS1jb250ZW50IGgzLAouc2l0ZS1jb250ZW50IGg0LAouc2l0ZS1jb250ZW50IGg1LAouc2l0ZS1jb250ZW50IGg2IHsKICBtYXJnaW46IDEuOGVtIDAgMC42ZW07CiAgY29sb3I6IHZhcigtLXNpdGUtaW5rKTsKICBmb250LXdlaWdodDogNzAwOwogIGxpbmUtaGVpZ2h0OiAxLjI7CiAgbGV0dGVyLXNwYWNpbmc6IC0wLjAxZW07Cn0KCi5zaXRlLWNvbnRlbnQgaDEgewogIGZvbnQtc2l6ZTogNDBweDsKICBsZXR0ZXItc3BhY2luZzogLTAuMDJlbTsKfQoKLnNpdGUtY29udGVudCBoMiB7CiAgZm9udC1zaXplOiAzMHB4Owp9Cgouc2l0ZS1jb250ZW50IGgzIHsKICBmb250LXNpemU6IDIycHg7Cn0KCi5zaXRlLWNvbnRlbnQgaDQgewogIGZvbnQtc2l6ZTogMThweDsKfQoKLnNpdGUtY29udGVudCBoNSwKLnNpdGUtY29udGVudCBoNiB7CiAgZm9udC1zaXplOiAxNnB4Owp9Cgouc2l0ZS1jb250ZW50IHAsCi5zaXRlLWNvbnRlbnQgdWwsCi5zaXRlLWNvbnRlbnQgb2wsCi5zaXRlLWNvbnRlbnQgcHJlLAouc2l0ZS1jb250ZW50IHRhYmxlLAouc2l0ZS1jb250ZW50IGJsb2NrcXVvdGUgewogIG1hcmdpbjogMCAwIDFlbTsKfQoKLnNpdGUtY29udGVudCB1bCwKLnNpdGUtY29udGVudCBvbCB7CiAgcGFkZGluZy1sZWZ0OiAxLjVlbTsKfQoKLnNpdGUtY29udGVudCBsaSArIGxpIHsKICBtYXJnaW4tdG9wOiAwLjI1ZW07Cn0KCi5zaXRlLWNvbnRlbnQgbGkgPiB1bCwKLnNpdGUtY29udGVudCBsaSA&#43;IG9sIHsKICBtYXJnaW46IDAuMjVlbSAwIDA7Cn0KCi5zaXRlLWNvbnRlbnQgaW1nIHsKICBtYXgtd2lkdGg6IDEwMCU7CiAgaGVpZ2h0OiBhdXRvOwp9Cgouc2l0ZS1jb250ZW50IGhyIHsKICBtYXJnaW46IDQ4cHggMDsKICBib3JkZXI6IDA7CiAgYm9yZGVyLXRvcDogMXB4IHNvbGlkIHZhcigtLXNpdGUtbGluZSk7Cn0KCi5zaXRlLWNvbnRlbnQgY29kZSB7CiAgcGFkZGluZzogMC4xNWVtIDAuNGVtOwogIGJvcmRlci1yYWRpdXM6IDRweDsKICBiYWNrZ3JvdW5kOiB2YXIoLS1zaXRlLXNvZnQpOwogIGNvbG9yOiB2YXIoLS1zaXRlLWluayk7CiAgZm9udC1mYW1pbHk6IHZhcigtLXNpdGUtbW9ubyk7CiAgZm9udC1zaXplOiAwLjg3NWVtOwp9CgovKiBUaGUgc3ludGF4IGhpZ2hsaWdodGVyIHNldHMgdGhlIGNvbG9ycyBvZiBhIGNvZGUgYmxvY2sgaW5saW5lOiBvbmx5IGl0cwogICBiYWNrZ3JvdW5kIGlzIHJlcGxhY2VkLCB0aGUgY29sb3JzIG9mIHRoZSB0b2tlbnMgc3RheS4gQSBNZXJtYWlkIGRpYWdyYW0KICAgaXMgZHJhd24gaW4gYSBwcmUgdG9vLCBhbmQga2VlcHMgdGhlIGdyb3VuZCBvZiB0aGUgcGFnZS4gKi8KLnNpdGUtY29udGVudCBwcmU6bm90KC5tZXJtYWlkKSB7CiAgcGFkZGluZzogMTZweCAxOHB4OwogIG92ZXJmbG93LXg6IGF1dG87CiAgYm9yZGVyLXJhZGl1czogOHB4OwogIGJhY2tncm91bmQ6IHZhcigtLXNpdGUtY29kZS1ncm91bmQpICFpbXBvcnRhbnQ7CiAgY29sb3I6IHZhcigtLXNpdGUtY29kZS1pbmspOwogIGZvbnQtZmFtaWx5OiB2YXIoLS1zaXRlLW1vbm8pOwogIGZvbnQtc2l6ZTogMTRweDsKICBsaW5lLWhlaWdodDogMS42Owp9Cgouc2l0ZS1jb250ZW50IHByZTpub3QoLm1lcm1haWQpIGNvZGUgewogIHBhZGRpbmc6IDA7CiAgYmFja2dyb3VuZDogbm9uZTsKICBjb2xvcjogaW5oZXJpdDsKICBmb250LXNpemU6IGluaGVyaXQ7Cn0KCi5zaXRlLWNvbnRlbnQgYmxvY2txdW90ZSB7CiAgcGFkZGluZzogMTZweCAyMHB4OwogIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLXNpdGUtbGluZSk7CiAgYm9yZGVyLXJhZGl1czogMTBweDsKICBiYWNrZ3JvdW5kOiAjZjRlZWUyOwogIGNvbG9yOiB2YXIoLS1zaXRlLXRleHQpOwp9Cgouc2l0ZS1jb250ZW50IGJsb2NrcXVvdGUgPiA6bGFzdC1jaGlsZCB7CiAgbWFyZ2luLWJvdHRvbTogMDsKfQoKLnNpdGUtY29udGVudCB0YWJsZSB7CiAgZGlzcGxheTogYmxvY2s7CiAgbWF4LXdpZHRoOiAxMDAlOwogIG92ZXJmbG93LXg6IGF1dG87CiAgYm9yZGVyLWNvbGxhcHNlOiBjb2xsYXBzZTsKICBmb250LXNpemU6IDE1cHg7Cn0KCi5zaXRlLWNvbnRlbnQgdGgsCi5zaXRlLWNvbnRlbnQgdGQgewogIHBhZGRpbmc6IDhweCAxMnB4OwogIGJvcmRlci1ib3R0b206IDFweCBzb2xpZCB2YXIoLS1zaXRlLWxpbmUpOwogIHRleHQtYWxpZ246IGxlZnQ7CiAgdmVydGljYWwtYWxpZ246IHRvcDsKfQoKLnNpdGUtY29udGVudCB0aCB7CiAgYm9yZGVyLWJvdHRvbS1jb2xvcjogdmFyKC0tc2l0ZS1hY2NlbnQpOwogIGZvbnQtd2VpZ2h0OiA2MDA7Cn0KCi8qIE5hcnJvdyBzY3JlZW5zOiB0aGUgbWVudSBmb2xkcyB1bmRlciB0aGUgaGVhZGVyICovCgpAbWVkaWEgKG1heC13aWR0aDogOTAwcHgpIHsKICAuc2l0ZS1oZWFkZXIgewogICAgcGFkZGluZzogOHB4IDE2cHg7CiAgfQoKICAvKiBIaWRkZW4gZnJvbSB2aWV3IG9ubHksIHNvIHRoYXQgdGhlIGtleWJvYXJkIHN0aWxsIHJlYWNoZXMgaXQgKi8KICAuc2l0ZS1tZW51LXRvZ2dsZSB7CiAgICBkaXNwbGF5OiBibG9jazsKICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTsKICAgIHdpZHRoOiAxcHg7CiAgICBoZWlnaHQ6IDFweDsKICAgIG92ZXJmbG93OiBoaWRkZW47CiAgICBjbGlwLXBhdGg6IGluc2V0KDUwJSk7CiAgfQoKICAuc2l0ZS1tZW51LWJ1dHRvbiB7CiAgICBkaXNwbGF5OiBpbmxpbmUtZmxleDsKICB9CgogIC5zaXRlLXBhZ2UgewogICAgZGlzcGxheTogYmxvY2s7CiAgICBwYWRkaW5nOiAwIDE2cHg7CiAgfQoKICAuc2l0ZS1tZW51IHsKICAgIGRpc3BsYXk6IG5vbmU7CiAgICBwb3NpdGlvbjogc3RhdGljOwogICAgd2lkdGg6IGF1dG87CiAgICBtYXJnaW4tbGVmdDogMDsKICAgIG1heC1oZWlnaHQ6IG5vbmU7CiAgICBwYWRkaW5nOiAxNnB4IDA7CiAgICBib3JkZXItYm90dG9tOiAxcHggc29saWQgdmFyKC0tc2l0ZS1saW5lKTsKICB9CgogIC5zaXRlLW1lbnUtdG9nZ2xlOmNoZWNrZWQgfiAuc2l0ZS1wYWdlIC5zaXRlLW1lbnUgewogICAgZGlzcGxheTogYmxvY2s7CiAgfQoKICAuc2l0ZS1jb250ZW50IHsKICAgIHBhZGRpbmc6IDI0cHggMCA1NnB4OwogIH0KCiAgLnNpdGUtY29udGVudCBoMSB7CiAgICBmb250LXNpemU6IDMycHg7CiAgfQoKICAuc2l0ZS1jb250ZW50IGgyIHsKICAgIGZvbnQtc2l6ZTogMjZweDsKICB9Cn0KCkBtZWRpYSBwcmludCB7CiAgLnNpdGUtaGVhZGVyLAogIC5zaXRlLW1lbnUsCiAgLnNpdGUtbWVudS10b2dnbGU6Y2hlY2tlZCB&#43;IC5zaXRlLXBhZ2UgLnNpdGUtbWVudSB7CiAgICBkaXNwbGF5OiBub25lOwogIH0KCiAgLnNpdGUtcGFnZSB7CiAgICBkaXNwbGF5OiBibG9jazsKICAgIG1heC13aWR0aDogbm9uZTsKICAgIHBhZGRpbmc6IDA7CiAgfQoKICAuc2l0ZS1jb250ZW50IHsKICAgIG1heC13aWR0aDogbm9uZTsKICAgIHBhZGRpbmc6IDA7CiAgfQp9Cg&#61;&#61; />
@@ -28,6 +28,8 @@
       
       <nav class="site-links">
         
+        <a href=index.html>Home</a>
+        
         <a href=https://github.com/Bornholm/amatl/releases>Releases</a>
         
         <a href=https://github.com/Bornholm/amatl>GitHub</a>
@@ -44,77 +46,27 @@
           <ul>
             
             <li>
-              <a href=#installation>Installation</a>
+              <a href=install.html>Installation</a>
               
               <ul>
                 
-                <li><a href=#-on-linux>On Linux</a></li>
+                <li><a href=install.html#on-linux>Linux</a></li>
                 
-                <li><a href=#-on-windows>On Windows</a></li>
+                <li><a href=install.html#on-macos>macOS</a></li>
                 
-                <li><a href=#-on-macos>On MacOS</a></li>
+                <li><a href=install.html#on-windows>Windows</a></li>
                 
               </ul>
               
             </li>
             
             <li>
-              <a href=#usage>Usage</a>
-              
-            </li>
-            
-          </ul>
-        
-          <p class="site-menu-label">Features</p>
-          <ul>
-            
-            <li>
-              <a href=#url-resolving>URL resolving</a>
+              <a href=usage.html>Usage</a>
               
             </li>
             
             <li>
-              <a href=#variables-and-templating>Variables and templating</a>
-              
-            </li>
-            
-            <li>
-              <a href=#directives>Directives</a>
-              
-              <ul>
-                
-                <li><a href=#includeurlurl-fromheadingsheadinglevel-shiftheadingslevelshift>include{}</a></li>
-                
-                <li><a href=#tocminlevelminlevel-maxlevelmaxlevel>toc{}</a></li>
-                
-                <li><a href=#attrsattributes>attrs{}</a></li>
-                
-              </ul>
-              
-            </li>
-            
-            <li>
-              <a href=#layouts>Layouts</a>
-              
-            </li>
-            
-          </ul>
-        
-          <p class="site-menu-label">MCP Server</p>
-          <ul>
-            
-            <li>
-              <a href=#-starting-the-server>Starting the server</a>
-              
-            </li>
-            
-            <li>
-              <a href=#-configuring-your-mcp-client>Configuring your client</a>
-              
-            </li>
-            
-            <li>
-              <a href=#-available-tools>Available tools</a>
+              <a href=examples.html>Examples</a>
               
             </li>
             
@@ -124,27 +76,84 @@
           <ul>
             
             <li>
-              <a href=#write-your-own-layout>Write your own layout</a>
+              <a href=custom-layout.html>Write your own layout</a>
               
             </li>
             
             <li>
-              <a href=#share-your-configuration>Share your configuration</a>
+              <a href=share-configuration.html>Share your configuration</a>
               
             </li>
             
             <li>
-              <a href=#use-in-ci>Use in CI</a>
+              <a href=ci.html>Render documents in CI</a>
+              
+            </li>
+            
+            <li>
+              <a href=website.html>Publish a website</a>
               
             </li>
             
           </ul>
         
-          <p class="site-menu-label">Misc</p>
+          <p class="site-menu-label">Reference</p>
           <ul>
             
             <li>
-              <a href=#-attributions>Attributions</a>
+              <a href=cli.html>Command line</a>
+              
+            </li>
+            
+            <li>
+              <a href=configuration.html>Configuration file</a>
+              
+            </li>
+            
+            <li>
+              <a href=markdown.html>Markdown syntax</a>
+              
+            </li>
+            
+            <li>
+              <a href=directives.html>Directives</a>
+              
+              <ul>
+                
+                <li><a href=directives.html#include>include</a></li>
+                
+                <li><a href=directives.html#toc>toc</a></li>
+                
+                <li><a href=directives.html#attrs>attrs</a></li>
+                
+                <li><a href=directives.html#container-directives>Containers</a></li>
+                
+              </ul>
+              
+            </li>
+            
+            <li>
+              <a href=selectors.html>Selectors</a>
+              
+            </li>
+            
+            <li>
+              <a href=templating.html>Variables and templating</a>
+              
+            </li>
+            
+            <li>
+              <a href=layouts.html>Layouts</a>
+              
+            </li>
+            
+            <li>
+              <a href=url-resolving.html>URL resolving</a>
+              
+            </li>
+            
+            <li>
+              <a href=mcp.html>MCP server</a>
               
             </li>
             
@@ -154,620 +163,74 @@
       </nav>
       <main class="site-content"><p></p>
 
-<h2 id="whats-amatl-">What&#39;s Amatl ?</h2>
-<p>Amatl is a simple command-line utility that can help you to transform your <a href="https://commonmark.org/">CommonMark</a> (also known as <a href="https://fr.wikipedia.org/wiki/Markdown">Markdown</a>) files into full-fledged HTML/PDF documents.</p>
-<p>For example, this simple website is <a href="/home/runner/work/amatl/amatl/misc/website/index.md">generated with Amatl itself</a>.</p>
-<h3 id="features">Features</h3>
+<h1 id="markdown-in-documents-out">Markdown in, documents out</h1>
+<p>Amatl is a command-line tool that turns <a href="https://commonmark.org/">CommonMark</a> files, also known as Markdown, into web pages, PDF reports, slides or a small website.</p>
+<div class="amatl-columns">
+<div class="amatl-card">
+<p><strong>You write</strong></p>
+<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>:::callout
+</span></span><span style="display:flex;"><span>Orders grew by <span style="font-weight:bold">**12%**</span> in July.
+</span></span><span style="display:flex;"><span>:::
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>| Month | Orders |
+</span></span><span style="display:flex;"><span>| ----- | -----: |
+</span></span><span style="display:flex;"><span>| June  |    107 |
+</span></span><span style="display:flex;"><span>| July  |    120 |
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a3be8c">```mermaid
+</span></span></span><span style="display:flex;"><span><span style="color:#a3be8c"></span>graph LR
+</span></span><span style="display:flex;"><span>  Draft --&gt; Review --&gt; Release
+</span></span><span style="display:flex;"><span><span style="color:#a3be8c">```</span>
+</span></span></code></pre></div>
+<div class="amatl-card">
+<p><strong>You get</strong></p>
+<div class="amatl-callout">
+<p>Orders grew by <strong>12%</strong> in July.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Month</th>
+<th style="text-align:right">Orders</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>June</td>
+<td style="text-align:right">107</td>
+</tr>
+<tr>
+<td>July</td>
+<td style="text-align:right">120</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">graph LR
+  Draft --&gt; Review --&gt; Release
+</pre></div>
+</div>
+<h2 id="quick-start">Quick start</h2>
+<p><a href="/amatl/install.html">Install amatl</a>, then render a file:</p>
+<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>amatl render html -o report.html report.md
+</span></span><span style="display:flex;"><span>amatl render pdf -o report.pdf report.md
+</span></span></code></pre><p>The HTML page is a single file with its styles and images inside. The PDF needs Chrome or Chromium on your computer. The <a href="/amatl/usage.html">usage guide</a> goes on from there, and the <a href="/amatl/examples.html">examples</a> show the result.</p>
+<h2 id="what-it-does">What it does</h2>
 <ul>
-<li>Create document from local or remote resources via <a href="#url-resolving">URL resolving</a>;</li>
-<li>Integrate <a href="https://mermaid.js.org/">MermaidJS</a> diagrams et code blocks with syntax highlighting;</li>
-<li>Use <a href="#directives">custom directives</a> to include others documents or generate tables of content;</li>
-<li>Use <a href="#layouts">pre-defined or custom layouts</a> to transform your content into presentations, report, etc</li>
-<li>Use <a href="#variables-and-templating">Go templating</a> to inject dynamic data into your document;</li>
-<li>Rewrite you relative links and embed external resources;</li>
-<li>Expose your Markdown workspace to AI assistants via the built-in <a href="#mcp-server">MCP server</a>.</li>
+<li><a href="/amatl/directives.html#include">Includes</a> local or remote files, whole or by section, and generates the table of contents</li>
+<li>Lays out <a href="/amatl/directives.html#container-directives">columns, cards and callouts</a> without HTML</li>
+<li>Inserts variables and loops with <a href="/amatl/templating.html">Go templates</a></li>
+<li>Wraps the text in one of <a href="/amatl/layouts.html">three layouts</a>, or in <a href="/amatl/custom-layout.html">yours</a></li>
+<li>Runs <a href="/amatl/ci.html">in CI</a>, and <a href="/amatl/usage.html#render-again-when-a-file-changes">renders again</a> at each save on your computer</li>
+<li>Lets an AI assistant read and edit your files, through an <a href="/amatl/mcp.html">MCP server</a></li>
 </ul>
 <blockquote>
-<p><strong>Why the name <code>amatl</code> ?</strong></p>
+<p><strong>Why the name <code>amatl</code>?</strong></p>
 <p>Amate (Spanish: amate <code>[aˈmate]</code> from Nahuatl languages: āmatl <code>[ˈaːmat͡ɬ]</code> is a type of bark paper that has been manufactured in Mexico since the precontact times. It was used primarily to create codices.</p>
-<p>Source: <a href="https://en.wikipedia.org/wiki/Amate">Wikipédia</a></p>
+<p>Source: <a href="https://en.wikipedia.org/wiki/Amate">Wikipedia</a></p>
 </blockquote>
-<p>Amatl is a <a href="https://github.com/Bornholm/amatl">free software project</a> published under the <a href="/home/runner/work/amatl/amatl/LICENCE">MIT licence</a>.</p>
-<h2 id="getting-started">Getting started</h2>
-<h3 id="installation">Installation</h3>
-<h4 id="-on-linux">🐧 On Linux</h4>
-<p>On Arch Linux and its derivatives, install <a href="https://aur.archlinux.org/packages/amatl-bin"><code>amatl-bin</code></a> from the AUR with your favorite helper, for example:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>yay -S amatl-bin
-</span></span></code></pre><p>On the other distributions:</p>
-<ol>
-<li>
-<p>Visit the <a href="https://github.com/Bornholm/amatl/releases/tag/v0.36.0">latest release page</a> or use the following <code>wget</code> command:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>wget https://github.com/Bornholm/amatl/releases/download/v0.36.0/amatl_0.36.0_linux_amd64.tar.gz
-</span></span></code></pre><p><em>Replace <code>amd64</code> by your architecture.</em></p>
-</li>
-<li>
-<p>Extract the binary then move it to your preferred location, for example <code>/usr/local/bin</code></p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>tar -xzf amatl_0.36.0_linux_amd64.tar.gz
-</span></span><span style="display:flex;"><span>sudo mv ./amatl /usr/local/bin
-</span></span></code></pre></li>
-<li>
-<p>Check that your installation is ok by running the <code>--help</code> command</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span> amatl <span style="color:#81a1c1">help</span>
-</span></span></code></pre><p>The command should return something like this:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span> NAME:
-</span></span><span style="display:flex;"><span>   amatl - a markdown to markdown/html/pdf compiler
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span> USAGE:
-</span></span><span style="display:flex;"><span>   amatl <span style="color:#81a1c1">[</span>global options<span style="color:#81a1c1">]</span> <span style="color:#81a1c1">command</span> <span style="color:#81a1c1">[</span><span style="color:#81a1c1">command</span> options<span style="color:#81a1c1">]</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span> COMMANDS:
-</span></span><span style="display:flex;"><span>   render
-</span></span><span style="display:flex;"><span>   help, h  Shows a list of commands or <span style="color:#81a1c1">help</span> <span style="color:#81a1c1;font-weight:bold">for</span> one <span style="color:#81a1c1">command</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span> GLOBAL OPTIONS:
-</span></span><span style="display:flex;"><span>   --debug            Enable debug mode <span style="color:#81a1c1">(</span>default: <span style="color:#81a1c1">false</span><span style="color:#81a1c1">)</span> <span style="color:#81a1c1">[</span>$AMATL_DEBUG<span style="color:#81a1c1">]</span>
-</span></span><span style="display:flex;"><span>   --log-level value  Set logging level <span style="color:#81a1c1">(</span>default: <span style="color:#a3be8c">&#34;info&#34;</span><span style="color:#81a1c1">)</span> <span style="color:#81a1c1">[</span>$AMATL_LOG_LEVEL<span style="color:#81a1c1">]</span>
-</span></span><span style="display:flex;"><span>   --workdir value    The working directory <span style="color:#81a1c1">[</span>$AMATL_WORKDIR<span style="color:#81a1c1">]</span>
-</span></span><span style="display:flex;"><span>   --help, -h         show <span style="color:#81a1c1">help</span>
-</span></span></code></pre></li>
-</ol>
-<h4 id="-on-windows">🪟 On Windows</h4>
-<ol>
-<li>
-<p>Visit the <a href="https://github.com/Bornholm/amatl/releases/tag/v0.36.0">latest release page</a> and download the file named:</p>
-<pre><code>amatl_0.36.0_windows_amd64.tar.gz
-</code></pre>
-<p><em>Replace <code>amd64</code> with your architecture if needed.</em></p>
-</li>
-<li>
-<p>Uncompress the archive with your preferred archive extractor.</p>
-</li>
-<li>
-<p>Move <code>amatl.exe</code> to a directory included in your <code>PATH</code> (e.g., <code>C:\Program Files\Amatl\</code>) or run it directly from the extracted folder.</p>
-</li>
-<li>
-<p>Open <strong>PowerShell</strong> or <strong>Command Prompt</strong> and run:</p>
-<pre><code>amatl.exe help
-</code></pre>
-<p>You should see the list of commands and global options, confirming the installation was successful.</p>
-</li>
-</ol>
-<blockquote>
-<p><strong>Why does my virus-scanning software think the binary is infected?</strong></p>
-<p>This is a common occurrence, especially on Windows machines, and is almost always a false positive.</p>
-<p><a href="https://go.dev/doc/faq#virus">More informations on the official Go FAQ</a></p>
-</blockquote>
-<h4 id="-on-macos">🍎 On MacOS</h4>
-<ol>
-<li>
-<p>Visit the <a href="https://github.com/Bornholm/amatl/releases/tag/v0.36.0">latest release page</a> or use <code>curl</code>:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>curl -LO https://github.com/Bornholm/amatl/releases/download/v0.36.0/amatl_0.36.0_darwin_amd64.tar.gz
-</span></span></code></pre><p><em>Replace <code>amd64</code> with your CPU architecture (e.g., <code>arm64</code> for Apple Silicon).</em></p>
-</li>
-<li>
-<p>Extract the archive and move the binary:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>tar -xzf amatl_0.36.0_darwin_amd64.tar.gz
-</span></span><span style="display:flex;"><span>sudo mv ./amatl /usr/local/bin
-</span></span></code></pre></li>
-<li>
-<p>Verify the installation:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>amatl <span style="color:#81a1c1">help</span>
-</span></span></code></pre><p>You should see the CLI help output, confirming that Amatl is installed.</p>
-</li>
-</ol>
-<hr/>
-<h3 id="usage">Usage</h3>
-<p>Amatl&#39;s <code>render</code> command allows you to convert Markdown files into various output formats. Below are common use cases.</p>
-<h4 id="-generate-an-html-file">🖥️ Generate an HTML file</h4>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>amatl render html -o output.html your-file.md
-</span></span></code></pre><p>This will convert <code>your-file.md</code> into a standalone <code>output.html</code> file.</p>
-<h4 id="-generate-a-pdf-file">🖨️ Generate a PDF file</h4>
-<blockquote>
-<p>Note: PDF generation requires Chrome or Chromium to be installed on your system.</p>
-</blockquote>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>amatl render pdf -o output.pdf your-file.md
-</span></span></code></pre><p>This creates a <code>output.pdf</code> file from the specified Markdown input.</p>
-<h4 id="-render-again-when-a-file-changes">🔁 Render again when a file changes</h4>
-<p>Add <code>--watch</code> (or <code>-w</code>) to any <code>render</code> command, with an output file:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>amatl render html --watch -o output.html your-file.md
-</span></span></code></pre><p>Amatl renders once, then again each time a local file read by the render changes: the document, the files it includes, its images, the layout and the files of variables. A render that fails is logged and the watch goes on. Stop it with <code>Ctrl+C</code>.</p>
-<p>Remote resources are not watched, and neither is the file given to <code>--config</code>: restart the command after a change of the configuration. Nothing can be read from the standard input with <code>--watch</code>: the document, the layout and the files of variables must be files or URLs, and a render that includes <code>stdin://</code> fails.</p>
-<p>A change is seen through the size and the modification time of a file. A save that keeps both, on a filesystem with a coarse clock, goes unseen: save again.</p>
-<h4 id="-draw-mermaid-diagrams-without-the-network">📊 Draw Mermaid diagrams without the network</h4>
-<p>A document with a <a href="https://mermaid.js.org/">Mermaid</a> diagram loads the Mermaid script from jsDelivr when it is opened. Add <code>--html-mermaid-embed</code> to <code>render html</code> or <code>render pdf</code> to write the script in the document instead:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>amatl render html --html-mermaid-embed -o output.html your-file.md
-</span></span></code></pre><p>The document then draws its diagrams offline. It grows by about 3.5 MB, and only when it has a diagram. A layout can also read the script itself, as <code>amatl://mermaid.min.js</code>.</p>
-<p>The script is written as a <code>data:</code> URL. A page served with a Content Security Policy that forbids <code>data:</code> scripts will not run it.</p>
-<h4 id="-generate-a-markdown-file-processed">📝 Generate a Markdown file (processed)</h4>
-<blockquote>
-<p>Useful for combining multiple files using the <code>include{}</code> directive or for generating a table of contents using <code>toc{}</code>.</p>
-</blockquote>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>amatl render markdown -o output.md your-file.md
-</span></span></code></pre><p>This produces a processed Markdown file with all directives resolved.</p>
-<hr/>
-<h2 id="url-resolving">URL Resolving</h2>
-<p>Amatl provides a flexible URL resolver to access various types of resources. It supports the following URL schemes:</p>
-<ul>
-<li><code>file://</code> — Refers to local filesystem resources. Paths without a scheme are also interpreted as local files.</li>
-<li><code>http://</code> and <code>https://</code> — Used to access HTTP(S) resources.</li>
-<li><code>stdin://</code> — Refers to data piped in via standard input (<code>stdin</code>).</li>
-</ul>
-<p>These URL schemes can be used consistently across the application, including when specifying inputs for commands like <code>render</code>.</p>
-<blockquote>
-<h4 id="-basic-authentication">🔐 Basic authentication</h4>
-<p>Amatl supports HTTP <a href="https://en.wikipedia.org/wiki/Basic_access_authentication">Basic Authentication</a> for <code>http(s)://</code> URLs.</p>
-<p>To enable it, set the following environment variables:</p>
-<ul>
-<li><code>AMATL_HTTP_BASIC_AUTH_USERNAME</code></li>
-<li><code>AMATL_HTTP_BASIC_AUTH_PASSWORD</code></li>
-<li><code>AMATL_HTTP_BASIC_AUTH_HOSTS</code>, the hosts that receive the credentials, separated by commas, for example <code>docs.example.com,assets.example.com:8443</code></li>
-</ul>
-<p>The credentials are sent only to the hosts of <code>AMATL_HTTP_BASIC_AUTH_HOSTS</code>. An entry without a port matches the host on any port. An entry with a port matches that port only, 80 or 443 included when the URL leaves it out. Requests to other hosts go without credentials, so a document can load a stylesheet or an image from a third party without handing it your password.</p>
-<p>If <code>AMATL_HTTP_BASIC_AUTH_HOSTS</code> is not set, the credentials are sent to no host and amatl logs a warning.</p>
-</blockquote>
-<blockquote>
-<h4 id="timeout">Timeout</h4>
-<p>A request to an <code>http(s)://</code> URL fails after one minute, download of the content included. Set <code>AMATL_HTTP_TIMEOUT</code> to a duration such as <code>30s</code> or <code>5m</code> to change it.</p>
-</blockquote>
-<hr/>
-<h2 id="variables-and-templating">Variables and Templating</h2>
-<blockquote>
-<p><strong>Available for:</strong> <code>Markdown</code>, <code>HTML</code>, <code>PDF</code></p>
-</blockquote>
-<p>Amatl supports dynamic content injection using <a href="https://pkg.go.dev/text/template">Go templates</a>. This allows you to define reusable or customizable elements directly within your documents.</p>
-<h3 id="-injecting-variables">🔧 Injecting variables</h3>
-<p>Use the <code>--vars</code> option with a URL (e.g., a local file or <code>stdin://</code>) pointing to a JSON document containing your variable values. These will be accessible within the template under <code>.Vars</code>.</p>
-<p><strong>Example:</strong></p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span><span style="color:#81a1c1">echo</span> <span style="color:#a3be8c">&#39;{&#34;foo&#34;: &#34;bar&#34;}&#39;</span> <span style="color:#eceff4">|</span> amatl render pdf --vars stdin:// my-doc.md
-</span></span></code></pre><p>In <code>my-doc.md</code>, you can access the variable like this:</p>
-<!-- Escaping the delimiters here for rendering on https://bornholm.github.io/amatl/ -->
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span><span style="color:#88c0d0;font-weight:bold"># My Document
-</span></span></span><span style="display:flex;"><span><span style="color:#88c0d0;font-weight:bold"></span>
-</span></span><span style="display:flex;"><span>Here my value will be replaced: {{ .Vars.foo }}
-</span></span></code></pre><p>Amatl also includes the <a href="https://masterminds.github.io/sprig/">Sprig function library</a> to enhance template expressions with string manipulation, logic functions, and more.</p>
-<p>The <code>env</code>, <code>expandenv</code> and <code>getHostByName</code> functions are left out: a template cannot read the environment of the process, or make a DNS lookup. A document is templated together with the files it includes, which may come from another host. To pass a value from the environment to a document, write it to the vars file.</p>
-<h3 id="writing-a-literal-">Writing a literal <code>{{</code></h3>
-<p>Every document goes through the template step, with or without <code>--vars</code>. A <code>{{</code> anywhere in it starts a template action, code blocks included, so a document that quotes Helm, Go template, Vue or Jinja code fails to render:</p>
-<pre><code>could not render the document as a template [...]: template: :7: function &#34;foo&#34; not defined
-</code></pre>
-<p>There are two ways around it.</p>
-<p>Write <code>{{ &#34;{{&#34; }}</code> wherever you want a <code>{{</code> in the output. A closing <code>}}</code> needs nothing:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>image: {{ &#34;{{&#34; }} .Values.image }}
-</span></span></code></pre><p>Or change the delimiters for the whole document, with <code>--template-left-delimiter</code> and <code>--template-right-delimiter</code>. <code>{{</code> then stands for itself:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>amatl render html --template-left-delimiter <span style="color:#a3be8c">&#39;&lt;%&#39;</span> --template-right-delimiter <span style="color:#a3be8c">&#39;%&gt;&#39;</span> my-doc.md
-</span></span></code></pre><h3 id="-using-metadata-from-yaml-front-matter">📄 Using metadata from YAML front matter</h3>
-<p>Amatl parses YAML front matter and exposes its content through the <code>.Meta</code> object in templates. This is particularly useful for static values defined in the document itself.</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>---
-</span></span><span style="display:flex;"><span>foo: &#34;bar&#34;
-</span></span><span style="display:flex;"><span>---
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#88c0d0;font-weight:bold"># My Document
-</span></span></span><span style="display:flex;"><span><span style="color:#88c0d0;font-weight:bold"></span>
-</span></span><span style="display:flex;"><span>Here my value will be replaced: {{ .Meta.foo }}
-</span></span></code></pre><p>The string values of the front matter are templates too, at any depth of its maps and lists. They are rendered before the body, with the same variables, functions and delimiters, so the body and the layout read the rendered values:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>---
-</span></span><span style="display:flex;"><span>title: &#34;Release {{ .Vars.version }}&#34;
-</span></span><span style="display:flex;"><span>---
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#88c0d0;font-weight:bold"># {{ .Meta.title }}
-</span></span></span></code></pre><p>A front matter value reads the other values as they are written, before any rendering. Write a literal <code>{{</code> in the front matter the same way as in the body.</p>
-<hr/>
-<h2 id="directives">Directives</h2>
-<blockquote>
-<p><strong>Available for:</strong> <code>Markdown</code>, <code>HTML</code>, <code>PDF</code></p>
-</blockquote>
-<p>Amatl extends the CommonMark syntax with what we call &#34;directives&#34;.</p>
-<p>A directive takes this form:</p>
-<pre><code>
-:directive{attr=&#34;value1&#34;, attr=&#34;value2&#34;, ...}
-
-</code></pre>
-<p>Please take note of the linefeed before and after the directive. <strong>They are required</strong>.</p>
-<p>An attribute value is either a quoted string or a bare number or boolean: <code>minLevel=&#34;2&#34;</code> and <code>minLevel=2</code> mean the same thing.</p>
-<p>See also <a href="#container-directives">&#34;Container directives&#34;</a> to wrap several blocks of content.</p>
-<p>Each directive triggers a specific behavior based on its type.</p>
-<h3 id="includeurlurl-selectselector-fromheadingsheadinglevel-shiftheadingslevelshift"><code>:include{url=&#34;&lt;url&gt;&#34;, select=&#34;&lt;selector&gt;&#34;, fromHeadings=&#34;&lt;headingLevel&gt;&#34;, shiftHeadings=&#34;&lt;levelShift&gt;&#34;}</code></h3>
-<p>Include another Markdown file in your document.</p>
-<p>An included file can include other files in turn. If a file ends up including itself, directly or through other files, the render stops with an error that lists the chain of files. The render also stops past 32 levels of inclusion, which catches a cycle through a symbolic link.</p>
-<h4 id="parameters">Parameters</h4>
-<h5 id="urlurl"><code>url=&#34;&lt;url&gt;&#34;</code></h5>
-<ul>
-<li><strong>Required</strong></li>
-</ul>
-<p>The URL of the Markdown document to include. This can be a local file or a remote document&#39;s URL (see <a href="/home/runner/work/amatl/amatl/doc/url-resolving/README.md">&#34;URL resolving&#34;</a>).</p>
-<p>Relative links and images in the included document point next to that document, at every level of inclusion. Write a path with spaces either percent-encoded or between angle brackets, as in CommonMark:</p>
-<pre><code>![Cover](./my%20image.png)
-![Cover](&lt;./my image.png&gt;)
-</code></pre>
-<h5 id="selectselector"><code>select=&#34;&lt;selector&gt;&#34;</code></h5>
-<ul>
-<li><strong>Optional</strong></li>
-<li><strong>Type: <code>string</code></strong></li>
-</ul>
-<p>Only include the top-level nodes of the included document that match the given selector. Uses the same selector syntax as the MCP server (see <a href="/home/runner/work/amatl/amatl/doc/mcp/README.md#-selector-syntax">&#34;MCP Server&#34;</a>).</p>
-<p>For example, to include only the <code>## API</code> section of a file:</p>
-<pre><code>:include{url=&#34;./reference.md&#34;, select=&#34;h2#api&#34;}
-</code></pre>
-<h5 id="fromheadingsheadinglevel"><code>fromHeadings=&#34;&lt;headingLevel&gt;&#34;</code></h5>
-<ul>
-<li><strong>Optional</strong></li>
-<li><strong>Type: <code>int</code></strong></li>
-</ul>
-<p>Only include sections that match the given heading level threshold. A value that is not an integer stops the render with an error.</p>
-<h5 id="shiftheadingslevelshift"><code>shiftHeadings=&#34;&lt;levelShift&gt;&#34;</code></h5>
-<ul>
-<li><strong>Optional</strong></li>
-<li><strong>Type: <code>int</code></strong></li>
-</ul>
-<p>Shift the included headings by the given amount. A value that is not an integer stops the render with an error.</p>
-<h3 id="tocminlevelminlevel-maxlevelmaxlevel"><code>:toc{minLevel=&#34;&lt;minLevel&gt;&#34;, maxLevel=&#34;&lt;maxLevel&gt;&#34;}</code></h3>
-<p>Generate a table of contents for the whole document.</p>
-<h4 id="parameters-1">Parameters</h4>
-<h5 id="minlevelminlevel"><code>minLevel=&#34;&lt;minLevel&gt;&#34;</code></h5>
-<ul>
-<li><strong>Optional</strong></li>
-<li><strong>Type: <code>int</code></strong></li>
-</ul>
-<p>Only include headings matching this minimum level.</p>
-<h5 id="maxlevelmaxlevel"><code>maxLevel=&#34;&lt;maxLevel&gt;&#34;</code></h5>
-<ul>
-<li><strong>Optional</strong></li>
-<li><strong>Type: <code>int</code></strong></li>
-</ul>
-<p>Only include headings matching this maximum level.</p>
-<h3 id="attrsattributes"><code>:attrs{attributes...}</code></h3>
-<p>Assign the given attributes to the following element (for example <code>class</code>, <code>id</code>, etc).</p>
-<h3 id="container-directives">Container directives</h3>
-<p>A container directive wraps several Markdown blocks in one HTML element. Use it to lay out columns, cards or sections without writing HTML.</p>
-<p>A line of three or more colons, followed by a name and optional attributes, opens a container. A line of at least as many colons closes it:</p>
-<pre><code>:::card{#security .highlight}
-### Security
-
-Sovereign hosting, end-to-end encryption.
-:::
-</code></pre>
-<p>Containers nest. A closing fence closes the innermost open container, so you can use three colons at every level:</p>
-<pre><code>:::columns{count=3}
-:::card
-### Security
-:::
-:::card
-### Simplicity
-:::
-:::card
-### Sobriety
-:::
-:::
-</code></pre>
-<p>Indentation matters when a container sits in a list item. A closing fence closes the deepest open container whose opening fence is not more indented than the closing fence. Everything opened inside that container closes with it. In practice, indent a closing fence like its opening fence.</p>
-<p>Other directives work inside a container, <code>:include{}</code> included.</p>
-<h4 id="html-output">HTML output</h4>
-<p>The container becomes an element with the <code>amatl-&lt;name&gt;</code> class, plus the classes given in its attributes.</p>
-<p>The <code>article</code>, <code>aside</code>, <code>figcaption</code>, <code>figure</code>, <code>footer</code>, <code>header</code>, <code>main</code>, <code>nav</code> and <code>section</code> containers use the HTML element of the same name. Any other name gives a <code>&lt;div&gt;</code>.</p>
-<p>Global HTML attributes such as <code>id</code>, <code>class</code>, <code>style</code>, <code>title</code> or <code>role</code> are copied as they are, and so are <code>data-*</code> and <code>aria-*</code> attributes. Any other attribute becomes a <code>data-*</code> attribute, except <code>bg</code> (see <a href="#background-image">Background image</a>). For example, <code>:::columns{count=3}</code> gives <code>&lt;div class=&#34;amatl-columns&#34; data-count=&#34;3&#34;&gt;</code>.</p>
-<p>An <code>:attrs{}</code> directive placed right before a container adds its attributes to the container.</p>
-<h4 id="background-image">Background image</h4>
-<p>The <code>bg</code> attribute sets a background image on a container:</p>
-<pre><code>:::section{.hero bg=&#34;./cover.jpg&#34;}
-# Our offer
-:::
-</code></pre>
-<p>Amatl resolves the path like an image path, so a relative path in an included file points next to that file. If the file does not exist, the render stops with an error. HTML and PDF output embed the image as a <code>data:</code> URL and pass it to CSS through the <code>--amatl-bg</code> custom property:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span><span style="color:#eceff4">&lt;</span><span style="color:#81a1c1">section</span> <span style="color:#8fbcbb">class</span><span style="color:#81a1c1">=</span><span style="color:#a3be8c">&#34;amatl-section hero&#34;</span> <span style="color:#8fbcbb">style</span><span style="color:#81a1c1">=</span><span style="color:#a3be8c">&#34;--amatl-bg: url(&amp;quot;data:image/jpeg;base64,...&amp;quot;)&#34;</span><span style="color:#eceff4">&gt;</span>
-</span></span></code></pre><p><code>amatl://components.css</code> turns it into a centered background that covers the element. A custom layout can use <code>var(--amatl-bg)</code> in its own rules. Markdown output keeps the path. In an included file, amatl makes it absolute, as it does for images.</p>
-<h4 id="built-in-styles">Built-in styles</h4>
-<p>The built-in layouts load <code>amatl://components.css</code>, which styles four containers:</p>
-<table>
-<thead>
-<tr>
-<th>Container</th>
-<th>Rendering</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>columns</code></td>
-<td>one column per child, 2 by default, set <code>count</code> from 1 to 6 to change it</td>
-</tr>
-<tr>
-<td><code>grid</code></td>
-<td>as many columns as fit the page width</td>
-</tr>
-<tr>
-<td><code>card</code></td>
-<td>a box with a border and rounded corners</td>
-</tr>
-<tr>
-<td><code>callout</code></td>
-<td>a tinted box with a colored left border</td>
-</tr>
-</tbody>
-</table>
-<p>In <code>columns</code> and <code>grid</code>, a horizontal rule (<code>---</code>) spans the whole row instead of taking a cell.</p>
-<p>Change the spacing and colors with these CSS custom properties: <code>--amatl-gap</code>, <code>--amatl-grid-min</code>, <code>--amatl-radius</code>, <code>--amatl-border-color</code>, <code>--amatl-card-bg</code>, <code>--amatl-accent</code> and <code>--amatl-callout-bg</code>.</p>
-<p>A container with any other name has no default style. Style it in your own layout through its <code>amatl-&lt;name&gt;</code> class.</p>
-<hr/>
-<h2 id="layouts">Layouts</h2>
-<blockquote>
-<p><strong>Available for:</strong> <code>HTML</code>, <code>PDF</code></p>
-</blockquote>
-<p>A layout is the HTML template that wraps your rendered Markdown. Use one to add content around the document, apply your own styles, or move parts of the document around.</p>
-<p>Amatl ships three layouts. Pass another one with the <code>--html-layout</code> flag.</p>
-<h3 id="built-in-layouts">Built-in layouts</h3>
-<p>All three layouts load <code>amatl://components.css</code>, which styles the <code>columns</code>, <code>grid</code>, <code>card</code> and <code>callout</code> container directives. See <a href="/home/runner/work/amatl/amatl/doc/directives/README.md#container-directives">&#34;Container directives&#34;</a>.</p>
-<h4 id="amatldocumenthtml"><code>amatl://document.html</code></h4>
-<p>A print-friendly layout for reports and other text-heavy documents, in A4 by default. It is the default layout for the <code>html</code> and <code>pdf</code> commands.</p>
-<p><a href="/home/runner/work/amatl/amatl/examples/document/document.pdf">View a sample document (PDF)</a></p>
-<h4 id="amatlpresentationhtml"><code>amatl://presentation.html</code></h4>
-<p>Turns the document into slides. A horizontal rule (<code>---</code>) starts a new slide when it sits at the top level of the document. Anywhere else, for example in a container directive, a blockquote or a list item, <code>---</code> stays a visible rule in the current slide.</p>
-<p><a href="/home/runner/work/amatl/amatl/examples/presentation/presentation.pdf">View a sample presentation (PDF)</a></p>
-<h4 id="amatlwebsitehtml"><code>amatl://website.html</code></h4>
-<p>A responsive layout for publishing Markdown as a web page: a header, a menu on the side, and the document. The layout embeds its stylesheets: the page loads nothing from the network, unless the document has a Mermaid diagram, which fetches Mermaid. The <code>--html-mermaid-embed</code> flag writes Mermaid in the page too.</p>
-<p><a href="https://bornholm.github.io/amatl/">Visit the example website</a></p>
-<p>The layout reads these keys from the document front matter:</p>
-<table>
-<thead>
-<tr>
-<th>Key</th>
-<th>Content</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>brand</code></td>
-<td>the name shown in the header, the page title by default</td>
-</tr>
-<tr>
-<td><code>links</code></td>
-<td>the links of the header, a list of <code>label</code> and <code>href</code></td>
-</tr>
-<tr>
-<td><code>menu</code></td>
-<td>the groups of the menu, each with a <code>label</code> and a list of <code>items</code></td>
-</tr>
-<tr>
-<td><code>tocSelector</code></td>
-<td>without <code>menu</code>, the CSS selector of the list used as menu, <code>ul:first-of-type</code> by default</td>
-</tr>
-<tr>
-<td><code>stylesheet</code></td>
-<td>the URL of a stylesheet to load after the built-in ones</td>
-</tr>
-</tbody>
-</table>
-<p>An item of the menu has a <code>label</code>, a <code>href</code> and, for one more level, its own <code>items</code>:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span><span style="color:#8fbcbb">---</span>
-</span></span><span style="display:flex;"><span><span style="color:#81a1c1">brand</span><span style="color:#eceff4">:</span> My project
-</span></span><span style="display:flex;"><span><span style="color:#81a1c1">links</span><span style="color:#eceff4">:</span>
-</span></span><span style="display:flex;"><span>  - <span style="color:#81a1c1">label</span><span style="color:#eceff4">:</span> Sources
-</span></span><span style="display:flex;"><span>    <span style="color:#81a1c1">href</span><span style="color:#eceff4">:</span> <span style="color:#a3be8c">&#34;https://example.com/sources&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#81a1c1">menu</span><span style="color:#eceff4">:</span>
-</span></span><span style="display:flex;"><span>  - <span style="color:#81a1c1">label</span><span style="color:#eceff4">:</span> Guide
-</span></span><span style="display:flex;"><span>    <span style="color:#81a1c1">items</span><span style="color:#eceff4">:</span>
-</span></span><span style="display:flex;"><span>      - <span style="color:#81a1c1">label</span><span style="color:#eceff4">:</span> Installation
-</span></span><span style="display:flex;"><span>        <span style="color:#81a1c1">href</span><span style="color:#eceff4">:</span> <span style="color:#a3be8c">&#34;#installation&#34;</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#81a1c1">items</span><span style="color:#eceff4">:</span>
-</span></span><span style="display:flex;"><span>          - <span style="color:#81a1c1">label</span><span style="color:#eceff4">:</span> <span style="color:#81a1c1;font-weight:bold">On</span> Linux
-</span></span><span style="display:flex;"><span>            <span style="color:#81a1c1">href</span><span style="color:#eceff4">:</span> <span style="color:#a3be8c">&#34;#on-linux&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#8fbcbb">---</span>
-</span></span></code></pre><p><code>brand</code>, <code>links</code>, <code>menu</code> and <code>stylesheet</code> can also be given as layout variables, with <code>--html-layout-vars</code>. A layout variable wins over the front matter for <code>brand</code> and <code>links</code>. For <code>menu</code>, the front matter wins.</p>
-<p>To show a logo in the header, give the <code>site-logo</code> class to an image of the document, or to the paragraph that holds it. The layout moves the image next to the brand and removes that paragraph:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>:attrs{class=&#34;site-logo&#34;}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>![](./logo.svg)
-</span></span></code></pre><p>The colors and fonts are CSS custom properties, such as <code>--site-ground</code>, <code>--site-ink</code> and <code>--site-accent</code>. Override them in your own <code>stylesheet</code>.</p>
-<h4 id="page-title">Page title</h4>
-<p>The three layouts take the page title from the first of these that is set:</p>
-<ol>
-<li>the <code>title</code> layout variable, given with <code>--html-layout-vars</code>;</li>
-<li>the <code>title</code> key of the document front matter;</li>
-<li>the text of the first <code>h1</code> of the document.</li>
-</ol>
-<h3 id="using-a-custom-layout">Using a custom layout</h3>
-<p>Give the path or URL of your layout to the <code>--html-layout</code> flag:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>amatl render html -o output.html --html-layout file://my-layout.html my-doc.md
-</span></span></code></pre><p><code>resolve</code> looks up relative paths from the directory of the layout, not from the directory of the document. A built-in layout has no directory, and neither has one read from the standard input: with an <code>amatl://</code> or <code>stdin://</code> layout, a relative path is looked up from the directory of the document.</p>
-<h4 id="template-data">Template data</h4>
-<p>A layout is a Go <a href="https://pkg.go.dev/html/template"><code>html/template</code></a>. It receives:</p>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Content</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>.Body</code></td>
-<td>the rendered document, as HTML</td>
-</tr>
-<tr>
-<td><code>.Meta</code></td>
-<td>the document front matter</td>
-</tr>
-<tr>
-<td><code>.Vars</code></td>
-<td>the layout variables given with <code>--html-layout-vars</code></td>
-</tr>
-<tr>
-<td><code>.Context</code></td>
-<td>the rendering context, to pass to <code>resolve</code></td>
-</tr>
-</tbody>
-</table>
-<h4 id="functions">Functions</h4>
-<p>Every <a href="https://masterminds.github.io/sprig/">Sprig</a> function is available, except <code>env</code>, <code>expandenv</code> and <code>getHostByName</code>, plus the following ones. The <code>html*</code> functions take an HTML string and a CSS selector.</p>
-<table>
-<thead>
-<tr>
-<th>Function</th>
-<th>Returns</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>htmlQueryFirst .Body &#34;h1&#34;</code></td>
-<td>the first matching element, as HTML, or an empty string</td>
-</tr>
-<tr>
-<td><code>htmlQueryAll .Body &#34;h2&#34;</code></td>
-<td>every matching element, as a list of HTML strings</td>
-</tr>
-<tr>
-<td><code>htmlTextContent .Body &#34;h1:first-of-type&#34;</code></td>
-<td>the text of the matching elements, without tags. When several elements match, their texts run together with no space between them</td>
-</tr>
-<tr>
-<td><code>htmlRemove .Body &#34;h1:first-of-type&#34;</code></td>
-<td>the HTML without the matching elements</td>
-</tr>
-<tr>
-<td><code>htmlAddAttr .Body &#34;table&#34; &#34;class&#34; &#34;wide&#34;</code></td>
-<td>the HTML with the value appended after a space to the attribute of each matching element, or the attribute created. Use it for attributes that hold a list, such as <code>class</code> or <code>rel</code>. On <code>id</code>, it gives <code>id=&#34;data wide&#34;</code></td>
-</tr>
-<tr>
-<td><code>htmlSplit .Body &#34;hr&#34;</code></td>
-<td>the top-level content cut at each matching element, as a list of HTML strings</td>
-</tr>
-<tr>
-<td><code>resolve .Context &#34;./logo.svg&#34; &#34;image/svg+xml&#34;</code></td>
-<td>the resource as a <code>data:</code> URL, with the given MIME type or a detected one</td>
-</tr>
-</tbody>
-</table>
-<p><code>htmlSplit</code> drops the blank part that a leading or a trailing separator leaves at the edge of the content. A blank part between two separators stays, at the edges too: a content ending with two separators ends with a blank part.</p>
-<p><code>htmlQueryFirst</code>, <code>htmlRemove</code> and <code>htmlAddAttr</code> return a fragment that you can insert anywhere in the layout. An element the HTML parser moves to the head, such as a <code>&lt;style&gt;</code> written at the top of the document, stays in the result.</p>
-<p>This layout puts the first heading in a banner and the rest of the document below it:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span><span style="color:#eceff4">&lt;</span><span style="color:#81a1c1">header</span> <span style="color:#8fbcbb">class</span><span style="color:#81a1c1">=</span><span style="color:#a3be8c">&#34;banner&#34;</span><span style="color:#eceff4">&gt;</span>{{ htmlQueryFirst .Body &#34;h1:first-of-type&#34; }}<span style="color:#eceff4">&lt;/</span><span style="color:#81a1c1">header</span><span style="color:#eceff4">&gt;</span>
-</span></span><span style="display:flex;"><span><span style="color:#eceff4">&lt;</span><span style="color:#81a1c1">main</span><span style="color:#eceff4">&gt;</span>{{ htmlRemove .Body &#34;h1:first-of-type&#34; }}<span style="color:#eceff4">&lt;/</span><span style="color:#81a1c1">main</span><span style="color:#eceff4">&gt;</span>
-</span></span></code></pre><hr/>
-<h2 id="mcp-server">MCP Server</h2>
-<p>Amatl includes a built-in <a href="https://modelcontextprotocol.io/">Model Context Protocol</a> (MCP) server. It allows an AI assistant or a compatible editor to interact with the Markdown files in a workspace directory.</p>
-<p>The server communicates over <strong>stdin/stdout</strong> (JSON-RPC 2.0 stdio transport).</p>
-<h3 id="-starting-the-server">🚀 Starting the server</h3>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span>amatl mcp serve --workspace ./docs
-</span></span></code></pre><p>If <code>--workspace</code> is omitted, the current directory is used.</p>
-<table>
-<thead>
-<tr>
-<th>Flag</th>
-<th>Alias</th>
-<th>Environment variable</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>--workspace</code></td>
-<td><code>-w</code></td>
-<td><code>AMATL_MCP_WORKSPACE</code></td>
-<td>Root directory exposed to the server. Access is strictly confined to this directory.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="-configuring-your-mcp-client">🔧 Configuring your MCP client</h3>
-<p>Most MCP clients expect a configuration entry similar to:</p>
-<pre style="color:#d8dee9;background-color:#2e3440;"><code><span style="display:flex;"><span><span style="color:#eceff4">{</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#81a1c1">&#34;mcpServers&#34;</span><span style="color:#eceff4">:</span> <span style="color:#eceff4">{</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#81a1c1">&#34;amatl&#34;</span><span style="color:#eceff4">:</span> <span style="color:#eceff4">{</span>
-</span></span><span style="display:flex;"><span>      <span style="color:#81a1c1">&#34;command&#34;</span><span style="color:#eceff4">:</span> <span style="color:#a3be8c">&#34;amatl&#34;</span><span style="color:#eceff4">,</span>
-</span></span><span style="display:flex;"><span>      <span style="color:#81a1c1">&#34;args&#34;</span><span style="color:#eceff4">:</span> <span style="color:#eceff4">[</span><span style="color:#a3be8c">&#34;mcp&#34;</span><span style="color:#eceff4">,</span> <span style="color:#a3be8c">&#34;serve&#34;</span><span style="color:#eceff4">,</span> <span style="color:#a3be8c">&#34;--workspace&#34;</span><span style="color:#eceff4">,</span> <span style="color:#a3be8c">&#34;/path/to/your/docs&#34;</span><span style="color:#eceff4">]</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#eceff4">}</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#eceff4">}</span>
-</span></span><span style="display:flex;"><span><span style="color:#eceff4">}</span>
-</span></span></code></pre><p>Refer to your client&#39;s documentation for the exact configuration format.</p>
-<h3 id="-available-tools">🛠️ Available tools</h3>
-<table>
-<thead>
-<tr>
-<th>Tool</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>list_files</code></td>
-<td>List files in the workspace, with optional glob pattern filtering.</td>
-</tr>
-<tr>
-<td><code>table_of_contents</code></td>
-<td>Return the hierarchical table of contents of a Markdown file.</td>
-</tr>
-<tr>
-<td><code>list_sections</code></td>
-<td>List all headings in a file as a flat list with their selectors.</td>
-</tr>
-<tr>
-<td><code>read_section</code></td>
-<td>Read the full content of a section (heading + body).</td>
-</tr>
-<tr>
-<td><code>find_sections</code></td>
-<td>Recursively find all nodes matching a selector.</td>
-</tr>
-<tr>
-<td><code>update_section</code></td>
-<td>Replace the content of a section in a Markdown file.</td>
-</tr>
-</tbody>
-</table>
-<p>The tools read <a href="/home/runner/work/amatl/amatl/doc/directives/README.md#container-directives">container directives</a> the way <code>amatl render</code> does. A section that contains a <code>:::card</code> block includes the whole block, fences included. A heading written inside a block shows up in <code>table_of_contents</code>, <code>list_sections</code> and <code>find_sections</code>. It does not start a section, so <code>read_section</code> and <code>update_section</code> reject its selector. Target the top-level heading above the block instead.</p>
-<p>The tools skip the front matter of a document. They do not expand <code>:include{}</code> or the other directives, because they read and edit the file as written: <code>read_section</code> shows the directive line, and <code>update_section</code> keeps it unless the new content drops it.</p>
-<h3 id="-selector-syntax">🔍 Selector syntax</h3>
-<p>Selectors are a CSS-like mini-language for targeting nodes in a Markdown document.</p>
-<table>
-<thead>
-<tr>
-<th>Example</th>
-<th>Matches</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>h2#introduction</code></td>
-<td><code>## Introduction</code> heading via its auto-generated ID</td>
-</tr>
-<tr>
-<td><code>h2:contains(&#34;Usage&#34;)</code></td>
-<td><code>## Usage</code> heading matched by text</td>
-</tr>
-<tr>
-<td><code>code[lang=&#34;go&#34;]</code></td>
-<td>Fenced code block with language <code>go</code></td>
-</tr>
-<tr>
-<td><code>h2#api ~ table</code></td>
-<td>Table following the <code>## API</code> heading</td>
-</tr>
-<tr>
-<td><code>h2</code></td>
-<td>All level-2 headings</td>
-</tr>
-</tbody>
-</table>
-<p>IDs are automatically generated from heading text by the Markdown parser.</p>
-<hr/>
-<h2 id="how-to">How to</h2>
-<h3 id="write-your-own-layout">Write your own layout</h3>
-<blockquote>
-<p>Coming soon...</p>
-</blockquote>
-<h3 id="share-your-configuration">Share your configuration</h3>
-<blockquote>
-<p>Coming soon...</p>
-</blockquote>
-<h3 id="use-in-ci">Use in CI</h3>
-<blockquote>
-<p>Coming soon...</p>
-</blockquote>
-<h2 id="-attributions">🙏 Attributions</h2>
-<p>This project wouldn’t be possible without the incredible work of the open-source community. Special thanks to:</p>
-<ul>
-<li><a href="https://github.com/yuin/goldmark"><code>github.com/yuin/goldmark</code> and its satellites libraries</a></li>
-<li><a href="https://github.com/mermaid-js/mermaid">Mermaid</a>, embedded for the <code>--html-mermaid-embed</code> flag</li>
-</ul>
-<p><strong>Thank you for your amazing work !</strong></p>
-</main>
+<h2 id="credits">Credits</h2>
+<p>Amatl is <a href="https://github.com/Bornholm/amatl">free software</a> under the <a href="https://github.com/Bornholm/amatl/blob/v0.37.0/LICENCE">MIT licence</a>. It relies on <a href="https://github.com/yuin/goldmark">goldmark</a> and its extensions to read Markdown, on <a href="https://github.com/alecthomas/chroma">Chroma</a> to color code, and on <a href="https://github.com/mermaid-js/mermaid">Mermaid</a> to draw diagrams. Thank you to their authors.</p>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad: true});</script></main>
     </div>
   </body>
 </html>
