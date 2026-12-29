@@ -4,13 +4,13 @@ title: My first slide
 
 # {{ .Meta.title }}
 
-You can write your Markdown content as you want...
+Write your Markdown as usual...
 
 ---
 
-# An another slide
+# Another slide
 
-... with image and such ...
+... with an image ...
 
 ![](../../misc/resources/logo.svg)
 
@@ -18,7 +18,7 @@ You can write your Markdown content as you want...
 
 # Third slide
 
-... code hightlighting ...
+... code highlighting ...
 
 ```js
 function isOdd(v) {
@@ -30,7 +30,7 @@ function isOdd(v) {
 
 # Last slide
 
-... and even diagrams !
+... and even diagrams!
 
 ```mermaid
 graph TD;

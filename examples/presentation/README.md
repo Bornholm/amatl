@@ -1,19 +1,12 @@
-# Example: Presentation
+# Example: presentation
 
-## How to generate
+[Markdown source](./presentation.md) | [HTML output](./presentation.html) | [PDF output](./presentation.pdf)
 
-### [HTML](./presentation.html)
+Four slides, with an image, some code and a diagram. From this directory:
 
 ```shell
-cd examples/presentation
 amatl render html --html-layout amatl://presentation.html -o presentation.html ./presentation.md
+amatl render pdf --html-layout amatl://presentation.html --pdf-display-header-footer -o presentation.pdf ./presentation.md
 ```
 
-### [PDF](./presentation.pdf)
-
-> ⚠ Requires Chromium or Chrome installed.
-
-```shell
-cd examples/presentation
-amatl render pdf --html-layout amatl://presentation.html -o presentation.pdf ./presentation.md
-```
+The second command needs Chrome or Chromium.

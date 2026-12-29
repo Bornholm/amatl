@@ -1,19 +1,12 @@
-# Example: Document
+# Example: document
 
-## How to generate
+[Markdown source](./document.md) | [HTML output](./document.html) | [PDF output](./document.pdf)
 
-### [HTML](./document.html)
+A long text with a cover page and a table of contents. From this directory:
 
 ```shell
-cd examples/document
 amatl render html -o document.html ./document.md
+amatl render pdf --pdf-display-header-footer -o document.pdf ./document.md
 ```
 
-### [PDF](./document.pdf)
-
-> ⚠ Requires Chromium or Chrome installed.
-
-```shell
-cd examples/document
-amatl render pdf -o document.pdf ./document.md
-```
+The second command needs Chrome or Chromium.
