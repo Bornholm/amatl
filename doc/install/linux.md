@@ -1,5 +1,13 @@
 # 🐧 On Linux
 
+On Arch Linux and its derivatives, install [`amatl-bin`](https://aur.archlinux.org/packages/amatl-bin) from the AUR with your favorite helper, for example:
+
+```shell
+yay -S amatl-bin
+```
+
+On the other distributions:
+
 1. Visit the [latest release page](https://github.com/Bornholm/amatl/releases/tag/{{ .Vars.amatlVersion }}) or use the following `wget` command:
 
    ```shell

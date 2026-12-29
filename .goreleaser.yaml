@@ -32,10 +32,41 @@ builds:
 archives:
   - id: default
     ids: [amatl]
+    # The default patterns look for LICENSE, and miss LICENCE.
+    files:
+      - README.md
+      - LICENCE
   - id: wasm
     ids: [wasm]
     formats: [binary]
     name_template: "amatl"
+# A PKGBUILD for the prebuilt archives, pushed to the AUR on each release.
+# The workflow passes AUR_KEY, the private SSH key of the AUR account, with
+# no passphrase; without it nothing is pushed and the PKGBUILD stays in dist.
+aurs:
+  - name: amatl-bin
+    ids: [default]
+    homepage: https://bornholm.github.io/amatl/
+    description: Transform CommonMark (Markdown) files into HTML and PDF documents
+    maintainers:
+      - William Petit <will.arcanadelirium@gmail.com>
+    license: MIT
+    private_key: "{{ .Env.AUR_KEY }}"
+    git_url: ssh://aur@aur.archlinux.org/amatl-bin.git
+    skip_upload: '{{ if index .Env "AUR_KEY" }}auto{{ else }}true{{ end }}'
+    provides:
+      - amatl
+    conflicts:
+      - amatl
+    optdepends:
+      - "chromium: PDF output"
+    commit_author:
+      name: William Petit
+      email: will.arcanadelirium@gmail.com
+    package: |-
+      install -Dm755 ./amatl "${pkgdir}/usr/bin/amatl"
+      install -Dm644 ./LICENCE "${pkgdir}/usr/share/licenses/amatl-bin/LICENCE"
+      install -Dm644 ./README.md "${pkgdir}/usr/share/doc/amatl-bin/README.md"
 checksum:
   name_template: "checksums.txt"
 snapshot:
