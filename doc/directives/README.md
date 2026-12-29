@@ -1,96 +1,90 @@
 # Directives
 
-> **Available for:** `Markdown`, `HTML`, `PDF`
+A directive is an instruction to amatl, written in the Markdown document:
 
-Amatl extends the CommonMark syntax with what we call "directives".
-
-A directive takes this form:
-
+```markdown
+:name{attribute="value", other=2}
 ```
 
-:directive{attr="value1", attr="value2", ...}
+Leave a blank line before and after it. Without them, Markdown takes the directive for a piece of the surrounding paragraph: `:toc{}` replaces that paragraph, and `:attrs{}` shows up as text.
 
+A value is a quoted string, a bare number or a boolean. `minLevel="2"` and `minLevel=2` mean the same thing.
+
+Amatl knows three directives, plus the [containers](#container-directives) that wrap several blocks. Check the spelling of the name: HTML and PDF output drop an unknown directive without a message.
+
+## `:include{}`
+
+Insert another Markdown file:
+
+```markdown
+:include{url="./chapters/setup.md", shiftHeadings=1}
 ```
 
-Please take note of the linefeed before and after the directive. **They are required**.
+| Parameter       | Type   | Description                                        |
+| --------------- | ------ | -------------------------------------------------- |
+| `url`           | string | the file to include, required                      |
+| `select`        | string | keep only the parts that match a selector          |
+| `fromHeadings`  | int    | keep only the headings from this level, and below  |
+| `shiftHeadings` | int    | move the headings down by this number of levels    |
 
-An attribute value is either a quoted string or a bare number or boolean: `minLevel="2"` and `minLevel=2` mean the same thing.
+An included file can include other files. Amatl stops with an error when a file ends up including itself, and prints the chain of files. It also stops past 32 levels, which catches a cycle through a symbolic link.
 
-See also ["Container directives"](#container-directives) to wrap several blocks of content.
+### `url`
 
-Each directive triggers a specific behavior based on its type.
+A path or a URL, see ["URL resolving"](../url-resolving/README.md). A relative path starts from the directory of the file that holds the directive.
 
-## `:include{url="<url>", select="<selector>", fromHeadings="<headingLevel>", shiftHeadings="<levelShift>"}`
+The relative links and images of the included file keep pointing next to that file, at every level of inclusion.
 
-Include another Markdown file in your document.
+The URL cannot hold a template such as `{{ .Vars.file }}`. Amatl reads the files [before it runs the templates](../markdown/README.md#amatls-own-syntax).
 
-An included file can include other files in turn. If a file ends up including itself, directly or through other files, the render stops with an error that lists the chain of files. The render also stops past 32 levels of inclusion, which catches a cycle through a symbolic link.
+### `select`
 
-### Parameters
+A [selector](../selectors/README.md). To include only the `## API` section of a file:
 
-#### `url="<url>"`
-
-- **Required**
-
-The URL of the Markdown document to include. This can be a local file or a remote document's URL (see ["URL resolving"](../url-resolving/README.md)).
-
-Relative links and images in the included document point next to that document, at every level of inclusion. Write a path with spaces either percent-encoded or between angle brackets, as in CommonMark:
-
-```
-![Cover](./my%20image.png)
-![Cover](<./my image.png>)
-```
-
-#### `select="<selector>"`
-
-- **Optional**
-- **Type: `string`**
-
-Only include the top-level nodes of the included document that match the given selector. Uses the same selector syntax as the MCP server (see ["MCP Server"](../mcp/README.md#-selector-syntax)).
-
-For example, to include only the `## API` section of a file:
-
-```
+```markdown
 :include{url="./reference.md", select="h2#api"}
 ```
 
-#### `fromHeadings="<headingLevel>"`
+`select` looks at the top level of the file, so it does not find a table inside a quote. When nothing matches, amatl includes nothing and does not warn you.
 
-- **Optional**
-- **Type: `int`**
+### `fromHeadings`
 
-Only include sections that match the given heading level threshold. A value that is not an integer stops the render with an error.
+Drop the content that sits under a heading above this level, and the text before the first heading. With `fromHeadings=2`, amatl drops the `#` title and its introduction, and keeps each `##` section with its subsections.
 
-#### `shiftHeadings="<levelShift>"`
+### `shiftHeadings`
 
-- **Optional**
-- **Type: `int`**
+`shiftHeadings=1` turns `#` into `##`, `##` into `###` and so on. A negative number moves the headings up. Levels stay between 1 and 6. Amatl applies the shift after `select` and `fromHeadings`, which see the levels of the file.
 
-Shift the included headings by the given amount. A value that is not an integer stops the render with an error.
+## `:toc{}`
 
-## `:toc{minLevel="<minLevel>", maxLevel="<maxLevel>"}`
+Insert a table of contents of the whole document, included files too:
 
-Generate a table of contents for the whole document.
+```markdown
+:toc{minLevel=2, maxLevel=3}
+```
 
-### Parameters
+| Parameter  | Type | Default | Description                     |
+| ---------- | ---- | ------- | ------------------------------- |
+| `minLevel` | int  | 1       | the highest heading level to list |
+| `maxLevel` | int  | none    | the deepest heading level to list |
 
-#### `minLevel="<minLevel>"`
+In HTML, the list has the `amatl-toc` class.
 
-- **Optional**
-- **Type: `int`**
+## `:attrs{}`
 
-Only include headings matching this minimum level.
+Set HTML attributes on the block that follows:
 
-#### `maxLevel="<maxLevel>"`
+```markdown
+:attrs{class="lead" id="summary"}
 
-- **Optional**
-- **Type: `int`**
+This paragraph gets the class and the id.
+```
 
-Only include headings matching this maximum level.
+```html
+<p class="lead" id="summary">This paragraph gets the class and the id.</p>
+```
 
-## `:attrs{attributes...}`
-
-Assign the given attributes to the following element (for example `class`, `id`, etc).
+It works on paragraphs, headings, lists, tables, quotes and containers. Code blocks with colored syntax ignore it. The built-in layouts do not style your classes: do that in [your own layout](../howto/custom-layout.md), or in a `<style>` block of the document.
 
 ## Container directives
 
@@ -122,6 +116,8 @@ Containers nest. A closing fence closes the innermost open container, so you can
 :::
 ```
 
+A closing fence counts even inside a code block. To show the syntax of a container in a container, open the outer one with four colons, and close it with four.
+
 Indentation matters when a container sits in a list item. A closing fence closes the deepest open container whose opening fence is not more indented than the closing fence. Everything opened inside that container closes with it. In practice, indent a closing fence like its opening fence.
 
 Other directives work inside a container, `:include{}` included.
@@ -132,7 +128,7 @@ The container becomes an element with the `amatl-<name>` class, plus the classes
 
 The `article`, `aside`, `figcaption`, `figure`, `footer`, `header`, `main`, `nav` and `section` containers use the HTML element of the same name. Any other name gives a `<div>`.
 
-Global HTML attributes such as `id`, `class`, `style`, `title` or `role` are copied as they are, and so are `data-*` and `aria-*` attributes. Any other attribute becomes a `data-*` attribute, except `bg` (see [Background image](#background-image)). For example, `:::columns{count=3}` gives `<div class="amatl-columns" data-count="3">`.
+Global HTML attributes such as `id`, `class`, `style`, `title` or `role` are copied as they are, and so are `data-*` and `aria-*` attributes. Any other attribute becomes a `data-*` attribute, except [`bg`](#background-image). For example, `:::columns{count=3}` gives `<div class="amatl-columns" data-count="3">`.
 
 An `:attrs{}` directive placed right before a container adds its attributes to the container.
 

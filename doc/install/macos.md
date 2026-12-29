@@ -1,24 +1,25 @@
-# 🍎 On MacOS
+# On macOS
 
-1. Visit the [latest release page](https://github.com/Bornholm/amatl/releases/tag/{{ .Vars.amatlVersion }}) or use `curl`:
+1. Get the archive of your processor from the [latest release](https://github.com/Bornholm/amatl/releases/latest). For Apple Silicon:
 
    ```sh
-   curl -LO https://github.com/Bornholm/amatl/releases/download/{{ .Vars.amatlVersion }}/amatl_{{ trimPrefix "v" .Vars.amatlVersion }}_darwin_amd64.tar.gz
+   VERSION=@{ trimPrefix "v" .Vars.amatlVersion }@
+   curl -LO "https://github.com/Bornholm/amatl/releases/download/v${VERSION}/amatl_${VERSION}_darwin_arm64.tar.gz"
    ```
 
-   _Replace `amd64` with your CPU architecture (e.g., `arm64` for Apple Silicon)._
+   On an Intel Mac, replace `arm64` with `amd64`.
 
-2. Extract the archive and move the binary:
+2. Extract the binary and move it to a directory of your `PATH`:
 
    ```sh
-   tar -xzf amatl_{{ trimPrefix "v" .Vars.amatlVersion }}_darwin_amd64.tar.gz
+   tar -xzf "amatl_${VERSION}_darwin_arm64.tar.gz" amatl
    sudo mv ./amatl /usr/local/bin
    ```
 
-3. Verify the installation:
+3. Check that it runs:
 
    ```sh
-   amatl help
+   amatl --version
    ```
 
-   You should see the CLI help output, confirming that Amatl is installed.
+PDF output also needs Chrome or Chromium, in the `/Applications` folder. For another location, see [`--pdf-exec-path`](../cli/README.md#pdf-options).

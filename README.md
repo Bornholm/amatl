@@ -4,40 +4,58 @@
 
 # `amatl`
 
-Transform your [CommonMark](https://commonmark.org/) (also known as [Markdown](https://fr.wikipedia.org/wiki/Markdown)) files into full-fledged documents from the command line.
+Write in [CommonMark](https://commonmark.org/), also known as Markdown, and get web pages, PDF reports, slides or a small website from the command line.
 
-> **Why the name `amatl` ?**
+[Website](https://bornholm.github.io/amatl/) | [Documentation](./doc/README.md) | [Examples](./examples/README.md) | [Releases](https://github.com/Bornholm/amatl/releases)
+
+> **Why the name `amatl`?**
 >
 > Amate (Spanish: amate `[aˈmate]` from Nahuatl languages: āmatl `[ˈaːmat͡ɬ]` is a type of bark paper that has been manufactured in Mexico since the precontact times. It was used primarily to create codices.
 >
-> Source: [Wikipédia](https://en.wikipedia.org/wiki/Amate)
+> Source: [Wikipedia](https://en.wikipedia.org/wiki/Amate)
 
 ## Features
 
-- Create document from local or remote resources via URL resolving;
-- Integrate [MermaidJS](https://mermaid.js.org/) diagrams et code blocks with syntax highlighting;
-- Use [custom directives](./doc/directives/README.md) to include others documents or generate tables of content;
-- Use [pre-defined or custom layouts](./doc/layouts/README.md) to transform your content into presentations, report, etc;
-- Use [Go templating](./doc/templating/README.md) to inject dynamic data into your document.
+- Print PDF files with Chrome or Chromium, or write self-contained HTML pages
+- [Include](./doc/directives/README.md) local or remote Markdown files, whole or by section, and generate the table of contents
+- Lay out [columns, cards and callouts](./doc/directives/README.md#container-directives) without writing HTML
+- Draw [Mermaid](https://mermaid.js.org/) diagrams and color code blocks
+- Insert variables and loops with [Go templates](./doc/templating/README.md)
+- Choose between [three layouts](./doc/layouts/README.md), for documents, slides and websites, or [write yours](./doc/howto/custom-layout.md)
+- [Render again](./doc/usage/README.md#render-again-when-a-file-changes) each time you save a file
+- Let an AI assistant read and edit your documents through an [MCP server](./doc/mcp/README.md)
 
-## How to use
+## Quick start
 
-> **Caution ⚠**
->
-> This project is in its early stages and subject to rapid evolution. Expect frequent changes and potential instability.
+> **Caution:** the project is young. Options and layouts can change between two versions. Read the [release notes](https://github.com/Bornholm/amatl/releases) before you upgrade.
 
-1. Download [the latest release](https://github.com/Bornholm/amatl/releases/latest) of `amatl`
-2. In your terminal, start transforming your documents to HTML:
+Install amatl on [Linux](./doc/install/linux.md), [macOS](./doc/install/macos.md) or [Windows](./doc/install/windows.md). On Arch Linux, it is in the AUR:
 
 ```shell
-amatl render html my-doc.md
+yay -S amatl-bin
 ```
 
-See [`./doc`](./doc/README.md) for more informations.
+Then render a document:
 
-### As a WebAssembly module
+```shell
+amatl render html -o my-doc.html my-doc.md
+amatl render pdf -o my-doc.pdf my-doc.md
+```
 
-Each release also carries `amatl.wasm`, amatl built for WASI preview 1, for a shell that runs WebAssembly modules, such as the one of [lightness](https://github.com/Bornholm/lightness). It renders HTML and Markdown from the files it can read. It has no `pdf` output, which needs a Chromium, and no MCP server: render HTML, then print the page. `make wasm` builds it into `bin/amatl.wasm`.
+The [usage guide](./doc/usage/README.md) goes on from there.
+
+Each release also has `amatl.wasm`, a [WebAssembly module](./doc/usage/README.md#use-the-webassembly-module) without PDF output and MCP server.
+
+## Development
+
+You need Go, at the version of [`go.mod`](./go.mod), and Chrome or Chromium for the PDF examples.
+
+```shell
+make build     # build bin/amatl
+go test ./...  # run the tests
+make examples  # render the examples
+make website   # build the website in dist/website
+```
 
 ## Sponsors
 

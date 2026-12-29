@@ -1,8 +1,6 @@
 # Layouts
 
-> **Available for:** `HTML`, `PDF`
-
-A layout is the HTML template that wraps your rendered Markdown. Use one to add content around the document, apply your own styles, or move parts of the document around.
+A layout is the HTML template that wraps your rendered Markdown. Use one to apply your own styles, add content around the document or move parts of it. HTML and PDF output use it, Markdown output does not.
 
 Amatl ships three layouts. Pass another one with the `--html-layout` flag.
 
@@ -12,21 +10,21 @@ All three layouts load `amatl://components.css`, which styles the `columns`, `gr
 
 ### `amatl://document.html`
 
-A print-friendly layout for reports and other text-heavy documents, in A4 by default. It is the default layout for the `html` and `pdf` commands.
+For reports and other long texts, on portrait pages. The first `h1` gets a cover page, and the table of contents ends with a page break. This is the default layout.
 
 [View a sample document (PDF)](../../examples/document/document.pdf)
 
 ### `amatl://presentation.html`
 
-Turns the document into slides. A horizontal rule (`---`) starts a new slide when it sits at the top level of the document. Anywhere else, for example in a container directive, a blockquote or a list item, `---` stays a visible rule in the current slide.
+Turns the document into slides, on landscape pages. A horizontal rule (`---`) starts a new slide when it sits at the top level of the document. Anywhere else, for example in a container directive, a blockquote or a list item, `---` stays a visible rule in the current slide.
 
 [View a sample presentation (PDF)](../../examples/presentation/presentation.pdf)
 
 ### `amatl://website.html`
 
-A responsive layout for publishing Markdown as a web page: a header, a menu on the side, and the document. The layout embeds its stylesheets: the page loads nothing from the network, unless the document has a Mermaid diagram, which fetches Mermaid. The `--html-mermaid-embed` flag writes Mermaid in the page too.
+For a web page, with a header, a menu on the side and the document. It fits phone screens. The page embeds its stylesheets and loads nothing from the network, except the Mermaid script when the document has a diagram. `--html-mermaid-embed` writes that script in the page too.
 
-[Visit the example website](https://bornholm.github.io/amatl/)
+The [amatl website](https://bornholm.github.io/amatl/) uses it, and ["Publish a website"](../howto/website.md) shows how.
 
 The layout reads these keys from the document front matter:
 
@@ -77,13 +75,25 @@ The three layouts take the page title from the first of these that is set:
 2. the `title` key of the document front matter;
 3. the text of the first `h1` of the document.
 
+### Page size
+
+PDF pages are in the US Letter format, which is what Chrome uses when a layout gives no size. Set another size with an `@page` rule, in your own layout or in a `<style>` block of the document:
+
+```html
+<style>
+  @page { size: A4 landscape; }
+</style>
+```
+
 ## Using a custom layout
 
 Give the path or URL of your layout to the `--html-layout` flag:
 
 ```sh
-amatl render html -o output.html --html-layout file://my-layout.html my-doc.md
+amatl render html -o output.html --html-layout ./my-layout.html my-doc.md
 ```
+
+A layout does not have to be long. ["Write your own layout"](../howto/custom-layout.md) builds one from scratch.
 
 `resolve` looks up relative paths from the directory of the layout, not from the directory of the document. A built-in layout has no directory, and neither has one read from the standard input: with an `amatl://` or `stdin://` layout, a relative path is looked up from the directory of the document.
 
@@ -119,6 +129,6 @@ Every [Sprig](https://masterminds.github.io/sprig/) function is available, excep
 This layout puts the first heading in a banner and the rest of the document below it:
 
 ```html
-<header class="banner">{{"{{"}} htmlQueryFirst .Body "h1:first-of-type" {{"}}"}}</header>
-<main>{{"{{"}} htmlRemove .Body "h1:first-of-type" {{"}}"}}</main>
+<header class="banner">{{ htmlQueryFirst .Body "h1:first-of-type" }}</header>
+<main>{{ htmlRemove .Body "h1:first-of-type" }}</main>
 ```

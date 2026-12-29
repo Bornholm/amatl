@@ -1,18 +1,31 @@
 # Documentation
 
-## General
+These pages are also online, at <https://bornholm.github.io/amatl/>.
 
-- Installation: [Linux](./install/linux.md) | [Windows](./install/windows.md) | [MacOS](./install/macos.md)
-- [Usage](./usage/README.md)
+## Getting started
 
-## Concepts
+- Installation on [Linux](./install/linux.md), [Windows](./install/windows.md) or [macOS](./install/macos.md)
+- [Usage](./usage/README.md), from a first HTML page to PDF files, slides and `--watch`
 
-- [URL resolving](./url-resolving/README.md)
-- [Templating](./templating/README.md)
+## How to
+
+- [Write your own layout](./howto/custom-layout.md)
+- [Share your configuration](./howto/share-configuration.md)
+- [Render documents in CI](./howto/ci.md)
+- [Publish a website](./howto/website.md)
+
+## Reference
+
+- [Command line](./cli/README.md)
+- [Configuration file](./configuration/README.md)
+- [Markdown syntax](./markdown/README.md)
 - [Directives](./directives/README.md)
+- [Selectors](./selectors/README.md)
+- [Variables and templating](./templating/README.md)
 - [Layouts](./layouts/README.md)
-- [MCP Server](./mcp/README.md)
+- [URL resolving](./url-resolving/README.md)
+- [MCP server](./mcp/README.md)
 
 ## Examples
 
-See [`examples`](../examples/README.md) directory.
+The [`examples`](../examples/README.md) directory has a document and a presentation, each with its Markdown source and its HTML and PDF outputs.

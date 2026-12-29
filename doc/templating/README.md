@@ -1,77 +1,115 @@
-# Variables and Templating
+# Variables and templating
 
-> **Available for:** `Markdown`, `HTML`, `PDF`
+Amatl renders each document as a [Go template](https://pkg.go.dev/text/template) before it converts it. Templates insert values, loop over lists and test conditions.
 
-Amatl supports dynamic content injection using [Go templates](https://pkg.go.dev/text/template). This allows you to define reusable or customizable elements directly within your documents.
+## Passing variables
 
-## 🔧 Injecting variables
-
-Use the `--vars` option with a URL (e.g., a local file or `stdin://`) pointing to a JSON document containing your variable values. These will be accessible within the template under `.Vars`.
-
-**Example:**
+Write your variables in a JSON file, and give its path or URL to `--vars`:
 
 ```sh
-echo '{"foo": "bar"}' | amatl render pdf --vars stdin:// my-doc.md
+echo '{"customer": "ACME"}' > vars.json
+amatl render pdf --vars vars.json -o offer.pdf offer.md
 ```
 
-In `my-doc.md`, you can access the variable like this:
-
-<!-- Escaping the delimiters here for rendering on https://bornholm.github.io/amatl/ -->
+The document reads them under `.Vars`:
 
 ```markdown
-# My Document
-
-Here my value will be replaced: {{"{{"}} .Vars.foo {{"}}"}}
+# Offer for {{ .Vars.customer }}
 ```
 
-Amatl also includes the [Sprig function library](https://masterminds.github.io/sprig/) to enhance template expressions with string manipulation, logic functions, and more.
-
-The `env`, `expandenv` and `getHostByName` functions are left out: a template cannot read the environment of the process, or make a DNS lookup. A document is templated together with the files it includes, which may come from another host. To pass a value from the environment to a document, write it to the vars file.
-
-## Writing a literal `{{"{{"}}`
-
-Every document goes through the template step, with or without `--vars`. A `{{"{{"}}` anywhere in it starts a template action, code blocks included, so a document that quotes Helm, Go template, Vue or Jinja code fails to render:
-
-```
-could not render the document as a template [...]: template: :7: function "foo" not defined
-```
-
-There are two ways around it.
-
-Write `{{"{{"}} "{{"{{"}}" {{"}}"}}` wherever you want a `{{"{{"}}` in the output. A closing `{{"}}"}}` needs nothing:
-
-```markdown
-image: {{"{{"}} "{{"{{"}}" {{"}}"}} .Values.image {{"}}"}}
-```
-
-Or change the delimiters for the whole document, with `--template-left-delimiter` and `--template-right-delimiter`. `{{"{{"}}` then stands for itself:
+`--vars stdin://` reads the JSON from the standard input:
 
 ```sh
-amatl render html --template-left-delimiter '<%' --template-right-delimiter '%>' my-doc.md
+echo '{"customer": "ACME"}' | amatl render pdf --vars stdin:// -o offer.pdf offer.md
 ```
 
-## 📄 Using metadata from YAML front matter
+A variable that does not exist renders as `<no value>`.
 
-Amatl parses YAML front matter and exposes its content through the `.Meta` object in templates. This is particularly useful for static values defined in the document itself.
+## Using the front matter
+
+The front matter of the document is under `.Meta`:
 
 ```markdown
 ---
-foo: "bar"
+title: Quarterly report
 ---
 
-# My Document
-
-Here my value will be replaced: {{"{{"}} .Meta.foo {{"}}"}}
+# {{ .Meta.title }}
 ```
 
-The string values of the front matter are templates too, at any depth of its maps and lists. They are rendered before the body, with the same variables, functions and delimiters, so the body and the layout read the rendered values:
+The strings of the front matter are templates too, at any depth of its maps and lists. Amatl renders them before the body, with the same variables, functions and delimiters. The body and the layout read the rendered values:
 
 ```markdown
 ---
-title: "Release {{"{{"}} .Vars.version {{"}}"}}"
+title: "Release {{ .Vars.version }}"
 ---
 
-# {{"{{"}} .Meta.title {{"}}"}}
+# {{ .Meta.title }}
 ```
 
-A front matter value reads the other values as they are written, before any rendering. Write a literal `{{"{{"}}` in the front matter the same way as in the body.
+A front matter value sees the other values as you wrote them, not rendered.
+
+## Loops and conditions
+
+With these variables:
+
+```json
+{"items": [{"name": "Tea", "price": 2.5}, {"name": "Coffee", "price": 3}], "draft": true}
+```
+
+This document writes one list item per entry, and a warning when `draft` is true:
+
+```markdown
+{{ range .Vars.items }}
+- {{ .name }}: {{ printf "%.2f" .price }}
+{{ end }}
+
+{{ if .Vars.draft }}
+
+> Draft, do not share.
+
+{{ end }}
+```
+
+Amatl reads the Markdown once before it runs the templates, to include the other files. Your document must therefore be correct Markdown with its `{{ }}` in place. Two cases go wrong in tables:
+
+- A line with only `{{ range }}` between two rows counts as a row, and leaves an empty one in the output. Write the table in HTML instead:
+
+  ```markdown
+  <table>
+  <tr><th>Name</th><th>Price</th></tr>
+  {{- range .Vars.items }}
+  <tr><td>{{ .name }}</td><td>{{ printf "%.2f" .price }}</td></tr>
+  {{- end }}
+  </table>
+  ```
+
+- A `|` inside a cell ends the cell. Write `{{ upper .Vars.name }}`, not `{{ .Vars.name | upper }}`.
+
+## Functions
+
+Every function of [Sprig](https://masterminds.github.io/sprig/) is available, except `env`, `expandenv` and `getHostByName`:
+
+```markdown
+Printed on {{ now | date "2006-01-02" }} for {{ .Vars.customer | upper }}.
+```
+
+Those three would let a template read the environment of the process or make a DNS lookup, and a document can include files from another host. To use an environment variable, write its value in the file of variables.
+
+## Writing a literal `{{`
+
+Amatl runs the templates on every document, with or without `--vars`, code blocks included. A document that quotes Helm, Vue or Jinja code therefore fails to render, with an error that starts with `could not render the document as a template`.
+
+If the document has no template of its own, change the delimiters to something it does not contain. `{{` then stands for itself:
+
+```sh
+amatl render html --template-left-delimiter '<%' --template-right-delimiter '%>' chart.md
+```
+
+Otherwise, write `{{ "{{" }}` for each opening `{{`. A closing `}}` needs nothing:
+
+```markdown
+image: {{ "{{" }} .Values.image }}
+```
+
+The same holds for the front matter.

@@ -1,27 +1,23 @@
-# 🪟 On Windows
+# On Windows
 
-1. Visit the [latest release page](https://github.com/Bornholm/amatl/releases/tag/{{ .Vars.amatlVersion }}) and download the file named:
+1. Open the [latest release](https://github.com/Bornholm/amatl/releases/latest) and download the archive whose name ends with `windows_amd64.tar.gz`. There is also a `386` archive for 32-bit systems.
 
-   ```
-   amatl_{{ trimPrefix "v" .Vars.amatlVersion }}_windows_amd64.tar.gz
-   ```
+2. Extract `amatl.exe`. Windows 10 and later have `tar` in PowerShell:
 
-   _Replace `amd64` with your architecture if needed._
-
-2. Uncompress the archive with your preferred archive extractor.
-
-3. Move `amatl.exe` to a directory included in your `PATH` (e.g., `C:\Program Files\Amatl\`) or run it directly from the extracted folder.
-
-4. Open **PowerShell** or **Command Prompt** and run:
-
-   ```
-   amatl.exe help
+   ```powershell
+   tar -xzf amatl_@{ trimPrefix "v" .Vars.amatlVersion }@_windows_amd64.tar.gz amatl.exe
    ```
 
-   You should see the list of commands and global options, confirming the installation was successful.
+3. Move `amatl.exe` to a directory of your `PATH`, or run it from the folder where you extracted it.
 
-> **Why does my virus-scanning software think the binary is infected?**
+4. Check that it runs:
+
+   ```powershell
+   .\amatl.exe --version
+   ```
+
+PDF output also needs Chrome or Chromium.
+
+> **Why does my antivirus say the binary is infected?**
 >
-> This is a common occurrence, especially on Windows machines, and is almost always a false positive.
->
-> [More informations on the official Go FAQ](https://go.dev/doc/faq#virus)
+> Antivirus software often flags programs written in Go by mistake. The [Go FAQ](https://go.dev/doc/faq#virus) explains why. To check your download, compare its SHA-256 hash with the one in the `checksums.txt` file of the release.
