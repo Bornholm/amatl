@@ -20,15 +20,7 @@ example-%: build
 	bin/amatl --log-level debug render pdf --pdf-display-header-footer --html-layout amatl://$*.html -o ./examples/$*/$*.pdf ./examples/$*/$*.md
 
 website: build
-	mkdir -p dist/website
-	echo '{"amatlVersion":"$(AMATL_LATEST_VERSION)"}' | bin/amatl \
-		--log-level debug \
-		render html \
-		--link-replacements "file://$(PWD)::https://github.com/Bornholm/amatl/blob/$(AMATL_LATEST_VERSION)" \
-		--vars stdin:// \
-		--html-layout amatl://website.html \
-		-o ./dist/website/index.html \
-		./misc/website/index.md
+	misc/website/build.sh "$(AMATL_LATEST_VERSION)" dist/website
 
 include misc/make/*.mk
 MERMAID_SOURCE := pkg/command/cli/render/renderer.go

@@ -1,0 +1,58 @@
+{
+  "brand": "amatl",
+  "links": [
+    { "label": "Home", "href": "index.html" },
+    { "label": "Releases", "href": "https://github.com/Bornholm/amatl/releases" },
+    { "label": "GitHub", "href": "https://github.com/Bornholm/amatl" }
+  ],
+  "menu": [
+    {
+      "label": "Getting started",
+      "items": [
+        {
+          "label": "Installation",
+          "href": "install.html",
+          "items": [
+            { "label": "Linux", "href": "install.html#on-linux" },
+            { "label": "macOS", "href": "install.html#on-macos" },
+            { "label": "Windows", "href": "install.html#on-windows" }
+          ]
+        },
+        { "label": "Usage", "href": "usage.html" },
+        { "label": "Examples", "href": "examples.html" }
+      ]
+    },
+    {
+      "label": "How to",
+      "items": [
+        { "label": "Write your own layout", "href": "custom-layout.html" },
+        { "label": "Share your configuration", "href": "share-configuration.html" },
+        { "label": "Render documents in CI", "href": "ci.html" },
+        { "label": "Publish a website", "href": "website.html" }
+      ]
+    },
+    {
+      "label": "Reference",
+      "items": [
+        { "label": "Command line", "href": "cli.html" },
+        { "label": "Configuration file", "href": "configuration.html" },
+        { "label": "Markdown syntax", "href": "markdown.html" },
+        {
+          "label": "Directives",
+          "href": "directives.html",
+          "items": [
+            { "label": "include", "href": "directives.html#include" },
+            { "label": "toc", "href": "directives.html#toc" },
+            { "label": "attrs", "href": "directives.html#attrs" },
+            { "label": "Containers", "href": "directives.html#container-directives" }
+          ]
+        },
+        { "label": "Selectors", "href": "selectors.html" },
+        { "label": "Variables and templating", "href": "templating.html" },
+        { "label": "Layouts", "href": "layouts.html" },
+        { "label": "URL resolving", "href": "url-resolving.html" },
+        { "label": "MCP server", "href": "mcp.html" }
+      ]
+    }
+  ]
+}
