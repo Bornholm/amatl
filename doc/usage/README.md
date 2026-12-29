@@ -53,11 +53,11 @@ To number the pages, display the header and the footer:
 amatl render pdf --pdf-display-header-footer -o report.pdf report.md
 ```
 
-Pages are in the US Letter format by default. For A4, add this block to the document, or put the rule in [your own layout](../howto/custom-layout.md):
+Pages are in the A4 format by default. For US Letter, add this block to the document, or put the rule in [your own layout](../howto/custom-layout.md):
 
 ```html
 <style>
-  @page { size: A4; }
+  @page { size: Letter; }
 </style>
 ```
 

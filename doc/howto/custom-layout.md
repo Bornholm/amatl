@@ -1,6 +1,6 @@
 # Write your own layout
 
-A layout is one HTML file with a few Go template actions. This one gives a report a company name, a banner and A4 pages.
+A layout is one HTML file with a few Go template actions. This one gives a report a company name, a banner and its own fonts.
 
 Save it as `report.html`:
 
@@ -12,7 +12,6 @@ Save it as `report.html`:
     <title>{{ get .Meta "title" | default "Untitled" }}</title>
     <link rel="stylesheet" href="{{ resolve .Context "amatl://components.css" "text/css" }}">
     <style>
-      @page { size: A4; }
       body { font: 11pt/1.5 Georgia, serif; }
       h1, h2, h3 { font-family: Helvetica, Arial, sans-serif; break-after: avoid; }
       table { border-collapse: collapse; }

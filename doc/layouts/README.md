@@ -77,11 +77,11 @@ The three layouts take the page title from the first of these that is set:
 
 ### Page size
 
-PDF pages are in the US Letter format, which is what Chrome uses when a layout gives no size. Set another size with an `@page` rule, in your own layout or in a `<style>` block of the document:
+PDF pages are in the A4 format by default. Set another size with an `@page` rule, in your own layout or in a `<style>` block of the document:
 
 ```html
 <style>
-  @page { size: A4 landscape; }
+  @page { size: Letter landscape; }
 </style>
 ```
 

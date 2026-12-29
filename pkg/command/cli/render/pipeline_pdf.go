@@ -133,18 +133,7 @@ func printToPDF(html []byte, res *[]byte, opts *PDFTransformerOptions) chromedp.
 				return errors.Wrapf(err, "could not execute footer template")
 			}
 
-			buf, _, err := page.PrintToPDF().
-				WithDisplayHeaderFooter(opts.DisplayHeaderFooter).
-				WithFooterTemplate(footer.String()).
-				WithHeaderTemplate(header.String()).
-				WithPreferCSSPageSize(true).
-				WithMarginRight(centimetersToInches(opts.MarginRight)).
-				WithMarginTop(centimetersToInches(opts.MarginTop)).
-				WithMarginBottom(centimetersToInches(opts.MarginBottom)).
-				WithMarginLeft(centimetersToInches(opts.MarginLeft)).
-				WithPrintBackground(opts.Background).
-				WithScale(opts.Scale).
-				Do(ctx)
+			buf, _, err := printParams(opts, header.String(), footer.String()).Do(ctx)
 			if err != nil {
 				return err
 			}
@@ -153,6 +142,30 @@ func printToPDF(html []byte, res *[]byte, opts *PDFTransformerOptions) chromedp.
 			return nil
 		}),
 	}
+}
+
+// The size of an A4 page, in centimeters
+const (
+	a4Width  = 21.0
+	a4Height = 29.7
+)
+
+// printParams returns the parameters of the print. Pages are in the A4
+// format, unless an @page rule of the document gives another size.
+func printParams(opts *PDFTransformerOptions, header, footer string) *page.PrintToPDFParams {
+	return page.PrintToPDF().
+		WithDisplayHeaderFooter(opts.DisplayHeaderFooter).
+		WithFooterTemplate(footer).
+		WithHeaderTemplate(header).
+		WithPreferCSSPageSize(true).
+		WithPaperWidth(centimetersToInches(a4Width)).
+		WithPaperHeight(centimetersToInches(a4Height)).
+		WithMarginRight(centimetersToInches(opts.MarginRight)).
+		WithMarginTop(centimetersToInches(opts.MarginTop)).
+		WithMarginBottom(centimetersToInches(opts.MarginBottom)).
+		WithMarginLeft(centimetersToInches(opts.MarginLeft)).
+		WithPrintBackground(opts.Background).
+		WithScale(opts.Scale)
 }
 
 func enableLifeCycleEvents() chromedp.ActionFunc {
