@@ -15,6 +15,7 @@ import (
 	"github.com/Bornholm/amatl/pkg/html/layout"
 	"github.com/Bornholm/amatl/pkg/html/layout/resolver/amatl"
 	"github.com/Bornholm/amatl/pkg/markdown/directive"
+	"github.com/Bornholm/amatl/pkg/markdown/directive/include"
 	"github.com/Bornholm/amatl/pkg/pipeline"
 	"github.com/Bornholm/amatl/pkg/resolver"
 	"github.com/Bornholm/amatl/pkg/templatefuncs"
@@ -306,6 +307,7 @@ func MarkdownMiddleware(funcs ...MarkdownTransformerOptionFunc) pipeline.Middlew
 				EmbedLinkedResources: false,
 				LinkReplacements:     opts.LinkReplacements,
 				IgnoredDirectives:    opts.IgnoredDirectives,
+				UnhandledDirective:   warnUnknownDirective(opts.SourcePath, opts.IgnoredDirectives),
 			})
 			render := newMarkdownRenderer()
 
@@ -491,6 +493,10 @@ func HTMLMiddleware(funcs ...HTMLTransformerOptionFunc) pipeline.Middleware {
 			parse := newParser(opts.SourcePath, ParserOptions{
 				EmbedLinkedResources: true,
 				LinkReplacements:     opts.LinkReplacements,
+				// The markdown step has read the included files: an
+				// include left here comes from a template
+				IgnoredDirectives:  []directive.Type{include.Type},
+				UnhandledDirective: warnTemplatedInclude,
 			})
 			pc := parser.NewContext()
 			pc = pipeline.WithContext(ctx, pc)

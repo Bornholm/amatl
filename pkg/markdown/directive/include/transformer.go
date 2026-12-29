@@ -2,6 +2,7 @@ package include
 
 import (
 	"io"
+	"log/slog"
 	"net/url"
 	"path/filepath"
 	"slices"
@@ -28,7 +29,7 @@ type NodeTransformer struct {
 
 // Transform implements directive.NodeTransformer.
 func (t *NodeTransformer) Transform(node *directive.Node, reader text.Reader, pc parser.Context) error {
-	sourcePath := getSourcePath(pc, t.SourcePath)
+	sourcePath := SourcePath(pc, t.SourcePath)
 
 	resourcePath, _, err := parseNodeURLAttribute(sourcePath, node)
 	if err != nil {
@@ -95,6 +96,15 @@ func (t *NodeTransformer) Transform(node *directive.Node, reader text.Reader, pc
 			return errors.Wrapf(err, "could not parse 'select' attribute on :include directive for '%s'", resourcePath)
 		}
 		matchedNodes := sel.MatchTopLevel(includedNode, includedSource)
+		if len(matchedNodes) == 0 {
+			slog.WarnContext(ctx,
+				"the selector of an :include{} matches nothing, the include is empty",
+				slog.String("select", selectAttr),
+				slog.String("url", resourcePath.String()),
+				slog.String("file", sourcePath.String()),
+				slog.Int("line", node.Line(reader.Source())),
+			)
+		}
 		includedNode = buildFilteredDocument(matchedNodes)
 	}
 
@@ -342,7 +352,9 @@ func includeChainKey(path resolver.Path) string {
 	return path.String()
 }
 
-func getSourcePath(ctx parser.Context, defaultSourcePath resolver.Path) resolver.Path {
+// SourcePath returns the path of the document being parsed: the included one
+// inside of an include, the given default otherwise
+func SourcePath(ctx parser.Context, defaultSourcePath resolver.Path) resolver.Path {
 	sourcePath, ok := ctx.Get(contextKeySourcePath).(resolver.Path)
 	if !ok || sourcePath == "" {
 		return defaultSourcePath

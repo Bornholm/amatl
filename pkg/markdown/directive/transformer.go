@@ -34,8 +34,12 @@ func (t *nodeTransformer) Transform(node *Node, reader text.Reader, pc parser.Co
 
 type NodeTransformerFunc func(node *Node, reader text.Reader, pc parser.Context) error
 
+// UnhandledFunc is called with each directive that has no transformer
+type UnhandledFunc func(node *Node, reader text.Reader, pc parser.Context)
+
 type Transformer struct {
 	transformers map[Type]NodeTransformer
+	unhandled    UnhandledFunc
 }
 
 // Transform implements parser.ASTTransformer.
@@ -53,6 +57,10 @@ func (t *Transformer) Transform(doc *ast.Document, reader text.Reader, pc parser
 		directiveType := directive.DirectiveType()
 		transformer, exists := t.transformers[directiveType]
 		if !exists {
+			if t.unhandled != nil {
+				t.unhandled(directive, reader, pc)
+			}
+
 			return ast.WalkContinue, nil
 		}
 
@@ -82,11 +90,13 @@ func NewTransformer(funcs ...TransformerOptionFunc) *Transformer {
 	opts := NewTransformerOptions(funcs...)
 	return &Transformer{
 		transformers: opts.Transformers,
+		unhandled:    opts.Unhandled,
 	}
 }
 
 type TransformerOptions struct {
 	Transformers map[Type]NodeTransformer
+	Unhandled    UnhandledFunc
 }
 
 type TransformerOptionFunc func(opts *TransformerOptions)
@@ -101,6 +111,14 @@ func NewTransformerOptions(funcs ...TransformerOptionFunc) *TransformerOptions {
 	}
 
 	return opts
+}
+
+// WithUnhandled sets the function called with each directive that has no
+// transformer
+func WithUnhandled(fn UnhandledFunc) TransformerOptionFunc {
+	return func(opts *TransformerOptions) {
+		opts.Unhandled = fn
+	}
 }
 
 func WithTransformer(directiveType Type, transformer NodeTransformer) TransformerOptionFunc {

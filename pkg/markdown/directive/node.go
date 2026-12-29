@@ -1,6 +1,8 @@
 package directive
 
 import (
+	"bytes"
+
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/parser"
 	"github.com/yuin/goldmark/text"
@@ -33,6 +35,12 @@ func (n *Node) Kind() ast.NodeKind {
 
 func (n *Node) DirectiveType() Type {
 	return n.directiveType
+}
+
+// Line returns the number of the line of the given source that holds the
+// directive, from 1
+func (n *Node) Line(source []byte) int {
+	return bytes.Count(source[:n.value.Segment.Start], []byte("\n")) + 1
 }
 
 func parseDirective(raw []byte, value *ast.Text) *Node {

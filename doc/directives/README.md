@@ -10,7 +10,7 @@ Leave a blank line before and after it. Without them, Markdown takes the directi
 
 A value is a quoted string, a bare number or a boolean. `minLevel="2"` and `minLevel=2` mean the same thing.
 
-Amatl knows three directives, plus the [containers](#container-directives) that wrap several blocks. Check the spelling of the name: HTML and PDF output drop an unknown directive without a message.
+Amatl knows three directives, plus the [containers](#container-directives) that wrap several blocks. HTML and PDF output drop an unknown directive, such as a misspelled one, and amatl logs a warning with its file and its line.
 
 ## `:include{}`
 
@@ -35,7 +35,7 @@ A path or a URL, see ["URL resolving"](../url-resolving/README.md). A relative p
 
 The relative links and images of the included file keep pointing next to that file, at every level of inclusion.
 
-The URL cannot hold a template such as `{{ .Vars.file }}`. Amatl reads the files [before it runs the templates](../markdown/README.md#amatls-own-syntax).
+The URL cannot hold a template such as `{{ .Vars.file }}`. Amatl reads the files [before it runs the templates](../markdown/README.md#amatls-own-syntax), so it leaves such a directive out of HTML and PDF files, with a warning.
 
 ### `select`
 
@@ -45,7 +45,7 @@ A [selector](../selectors/README.md). To include only the `## API` section of a 
 :include{url="./reference.md", select="h2#api"}
 ```
 
-`select` looks at the top level of the file, so it does not find a table inside a quote. When nothing matches, amatl includes nothing and does not warn you.
+`select` looks at the top level of the file, so it does not find a table inside a quote. When nothing matches, amatl includes nothing and logs a warning.
 
 ### `fromHeadings`
 
